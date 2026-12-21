@@ -14,10 +14,12 @@
         <div class="corp-strip-meta">
           <strong>IcestoneTech INC</strong>
           <span class="corp-strip-sep" aria-hidden="true">|</span>
+          <span>Colorado Corporation (Est. Feb 22, 2024)</span>
+          <span class="corp-strip-sep" aria-hidden="true">|</span>
           <span>1500 N Grant St, Ste R, Denver, CO 80203, United States</span>
         </div>
         <div>
-          Support: <a href="mailto:support@icestonetech.com">support@icestonetech.com</a>
+          Contact: <a href="mailto:support@icestonetech.com">support@icestonetech.com</a>
         </div>
       </div>
     </div>
@@ -31,13 +33,30 @@
             <span class="brand-sub">Denver, Colorado</span>
           </span>
         </a>
-        <nav class="site-nav" aria-label="Primary navigation">
+
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <nav class="site-nav" id="primary-nav" data-site-nav aria-label="Primary navigation">
           <a href="/">Home</a>
           <a href="/kamipulse/">KamiPulse</a>
           <a href="/support/">Support</a>
           <a href="/privacy/">Privacy</a>
           <a href="/terms/">Terms</a>
           <a href="/legal/">Legal &amp; EU DSA</a>
+          <a class="nav-cta" href="mailto:support@icestonetech.com">Contact</a>
         </nav>
       </div>
     </header>
@@ -92,5 +111,7 @@
         </div>
       </div>
     </footer>
+
+    <script src="/assets/js/site.js" defer></script>
   </body>
 </html>
