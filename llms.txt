@@ -9,6 +9,7 @@
 - **Principal Office:** 1500 N Grant St, Ste R, Denver, CO 80203, United States
 - **Official Website:** https://icestonetech.com/
 - **Support & EU DSA Contact:** support@icestonetech.com
+- EU DSA Contact Telephone: +1 (734) 706-3087
 - **GitHub Organization:** https://github.com/IcestoneTech
 
 ## Flagship Platforms (Live / In Production)
