@@ -1,0 +1,12 @@
+GSAP 3.15.1 (GreenSock Animation Platform)
+https://gsap.com
+
+Copyright (c) 2008-2026, GreenSock. All rights reserved.
+Author: Jack Doyle, jack@greensock.com
+
+Subject to GreenSock's standard "no charge" license:
+https://gsap.com/standard-license
+
+Included files in assets/vendor/gsap/:
+- gsap.min.js
+- ScrollTrigger.min.js

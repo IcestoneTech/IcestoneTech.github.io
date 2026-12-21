@@ -1,0 +1,47 @@
+# IcestoneTech INC
+
+> IcestoneTech INC provides AI-powered SaaS solutions and general software development services to global clients. We focus on delivering intelligent, scalable, and user-friendly platforms that help businesses enhance efficiency and innovation.
+
+## Corporate Profile
+- **Legal Name:** IcestoneTech INC
+- **Entity Type:** Colorado Corporation (Incorporated February 22, 2024)
+- **Operating Model:** 100% AI-Native One-Person Company (OPC)
+- **Principal Office:** 1500 N Grant St, Ste R, Denver, CO 80203, United States
+- **Official Website:** https://icestonetech.com/
+- **Support & EU DSA Contact:** support@icestonetech.com
+- EU DSA Contact Telephone: +1 (734) 706-3087
+- **GitHub Organization:** https://github.com/IcestoneTech
+
+## Flagship Platforms (Live / In Production)
+1. **LimFx — Interactive Math Lab: Visual Step-by-Step Solver** (`Live globally & in China`)
+   - Official Website: https://limfx.ai
+   - China Edition: https://limfx.cn
+   - Product Hunt: https://www.producthunt.com/products/limfx-2?launch=limfx-2
+   - Interactive Demo: https://app.arcade.software/share/3p1uBxUfS7biWFOh1iRB
+   - Focus: AI-powered interactive math lab for learning, review, and teaching — generating live parameter sandboxes, draggable JSXGraph visualizations, 3D geometry exploration, SymPy symbolic verification, Socratic step-by-step guidance, and offline MathML/PDF worksheet export.
+2. **Novmuser — AI-Assisted Creative Writing & Screenplay Studio** (`Live production GA`)
+   - Official Website: https://novmuser.ai
+   - Privacy Policy: https://novmuser.ai/privacy
+   - Terms of Service: https://novmuser.ai/terms
+   - Focus: Story creation workspace helping screenwriters, novelists, and writing teams develop, write, understand, and revise long-form stories as connected, versioned works — combining evolving character biographies, story and episode outlines, draft diagnostics, and strict creator IP ownership with zero AI training on private manuscripts.
+
+## Global Software Services
+- **AI-Powered SaaS Architecture:** End-to-end multi-tenant platform design, LLM orchestration, semantic retrieval pipelines, and usage-based billing infrastructure built for reliability at scale.
+- **Custom Web & Mobile Engineering:** High-craft web applications and cross-platform mobile experiences engineered with clean type-safe foundations, responsive layouts, and offline-capable resilience.
+- **Applied AI Workflows:** Bespoke automation, structured document intelligence, and domain-specific evaluation harnesses tailored to streamline enterprise operations.
+
+## Side Projects & Labs
+- **KamiPulse: Action Breaker RPG** (`tech.icestone.kamipulse`, Side Project · Pre-Release: iOS, Android, WebGL2)
+  - Showcase: https://icestonetech.com/kamipulse/
+  - Overview: 100% offline-first single-player 1:1 direct-feel action brick-breaker RPG featuring 16 Japanese deities and bosses across 7 chapters (43 stages), 5 UI languages (`en`, `ja`, `ko`, `zh-Hans`, `zh-Hant`), 4 AI voice-over languages (`ja`, `zh`, `en`, `ko`), and zero third-party ad/analytics SDKs.
+
+## Public Support, Privacy & Legal Endpoints
+- **Corporate Home:** https://icestonetech.com/
+- **Corporate Support Hub:** https://icestonetech.com/support/
+- **Corporate Privacy Policy (GDPR / CCPA / CPA):** https://icestonetech.com/privacy/
+- **Terms of Service:** https://icestonetech.com/terms/
+- **Legal Imprint & EU DSA Trader Disclosure:** https://icestonetech.com/legal/
+- **KamiPulse Showcase:** https://icestonetech.com/kamipulse/
+- **KamiPulse Support URL:** https://icestonetech.com/kamipulse/support/
+- **KamiPulse Privacy Policy:** https://icestonetech.com/kamipulse/privacy/
+- **Legacy App Store Policy Archives:** https://icestonetech.com/HandyTote/privacyPolicy.html and https://icestonetech.com/NovmuserAI/privacypolicy.html
