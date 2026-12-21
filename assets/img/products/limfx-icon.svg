@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">LimFx</title>
+  <desc id="desc">A three-part, asymmetric sigma-inspired LimFx mark.</desc>
+  <g fill="#395DCC">
+    <path d="M8 10h46l-7 10H16Z"/>
+    <path d="M24 27h11l4 5-8 9h-7l5-8Z"/>
+    <path d="M16 44h31l9 10H8Z"/>
+  </g>
+</svg>
