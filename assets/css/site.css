@@ -158,7 +158,7 @@ button:focus-visible {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   color: var(--ink);
   font-weight: 700;
   font-size: 18px;
@@ -171,27 +171,70 @@ button:focus-visible {
 }
 
 .brand-mark {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
   flex-shrink: 0;
 }
 
-.footer-brand img {
+.brand-wordmark {
+  height: 25px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.footer-brand img.footer-mark {
   width: 30px;
   height: 30px;
   object-fit: contain;
   flex-shrink: 0;
 }
 
-.brand-sub {
+.footer-wordmark {
+  height: 23px;
+  width: auto;
   display: block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  line-height: 1.1;
+  flex-shrink: 0;
+}
+
+/* Scroll reading-progress hairline */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #68f4ff 0%, #00b8ff 55%, #0d6efd 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 90;
+  pointer-events: none;
+}
+
+/* Tactile Ice-Blue cursor sheen on flagship dark panels */
+.has-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.has-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 232, 255, 0.085),
+    transparent 62%
+  );
+}
+
+.has-sheen:hover::after {
+  opacity: 1;
 }
 
 .nav-toggle {
@@ -1454,10 +1497,6 @@ body.theme-kamipulse .brand:hover {
   color: #ffffff;
 }
 
-body.theme-kamipulse .brand-sub {
-  color: #94a3b8;
-}
-
 body.theme-kamipulse .site-nav a {
   color: #cbd5e1;
 }
@@ -1965,6 +2004,10 @@ body.theme-kamipulse .nav-toggle {
     padding: 48px 0;
   }
 
+  .brand-wordmark {
+    height: 22px;
+  }
+
   .section,
   .section-obsidian,
   .kp-section {
@@ -1979,5 +2022,10 @@ body.theme-kamipulse .nav-toggle {
 
   .btn {
     transition: none;
+  }
+
+  .scroll-progress-bar,
+  .has-sheen::after {
+    display: none;
   }
 }

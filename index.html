@@ -22,6 +22,97 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <link rel="stylesheet" href="/assets/css/site.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://icestonetech.com/#organization",
+            "name": "IcestoneTech INC",
+            "url": "https://icestonetech.com/",
+            "logo": "https://icestonetech.com/assets/img/icestone-logo.svg",
+            "foundingDate": "2024-02-22",
+            "email": "support@icestonetech.com",
+            "description": "IcestoneTech INC provides AI-powered SaaS solutions and general software development services to global clients. A 100% AI-Native OPC operating LimFx, Novmuser, and KamiPulse.",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "1500 N Grant St, Ste R",
+              "addressLocality": "Denver",
+              "addressRegion": "CO",
+              "postalCode": "80203",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://github.com/IcestoneTech",
+              "https://limfx.ai",
+              "https://novmuser.ai"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://icestonetech.com/#website",
+            "url": "https://icestonetech.com/",
+            "name": "IcestoneTech INC",
+            "publisher": {
+              "@id": "https://icestonetech.com/#organization"
+            }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://icestonetech.com/#platforms",
+            "name": "IcestoneTech INC Flagship Platforms",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "LimFx",
+                  "applicationCategory": "EducationalApplication",
+                  "operatingSystem": "Web",
+                  "url": "https://limfx.ai",
+                  "description": "AI Math Teaching & Interactive STEM Assistant for structured symbolic derivations and step-by-step problem guidance.",
+                  "publisher": {
+                    "@id": "https://icestonetech.com/#organization"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "Novmuser",
+                  "applicationCategory": "BusinessApplication",
+                  "operatingSystem": "Web",
+                  "url": "https://novmuser.ai",
+                  "description": "AI-Native Creative Writing & Screenplay Studio with long-context story pipelines and worldbuilding bibles.",
+                  "publisher": {
+                    "@id": "https://icestonetech.com/#organization"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "VideoGame",
+                  "name": "KamiPulse: Action Breaker RPG",
+                  "applicationCategory": "GameApplication",
+                  "operatingSystem": "iOS, Android, Web",
+                  "url": "https://icestonetech.com/kamipulse/",
+                  "description": "1:1 direct-feel action brick-breaker RPG featuring 16 Japanese deities & bosses, 7 chapters (43 stages), and 100% offline-first gameplay.",
+                  "publisher": {
+                    "@id": "https://icestonetech.com/#organization"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div class="corp-strip">
@@ -42,11 +133,8 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="/">
-          <img class="brand-mark" src="/assets/img/icestone-logo.svg" alt="" width="36" height="36" />
-          <span>
-            IcestoneTech INC
-            <span class="brand-sub">AI-Native Software</span>
-          </span>
+          <img class="brand-mark" src="/assets/img/icestone-logo.svg" alt="" width="34" height="34" />
+          <img class="brand-wordmark" src="/assets/img/icestone-wordmark-dark.svg" alt="IcestoneTech INC" width="153" height="25" />
         </a>
 
         <button
@@ -259,7 +347,7 @@
                 </div>
               </div>
               <div class="card-actions">
-                <a class="btn btn-primary" href="https://limfx.ai" target="_blank" rel="noopener noreferrer">Visit limfx.ai</a>
+                <a class="btn btn-primary" href="https://limfx.ai?utm_source=icestonetech&amp;utm_medium=corporate_site" target="_blank" rel="noopener noreferrer">Visit limfx.ai</a>
                 <a class="btn btn-secondary" href="/support/">Product Support</a>
               </div>
             </article>
@@ -285,7 +373,7 @@
                 </div>
               </div>
               <div class="card-actions">
-                <a class="btn btn-primary" href="https://novmuser.ai" target="_blank" rel="noopener noreferrer">Visit novmuser.ai</a>
+                <a class="btn btn-primary" href="https://novmuser.ai?utm_source=icestonetech&amp;utm_medium=corporate_site" target="_blank" rel="noopener noreferrer">Visit novmuser.ai</a>
                 <a class="btn btn-secondary" href="/NovmuserAI/privacypolicy.html">Legacy Notice</a>
               </div>
             </article>
@@ -456,8 +544,8 @@
         <div class="footer-grid">
           <div>
             <a class="footer-brand" href="/">
-              <img src="/assets/img/icestone-logo.svg" alt="" width="30" height="30" />
-              <span>IcestoneTech INC</span>
+              <img class="footer-mark" src="/assets/img/icestone-logo.svg" alt="" width="30" height="30" />
+              <img class="footer-wordmark" src="/assets/img/icestone-wordmark-light.svg" alt="IcestoneTech INC" width="141" height="23" />
             </a>
             <address class="footer-address">
               100% AI-Native OPC · Colorado Corporation (Est. Feb 22, 2024)<br />
@@ -469,8 +557,8 @@
           <div class="footer-col">
             <h3>Platforms</h3>
             <ul class="footer-links">
-              <li><a href="https://limfx.ai" target="_blank" rel="noopener noreferrer">LimFx</a></li>
-              <li><a href="https://novmuser.ai" target="_blank" rel="noopener noreferrer">Novmuser</a></li>
+              <li><a href="https://limfx.ai?utm_source=icestonetech&amp;utm_medium=corporate_site" target="_blank" rel="noopener noreferrer">LimFx</a></li>
+              <li><a href="https://novmuser.ai?utm_source=icestonetech&amp;utm_medium=corporate_site" target="_blank" rel="noopener noreferrer">Novmuser</a></li>
               <li><a href="/kamipulse/">KamiPulse: Action Breaker RPG</a></li>
             </ul>
           </div>
@@ -503,6 +591,9 @@
       </div>
     </footer>
 
+    <script src="/assets/vendor/gsap/gsap.min.js" defer></script>
+    <script src="/assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="/assets/js/motion.js" defer></script>
     <script src="/assets/js/site.js" defer></script>
   </body>
 </html>

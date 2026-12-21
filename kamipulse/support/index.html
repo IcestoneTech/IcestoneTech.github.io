@@ -22,6 +22,75 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <link rel="stylesheet" href="/assets/css/site.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "FAQPage",
+            "name": "KamiPulse: Action Breaker RPG Support FAQ",
+            "url": "https://icestonetech.com/kamipulse/support/",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I reset local save data in KamiPulse?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Launch KamiPulse: Action Breaker RPG, open the in-game Settings menu from the title screen or pause menu, and select Settings -> Reset Save and confirm. All local chapter progress, unlocked roster state, and preferences are cleared immediately."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Paddle input feels offset or interrupted on mobile",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Make sure screen-edge system gestures or accessibility zoom magnifiers are not intercepting touches near the bottom bezel. KamiPulse tracks 1:1 relative and direct touch motion across the playfield area."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Voice-over or sound effects are muted",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "On iOS, check the physical Ring/Silent switch or Control Center silent toggle. Inside the game, verify Master, BGM, SFX, and Voice volume sliders under Settings."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Saving a highlight poster fails on iOS or Android",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "If your OS prompts for photo library write permission when exporting a poster, ensure permission is granted in system settings, or use the native Share option to send the image directly."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://icestonetech.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "KamiPulse",
+                "item": "https://icestonetech.com/kamipulse/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Support",
+                "item": "https://icestonetech.com/kamipulse/support/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div class="corp-strip">
@@ -43,10 +112,7 @@
       <div class="container header-inner">
         <a class="brand" href="/">
           <img class="brand-mark" src="/assets/img/icestone-logo.svg" alt="" width="34" height="34" />
-          <span>
-            IcestoneTech INC
-            <span class="brand-sub">AI-Native Software</span>
-          </span>
+          <img class="brand-wordmark" src="/assets/img/icestone-wordmark-dark.svg" alt="IcestoneTech INC" width="153" height="25" />
         </a>
 
         <button
@@ -216,8 +282,8 @@
         <div class="footer-grid">
           <div>
             <a class="footer-brand" href="/">
-              <img src="/assets/img/icestone-logo.svg" alt="" width="28" height="28" />
-              <span>IcestoneTech INC</span>
+              <img class="footer-mark" src="/assets/img/icestone-logo.svg" alt="" width="30" height="30" />
+              <img class="footer-wordmark" src="/assets/img/icestone-wordmark-light.svg" alt="IcestoneTech INC" width="141" height="23" />
             </a>
             <address class="footer-address">
               Colorado Corporation · Incorporated February 22, 2024<br />
@@ -238,8 +304,8 @@
             <ul class="footer-links">
               <li><a href="/">Corporate Home</a></li>
               <li><a href="/support/">Corporate Support</a></li>
-              <li><a href="https://novmuser.ai" target="_blank" rel="noopener noreferrer">Novmuser</a></li>
-              <li><a href="https://limfx.ai" target="_blank" rel="noopener noreferrer">LimFx</a></li>
+              <li><a href="https://novmuser.ai?utm_source=icestonetech&amp;utm_medium=corporate_site" target="_blank" rel="noopener noreferrer">Novmuser</a></li>
+              <li><a href="https://limfx.ai?utm_source=icestonetech&amp;utm_medium=corporate_site" target="_blank" rel="noopener noreferrer">LimFx</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -258,6 +324,9 @@
       </div>
     </footer>
 
+    <script src="/assets/vendor/gsap/gsap.min.js" defer></script>
+    <script src="/assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="/assets/js/motion.js" defer></script>
     <script src="/assets/js/site.js" defer></script>
   </body>
 </html>

@@ -1,0 +1,40 @@
+# IcestoneTech INC
+
+> IcestoneTech INC provides AI-powered SaaS solutions and general software development services to global clients. We focus on delivering intelligent, scalable, and user-friendly platforms that help businesses enhance efficiency and innovation.
+
+## Corporate Profile
+- **Legal Name:** IcestoneTech INC
+- **Entity Type:** Colorado Corporation (Incorporated February 22, 2024)
+- **Operating Model:** 100% AI-Native One-Person Company (OPC)
+- **Principal Office:** 1500 N Grant St, Ste R, Denver, CO 80203, United States
+- **Official Website:** https://icestonetech.com/
+- **Support & EU DSA Contact:** support@icestonetech.com
+- **GitHub Organization:** https://github.com/IcestoneTech
+
+## Proprietary Platforms
+1. **LimFx** — AI Math Teaching & Interactive STEM Assistant (AI EdTech SaaS)
+   - Website: https://limfx.ai
+   - Focus: Symbolic STEM reasoning, step-by-step mathematical derivations, interactive problem guidance.
+2. **Novmuser** — AI-Native Creative Writing & Screenplay Studio (AI Creative SaaS)
+   - Website: https://novmuser.ai
+   - Focus: Long-context story pipelines, industry screenplay formatting, worldbuilding & arc bibles.
+3. **KamiPulse: Action Breaker RPG** (`tech.icestone.kamipulse`) — AI-Native Interactive Game Lab
+   - Showcase: https://icestonetech.com/kamipulse/
+   - Platforms: iOS, Android, WebGL2 (Coming Soon; Wave 1: US, EU, JP, KR & Global)
+   - Languages: 5 UI languages (`en`, `ja`, `ko`, `zh-Hans`, `zh-Hant`), 4 AI voice-over languages (`ja`, `zh`, `en`, `ko`)
+   - Architecture: 100% offline-first single-player, zero third-party ad/analytics SDKs, local highlight/poster sharing.
+
+## Global Software Services
+- **AI-Powered SaaS Architecture:** Multi-tenant cloud platforms, LLM-assisted workflows, and structured knowledge pipelines.
+- **Custom Web & Mobile Platforms:** Full-stack TypeScript, Python, iOS, Android, and WebGL2 applications.
+- **AI Agent & Workflow Engineering:** Deterministic evaluation harnesses, tool-use orchestration, and operational automation.
+
+## Public Support, Privacy & Legal Endpoints
+- **Corporate Home:** https://icestonetech.com/
+- **Corporate Support Hub:** https://icestonetech.com/support/
+- **Corporate Privacy Policy (GDPR / CCPA / CPA):** https://icestonetech.com/privacy/
+- **Terms of Service:** https://icestonetech.com/terms/
+- **Legal Imprint & EU DSA Trader Disclosure:** https://icestonetech.com/legal/
+- **KamiPulse Showcase:** https://icestonetech.com/kamipulse/
+- **KamiPulse Support URL:** https://icestonetech.com/kamipulse/support/
+- **KamiPulse Privacy Policy:** https://icestonetech.com/kamipulse/privacy/
