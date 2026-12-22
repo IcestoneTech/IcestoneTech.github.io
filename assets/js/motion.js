@@ -84,8 +84,12 @@
     };
 
     var revealSelectors = [
+      ".appliance-card",
+      ".vpc-diagram-frame",
+      ".comparison-wrap",
       ".chapter-visuals",
       ".service-pillar",
+      ".corporate-mission-card",
       ".capsule-media-pair",
       ".kp-card",
       ".roster-card",

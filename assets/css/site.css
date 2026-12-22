@@ -339,33 +339,65 @@ button:focus-visible {
 .hero-section {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
-  padding: 72px 0 56px;
+  padding: 64px 0 48px;
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 24px 16px;
-  align-items: end;
+  gap: 28px 20px;
+  align-items: start;
 }
 
 .hero-narrative {
   grid-column: span 8;
-  padding-right: 40px;
+  padding-right: 32px;
   min-width: 0;
 }
 
 .hero-narrative .eyebrow {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
-.hero-mission {
-  margin: 0;
-  font-size: clamp(22px, 2.5vw, 35px);
+.hero-headline {
+  margin: 0 0 18px;
+  font-size: clamp(27px, 3vw, 42px);
   font-weight: 600;
-  line-height: 1.22;
-  letter-spacing: -0.028em;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
   color: var(--ink-strong);
+}
+
+.hero-subhead {
+  margin: 0 0 26px;
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--ink-muted);
+  max-width: 66ch;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.hero-cta-link {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--primary);
+  padding: 8px 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-cta-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .hero-index-wrap {
@@ -769,6 +801,438 @@ button:focus-visible {
   font-size: 11px;
   letter-spacing: 0.03em;
   color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Section 01 — Core Commercial Offerings (3 AWS BYOC Appliances)
+   ========================================================================== */
+.appliances-section {
+  background: var(--surface-low);
+  border-bottom: 1px solid var(--border);
+  padding: 76px 0;
+}
+
+.section-lead {
+  margin: 12px 0 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  max-width: 68ch;
+}
+
+.appliances-meta-tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  padding: 7px 12px;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.appliances-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  background: var(--surface-card);
+}
+
+.appliance-card {
+  padding: 28px 24px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  min-width: 0;
+  background: var(--surface-card);
+}
+
+.appliance-card--featured {
+  background: var(--surface-bright);
+  box-shadow: inset 0 3px 0 var(--primary);
+}
+
+.appliance-tier {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.appliance-card h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+}
+
+.appliance-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.appliance-price {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink-strong);
+}
+
+.appliance-period {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.appliance-deploy-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.appliance-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.appliance-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.appliance-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  background: var(--primary);
+}
+
+.appliance-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.appliance-anchor {
+  padding: 12px 14px;
+  background: var(--surface-low);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.appliance-anchor strong {
+  color: var(--ink-strong);
+}
+
+.appliance-foot .btn {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Section 02 — Why AWS BYOC Architecture (VPC Diagram + 3-Col Comparison)
+   ========================================================================== */
+.architecture-section {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 76px 0;
+}
+
+.vpc-diagram-frame {
+  border: 1.5px dashed var(--primary);
+  background: var(--surface-low);
+  padding: 24px;
+  margin-bottom: 44px;
+  min-width: 0;
+}
+
+.vpc-boundary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.vpc-boundary-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.vpc-boundary-title svg {
+  flex-shrink: 0;
+}
+
+.vpc-egress-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-strong);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary);
+  padding: 4px 10px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.vpc-schematic-svg {
+  width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface-card);
+}
+
+.vpc-pipeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.vpc-node {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vpc-node-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+}
+
+.vpc-node h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-strong);
+  overflow-wrap: anywhere;
+}
+
+.vpc-node p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.vpc-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+}
+
+.vpc-egress-footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.comparison-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.comparison-head h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+  background: var(--surface-card);
+  font-size: 14px;
+  table-layout: fixed;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 15px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.comparison-table thead th {
+  background: var(--surface-low);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-strong);
+}
+
+.comparison-table thead th.col-featured {
+  background: var(--primary-soft);
+  color: var(--primary);
+  box-shadow: inset 0 3px 0 var(--primary);
+}
+
+.comparison-table tbody th {
+  width: 19%;
+  font-weight: 600;
+  color: var(--ink-strong);
+  background: var(--surface-bright);
+}
+
+.comparison-table tbody td {
+  width: 27%;
+  color: var(--ink-muted);
+  line-height: 1.52;
+}
+
+.comparison-table tbody td.col-featured {
+  background: #f7fbff;
+  color: var(--ink-strong);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Section 03 — Live Production Proof Banner
+   ========================================================================== */
+.proof-intro-band {
+  background: var(--surface-low);
+  border-bottom: 1px solid var(--border);
+  padding: 64px 0 44px;
+}
+
+.proof-intro-band .eyebrow {
+  margin-bottom: 12px;
+}
+
+.proof-intro-band .chapter-title {
+  max-width: 28ch;
+}
+
+.chapter-section--alt {
+  background: var(--surface-low);
+}
+
+/* ==========================================================================
+   Section 04 — Corporate Overview & Engineering Advisory
+   ========================================================================== */
+.corporate-section {
+  background: var(--surface-low);
+  border-bottom: 1px solid var(--border);
+  padding: 68px 0;
+}
+
+.corporate-mission-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  padding: 24px 28px;
+  margin-bottom: 28px;
+}
+
+.corporate-mission-text {
+  margin: 0;
+  font-size: clamp(17px, 1.8vw, 22px);
+  font-weight: 500;
+  line-height: 1.48;
+  letter-spacing: -0.015em;
+  color: var(--ink-strong);
+}
+
+.corporate-meta-strip {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.pilot-template-box {
+  background: var(--surface-low);
+  border: 1px solid var(--border);
+  padding: 16px 18px;
+  margin: 16px 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-strong);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================
@@ -1796,6 +2260,14 @@ body.theme-kamipulse .footer-bottom-inner {
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1024px) {
+  .site-nav {
+    gap: 14px;
+  }
+
+  .site-nav a {
+    font-size: 14px;
+  }
+
   .hero-narrative {
     grid-column: span 12;
     padding-right: 0;
@@ -1803,6 +2275,18 @@ body.theme-kamipulse .footer-bottom-inner {
 
   .hero-index-wrap {
     grid-column: span 12;
+  }
+
+  .appliances-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vpc-pipeline {
+    grid-template-columns: 1fr;
+  }
+
+  .vpc-arrow svg {
+    transform: rotate(90deg);
   }
 
   .chapter-narrative,
@@ -1868,8 +2352,102 @@ body.theme-kamipulse .footer-bottom-inner {
   }
 
   .chapter-section,
-  .services-section {
+  .services-section,
+  .appliances-section,
+  .architecture-section,
+  .corporate-section {
     padding: 48px 0;
+  }
+
+  .proof-intro-band {
+    padding: 44px 0 32px;
+  }
+
+  .vpc-diagram-frame {
+    padding: 16px;
+    margin-bottom: 32px;
+  }
+
+  .vpc-schematic-svg {
+    display: none;
+  }
+
+  .corporate-mission-card {
+    padding: 18px 16px;
+  }
+
+  .appliances-meta-tag {
+    white-space: normal;
+  }
+
+  .comparison-table {
+    display: block;
+    width: 100%;
+    border: none;
+    background: transparent;
+  }
+
+  .comparison-table thead {
+    display: none;
+  }
+
+  .comparison-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .comparison-table tr {
+    display: block;
+    width: 100%;
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+  }
+
+  .comparison-table tbody th,
+  .comparison-table tbody td {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+
+  .comparison-table tbody th {
+    font-size: 15px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .comparison-table tbody td[data-label] + td[data-label] {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .comparison-table tbody td.col-featured {
+    background: var(--primary-soft);
+    padding: 10px 12px;
+    border-left: 3px solid var(--primary);
+  }
+
+  .comparison-table tbody td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+    margin-bottom: 3px;
+  }
+
+  .comparison-table tbody td.col-featured::before {
+    color: var(--primary);
   }
 
   .kamipulse-capsule {

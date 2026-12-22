@@ -6,7 +6,7 @@
     <title>Support — IcestoneTech INC</title>
     <meta
       name="description"
-      content="Official customer and technical support center for IcestoneTech INC SaaS solutions, software development services, and platforms including LimFx, Novmuser, and KamiPulse."
+      content="Official customer support, 14-Day Free BYOC PR Pilot inquiry hub, and EU DSA contact center for IcestoneTech INC AWS BYOC appliances, LimFx, Novmuser, and KamiPulse."
     />
     <link rel="canonical" href="https://icestonetech.com/support/" />
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="Support — IcestoneTech INC" />
     <meta
       property="og:description"
-      content="Official customer and technical support center for IcestoneTech INC products and software services including LimFx, Novmuser, and KamiPulse."
+      content="Official customer support, 14-Day Free BYOC PR Pilot inquiry hub, and technical documentation for IcestoneTech INC AWS BYOC appliances, LimFx, Novmuser, and KamiPulse."
     />
     <meta property="og:url" content="https://icestonetech.com/support/" />
     <meta property="og:image" content="https://icestonetech.com/assets/img/icestone-og.png" />
@@ -31,6 +31,14 @@
             "name": "IcestoneTech INC Support Center FAQ",
             "url": "https://icestonetech.com/support/",
             "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does the 14-Day Free BYOC PR Pilot work inside our AWS VPC?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "IcestoneTech INC provides a single-tenant AWS CDK or CloudFormation stack deployed inside your AWS VPC so zero source code, staging data, or telemetry ever leaves your AWS account. Email support@icestonetech.com with your GitHub org, team size, AWS region/VPC setup, and staging URL to initiate your 14-day pilot."
+                }
+              },
               {
                 "@type": "Question",
                 "name": "I cannot load WebGL2 or WebGPU features in my browser",
@@ -87,9 +95,11 @@
         </a>
 
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="/#chapter-01">Platforms</a>
-          <a href="/#chapter-03">Services</a>
-          <a href="/#footer">Company</a>
+          <a href="/#appliances">Appliances</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/#production-proof">Production Proof</a>
+          <a href="/support/" aria-current="page">Support</a>
+          <a href="/#corporate">Company</a>
           <span class="nav-divider" aria-hidden="true"></span>
           <a class="nav-interactive" href="/kamipulse/">Interactive</a>
         </nav>
@@ -117,9 +127,11 @@
       <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer hidden>
         <div class="container mobile-drawer-inner">
           <ul class="mobile-drawer-list">
-            <li><a href="/#chapter-01">Platforms</a></li>
-            <li><a href="/#chapter-03">Services</a></li>
-            <li><a href="/#footer">Company</a></li>
+            <li><a href="/#appliances">Appliances</a></li>
+            <li><a href="/#architecture">Architecture</a></li>
+            <li><a href="/#production-proof">Production Proof</a></li>
+            <li><a href="/support/" aria-current="page">Support</a></li>
+            <li><a href="/#corporate">Company</a></li>
           </ul>
           <div class="mobile-drawer-side">
             <a href="/kamipulse/">
@@ -155,14 +167,17 @@
           <h2>Support Navigation</h2>
           <ul class="doc-toc">
             <li><a href="#contact">Direct Contact</a></li>
+            <li><a href="#byoc-pilot">14-Day Free BYOC PR Pilot</a></li>
             <li><a href="#products">Product Support Links</a></li>
             <li><a href="#requirements">Device Requirements</a></li>
             <li><a href="#faq">Troubleshooting FAQ</a></li>
             <li><a href="#bug-report">How to Report a Bug</a></li>
           </ul>
           <div class="doc-meta-box">
-            <strong>Primary Support Email</strong>
+            <strong>Primary Support &amp; EU DSA Email</strong>
             <a href="mailto:support@icestonetech.com">support@icestonetech.com</a>
+            <strong style="margin-top: 10px;">EU DSA Contact Telephone</strong>
+            <a href="tel:+17347063087">+1 (734) 706-3087</a>
             <strong style="margin-top: 10px;">Postal Address</strong>
             IcestoneTech INC<br />
             1500 N Grant St, Ste R, Denver, CO 80203, United States
@@ -176,9 +191,10 @@
             or privacy and legal questions, contact IcestoneTech INC directly:
           </p>
           <div class="callout">
-            <p class="callout-title">Official Support Contact</p>
+            <p class="callout-title">Official Support &amp; EU DSA Contact</p>
             <p>
               Email: <a href="mailto:support@icestonetech.com"><strong>support@icestonetech.com</strong></a><br />
+              Telephone: <a href="tel:+17347063087"><strong>+1 (734) 706-3087</strong></a><br />
               Mailing Address: <strong>IcestoneTech INC</strong>, 1500 N Grant St, Ste R, Denver, CO 80203, United States
             </p>
           </div>
@@ -187,6 +203,29 @@
             Time). Support inquiries are handled in English, with translated review for Japanese, Korean, and Chinese
             submissions.
           </p>
+
+          <h2 id="byoc-pilot">14-Day Free BYOC PR Pilot (Zero-Cookie Inquiry)</h2>
+          <p>
+            Fast-shipping US and EU B2B SaaS engineering teams can evaluate <strong>Icestone PR &amp; QA Guard</strong>
+            ($2,200/mo) or <strong>Icestone Release-to-Launch Bundle</strong> ($3,800/mo) inside their own AWS VPC with
+            a 14-day pilot — zero cookies, zero web tracking forms, and zero staging data egress.
+          </p>
+          <p>
+            <a
+              class="btn btn-primary"
+              href="mailto:support@icestonetech.com?subject=14-Day%20Free%20BYOC%20PR%20Pilot%20Request&amp;body=Company%20%2F%20GitHub%20Org%3A%0ATeam%20Size%20(Engineers)%3A%0AAWS%20Region%20%26%20VPC%20Setup%3A%0APrimary%20Stack%20%26%20Staging%20URL%3A%0ATarget%20Timeline%3A"
+            >
+              Open Pre-Filled Pilot Email
+            </a>
+          </p>
+          <div class="pilot-template-box" aria-label="Plain-text BYOC PR Pilot inquiry template">To: support@icestonetech.com
+Subject: 14-Day Free BYOC PR Pilot Request
+
+Company / GitHub Org:
+Team Size (Engineers):
+AWS Region &amp; VPC Setup:
+Primary Stack &amp; Staging URL:
+Target Timeline:</div>
 
           <h2 id="products">Product-Specific Support</h2>
           <table class="info-table">
@@ -198,6 +237,11 @@
               </tr>
             </thead>
             <tbody>
+              <tr>
+                <td data-label="Product"><strong>Icestone AWS BYOC Appliances</strong></td>
+                <td data-label="Status &amp; Identifier">PR &amp; QA Guard ($2,200/mo) · Release-to-Launch Bundle ($3,800/mo) · Knowledge &amp; Ops Pod (+$2,000/mo)</td>
+                <td data-label="Support Resource"><a href="mailto:support@icestonetech.com?subject=14-Day%20Free%20BYOC%20PR%20Pilot%20Request">support@icestonetech.com</a></td>
+              </tr>
               <tr>
                 <td data-label="Product"><strong>LimFx</strong></td>
                 <td data-label="Status &amp; Identifier">Web / PWA Platform (<a href="https://limfx.ai" target="_blank" rel="noopener noreferrer">limfx.ai</a> / <a href="https://limfx.cn" target="_blank" rel="noopener noreferrer">limfx.cn</a>)</td>

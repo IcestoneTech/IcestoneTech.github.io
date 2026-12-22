@@ -11,7 +11,25 @@
 - **EU DSA Contact Telephone:** +1 (734) 706-3087
 - **GitHub Organization:** https://github.com/IcestoneTech
 
-## Self-Operated AI SaaS Platforms (Live)
+## Core Commercial Offerings — US/EU B2B SaaS AWS BYOC Autonomous Cloud QA & Release Appliances
+Deployed as single-tenant AWS CDK / CloudFormation stacks 100% inside the customer's AWS VPC with zero staging data, source code, or telemetry egress. Month-to-month pricing with no annual lock-in; 14-Day Free BYOC PR Pilot available via `support@icestonetech.com` (`https://icestonetech.com/support/#byoc-pilot`).
+
+1. **Icestone PR & QA Guard** — `$2,200 / month` (`Core BYOC Appliance`)
+   - Deployed inside customer's own AWS VPC with direct access to private staging services and test databases (zero public internet exposure).
+   - Every GitHub Pull Request triggers cross-model adversarial code review, real headless-browser zero-flake E2E verification, and code-level root-cause localization with automated fix patch generation upon regression.
+   - Saves ~70% vs legacy outsourced QA ($80k+/yr with staging exposure); eliminates 100% of engineer test-script writing and flaky-test maintenance vs DIY cloud test tools.
+2. **Icestone Release-to-Launch Bundle** — `$3,800 / month` (`Guard + Automated Release Video & Docs`)
+   - Includes all `Icestone PR & QA Guard` capabilities.
+   - After every major release PR passes QA and merges, captures real verified product UI and synthesizes zero-UI-hallucination HD product launch videos (`16:9` web/YouTube + `9:16` social) plus synchronized compiled help documentation within 10 minutes — routed to team Slack for one-click human publish approval.
+3. **Icestone Enterprise Knowledge & Ops Pod** — `+$2,000 / month` Add-on (`or Custom Enterprise BYOC`)
+   - Powered by a 4-tier compiled engineering memory architecture (`Hot Pointer / Compiled Wiki Specs / Immutable Audit Log / Deterministic Lint`) with code-level red-line human approval gates — handling L2 technical support and engineering ops SOPs while compounding auditable enterprise knowledge assets.
+
+## Architecture & Sovereignty Guarantee
+- **Customer AWS VPC Boundary:** `GitHub PR Webhook -> In-VPC Adversarial Reviewer & Real-Browser Runner -> Fix Patch / Release Media & Compiled Docs -> Human Approval Gate`
+- **Target Use Cases:** BYOC autonomous QA inside AWS VPC, AI PR regression testing inside AWS, zero-flake headless-browser E2E gates, automated real-UI release video & technical docs, single-tenant AWS CDK / CloudFormation deployment.
+
+## Live Production Proof (Self-Operated AI SaaS Platforms)
+Production platforms engineered, verified, and operated 24/7 on Icestone autonomous infrastructure:
 1. **LimFx — Interactive Math Lab: Visual Step-by-Step Solver** (`Web / PWA Live globally & in China`)
    - Official Website: https://limfx.ai
    - China Regional Portal: https://limfx.cn
@@ -27,10 +45,10 @@
    - Terms of Service: https://novmuser.ai/terms
    - Focus: AI-assisted creative writing and screenplay studio for screenwriters and novelists — multi-format `.txt`/`.fountain`/`.fdx`/`.pdf`/`.docx` import, editable candidate drafts with 3-way conflict rebase, 3 AI partner roles, Inspiration Library, 100% creator IP ownership, and zero AI training on private manuscripts.
 
-## Enterprise Services
-- **AI-Powered SaaS Architecture:** End-to-end system design for multi-tenant AI applications, model orchestration layers, deterministic verification workflows, and resilient inference pipelines built for production scale.
-- **Custom Software Engineering:** Full-stack web, API, and internal tooling development delivered with strict type safety, maintainable architecture, and predictable release cycles.
-- **Cloud & Integration Advisory:** Infrastructure modernization, cross-region deployment strategy, and third-party enterprise system integration for global operating teams.
+## Enterprise Engineering & Advisory
+- **AWS BYOC & AI SaaS Architecture:** Single-tenant AWS CDK and CloudFormation appliances, cross-model verification pipelines, and zero-egress inference workflows.
+- **Custom Software Engineering:** Full-stack web, API, and developer tooling delivery built with strict type safety, deterministic test gates, and predictable release automation.
+- **Cloud & Integration Advisory:** Infrastructure modernization, multi-region deployment strategy, and enterprise system integration for US and EU SaaS engineering organizations.
 
 ## Side Venture
 - **KamiPulse: Action Breaker RPG** (`tech.icestone.kamipulse`, Side Venture · Pre-release: iOS, Android, WebGL2)
@@ -39,7 +57,7 @@
 
 ## Public Support, Privacy & Legal Endpoints
 - **Corporate Home:** https://icestonetech.com/
-- **Corporate Support Hub:** https://icestonetech.com/support/
+- **Corporate Support & BYOC Pilot Hub:** https://icestonetech.com/support/
 - **Corporate Privacy Policy (GDPR / CCPA / CPA):** https://icestonetech.com/privacy/
 - **Terms of Service:** https://icestonetech.com/terms/
 - **Legal Imprint & EU DSA Trader Disclosure:** https://icestonetech.com/legal/
