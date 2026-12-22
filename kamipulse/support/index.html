@@ -3,12 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KamiPulse Support — KamiPulse: Action Breaker RPG | IcestoneTech INC</title>
+    <title data-title-map='{"en":"KamiPulse Support — KamiPulse: Action Breaker RPG | IcestoneTech INC","ja":"神脈破界 カミパルス サポート — 公式サポートガイド | IcestoneTech INC","ko":"카미펄스: 신맥파계 지원 — 공식 고객지원 안내 | IcestoneTech INC","zh-Hans":"神脉破界 KamiPulse 支持与常见问题 — 官方支持页 | IcestoneTech INC","zh-Hant":"神脈破界 KamiPulse 支援與常見問題 — 官方支援頁 | IcestoneTech INC"}'>KamiPulse Support — KamiPulse: Action Breaker RPG | IcestoneTech INC</title>
     <meta
       name="description"
       content="Official Support URL for KamiPulse: Action Breaker RPG (tech.icestone.kamipulse) by IcestoneTech INC. Includes save reset instructions, offline-first gameplay notes, device requirements, and bug reporting."
     />
     <link rel="canonical" href="https://icestonetech.com/kamipulse/support/" />
+    <link rel="alternate" hreflang="x-default" href="https://icestonetech.com/kamipulse/support/" />
+    <link rel="alternate" hreflang="en" href="https://icestonetech.com/kamipulse/support/" />
+    <link rel="alternate" hreflang="ja" href="https://icestonetech.com/kamipulse/support/?lang=ja" />
+    <link rel="alternate" hreflang="ko" href="https://icestonetech.com/kamipulse/support/?lang=ko" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://icestonetech.com/kamipulse/support/?lang=zh-Hans" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://icestonetech.com/kamipulse/support/?lang=zh-Hant" />
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/assets/img/favicon-32x32.png" type="image/png" sizes="32x32" />
@@ -25,6 +31,13 @@
     <meta property="og:image" content="https://icestonetech.com/assets/img/kamipulse-og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KamiPulse Support — KamiPulse: Action Breaker RPG | IcestoneTech INC" />
+    <meta
+      name="twitter:description"
+      content="Official Support URL for KamiPulse: Action Breaker RPG (tech.icestone.kamipulse) by IcestoneTech INC. Includes save reset instructions, offline-first gameplay notes, device requirements, and bug reporting."
+    />
+    <meta name="twitter:image" content="https://icestonetech.com/assets/img/kamipulse-og.png" />
     <link rel="stylesheet" href="/assets/css/site.css" />
     <script type="application/ld+json">
       {
@@ -37,10 +50,10 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "How do I reset local save data in KamiPulse?",
+                "name": "How do I clear local save data in KamiPulse?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Launch KamiPulse: Action Breaker RPG, open the in-game Settings menu from the title screen or pause menu, and select Settings -> Reset Save and confirm. All local chapter progress, unlocked roster state, and preferences are cleared immediately."
+                  "text": "Launch KamiPulse: Action Breaker RPG, open the in-game Settings menu from the title screen or pause menu, and select Settings -> Clear Save & Restart and confirm (or use Open Source Credits & Privacy -> 1-Tap GDPR/CCPA Erase All Data). All local chapter progress, unlocked roster state, and preferences are cleared immediately."
                 }
               },
               {
@@ -56,7 +69,7 @@
                 "name": "Voice-over or sound effects are muted",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "On iOS, check the physical Ring/Silent switch or Control Center silent toggle. Inside the game, verify Master, BGM, SFX, and Voice volume sliders under Settings."
+                  "text": "On iOS, check the physical Ring/Silent switch or Control Center silent toggle. Inside the game, verify BGM, SFX, and Voice volume sliders under Settings."
                 }
               },
               {
@@ -160,14 +173,23 @@
       <section class="page-banner">
         <div class="container">
           <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
+            <a href="/" data-i18n="bc.home">Home</a>
             <span aria-hidden="true">/</span>
-            <a href="/kamipulse/">KamiPulse</a>
+            <a href="/kamipulse/" data-i18n="bc.kp">KamiPulse</a>
             <span aria-hidden="true">/</span>
-            <span>Support</span>
+            <span data-i18n="bc.curr">Support</span>
           </nav>
-          <h1>KamiPulse: Action Breaker RPG — Support</h1>
-          <p>
+
+          <div class="lang-bar" role="group" aria-label="Language selector" data-i18n-aria="lang.aria">
+            <button class="lang-btn" type="button" data-lang-btn="en" aria-pressed="true">English</button>
+            <button class="lang-btn" type="button" data-lang-btn="ja" aria-pressed="false">日本語</button>
+            <button class="lang-btn" type="button" data-lang-btn="ko" aria-pressed="false">한국어</button>
+            <button class="lang-btn" type="button" data-lang-btn="zh-Hans" aria-pressed="false">简体中文</button>
+            <button class="lang-btn" type="button" data-lang-btn="zh-Hant" aria-pressed="false">繁體中文</button>
+          </div>
+
+          <h1 data-i18n="banner.title">KamiPulse: Action Breaker RPG — Support</h1>
+          <p data-i18n-html="banner.lead">
             Official App Store &amp; Google Play Support URL for <strong>KamiPulse: Action Breaker RPG</strong>
             (<span class="code-pill">tech.icestone.kamipulse</span>), published by IcestoneTech INC.
           </p>
@@ -176,35 +198,35 @@
 
       <div class="container doc-layout">
         <aside class="doc-sidebar">
-          <h2>Quick Links</h2>
+          <h2 data-i18n="side.title">Quick Links</h2>
           <ul class="doc-toc">
-            <li><a href="#contact">Support Contact</a></li>
-            <li><a href="#offline-notes">Offline-First Gameplay</a></li>
-            <li><a href="#reset-save">Resetting Local Save Data</a></li>
-            <li><a href="#device-req">Device Requirements</a></li>
-            <li><a href="#faq">Troubleshooting FAQ</a></li>
-            <li><a href="#bug-report">Bug Report Guidance</a></li>
+            <li><a href="#contact" data-i18n="toc.contact">Support Contact</a></li>
+            <li><a href="#offline-notes" data-i18n="toc.offline">Offline-First Gameplay</a></li>
+            <li><a href="#reset-save" data-i18n="toc.reset">Clearing Local Save Data</a></li>
+            <li><a href="#device-req" data-i18n="toc.device">Device Requirements</a></li>
+            <li><a href="#faq" data-i18n="toc.faq">Troubleshooting FAQ</a></li>
+            <li><a href="#bug-report" data-i18n="toc.bug">Bug Report Guidance</a></li>
           </ul>
           <div class="doc-meta-box">
-            <strong>App Identifier</strong>
+            <strong data-i18n="meta.idLabel">App Identifier</strong>
             <span class="code-pill">tech.icestone.kamipulse</span>
-            <strong style="margin-top: 10px;">Support Email</strong>
+            <strong style="margin-top: 10px;" data-i18n="meta.emailLabel">Support Email</strong>
             <a href="mailto:support@icestonetech.com">support@icestonetech.com</a>
-            <strong style="margin-top: 10px;">Related</strong>
-            <a href="/kamipulse/privacy/">KamiPulse Privacy Policy</a>
+            <strong style="margin-top: 10px;" data-i18n="meta.relatedLabel">Related</strong>
+            <a href="/kamipulse/privacy/" data-i18n="meta.privacyLink">KamiPulse Privacy Policy</a>
           </div>
         </aside>
 
         <article class="doc-article">
-          <h2 id="contact">Contact KamiPulse Support</h2>
+          <h2 id="contact" data-i18n="s1.heading">Contact KamiPulse Support</h2>
           <div class="callout">
-            <p class="callout-title">Player &amp; Reviewer Support Channel</p>
-            <p>
+            <p class="callout-title" data-i18n="s1.calloutTitle">Player &amp; Reviewer Support Channel</p>
+            <p data-i18n-html="s1.calloutBody">
               Email: <a href="mailto:support@icestonetech.com"><strong>support@icestonetech.com</strong></a><br />
               Publisher: <strong>IcestoneTech INC</strong> · 1500 N Grant St, Ste R, Denver, CO 80203, United States
             </p>
           </div>
-          <p>
+          <p data-i18n-html="s1.p1">
             Include <strong>KamiPulse</strong> in your email subject line for fastest routing. We support inquiries
             related to gameplay issues, audio/localization feedback across our 5 UI languages
             (<span class="code-pill">en</span> / <span class="code-pill">ja</span> / <span class="code-pill">ko</span> / <span class="code-pill">zh-Hans</span> / <span class="code-pill">zh-Hant</span>)
@@ -212,80 +234,80 @@
             and local save management.
           </p>
 
-          <h2 id="offline-notes">Offline-First Gameplay Notes</h2>
+          <h2 id="offline-notes" data-i18n="s2.heading">Offline-First Gameplay Notes</h2>
           <ul>
-            <li><strong>No Account Required:</strong> KamiPulse is a 100% offline-first single-player game. You never need to create an account or sign in to play all 7 chapters (43 stages) or 0-stamina 18-ball Catharsis Fever mode.</li>
-            <li><strong>On-Device Progress:</strong> Campaign stage clears, unlocked deities/allies, settings, and audio preferences are saved exclusively on your device.</li>
-            <li><strong>Local Highlight &amp; Poster Sharing:</strong> Highlight clips and victory posters are rendered locally on your device and shared only when you explicitly choose a destination through your device's native share sheet or save-to-device action.</li>
+            <li data-i18n-html="s2.li1"><strong>No Account Required:</strong> KamiPulse is a 100% offline-first single-player game. You never need to create an account or sign in to play all 7 chapters (43 stages) or 0-stamina 18-ball Catharsis Fever mode.</li>
+            <li data-i18n-html="s2.li2"><strong>On-Device Progress:</strong> Campaign stage clears, unlocked deities/allies, settings, and audio preferences are saved exclusively on your device.</li>
+            <li data-i18n-html="s2.li3"><strong>Local Highlight &amp; Poster Sharing:</strong> Highlight clips and victory posters are rendered locally on your device and shared only when you explicitly choose a destination through your device's native share sheet or save-to-device action.</li>
           </ul>
 
-          <h2 id="reset-save">How to Reset Local Save Data</h2>
-          <p>
+          <h2 id="reset-save" data-i18n="s3.heading">How to Clear Local Save Data</h2>
+          <p data-i18n="s3.p1">
             Because all KamiPulse save data lives directly on your device with no remote server copy, you have complete
             instant control over deletion:
           </p>
           <ol>
-            <li>Launch <strong>KamiPulse: Action Breaker RPG</strong>.</li>
-            <li>Open the in-game <strong>Settings</strong> menu from the title screen or pause menu.</li>
-            <li>Select <strong>Settings &rarr; Reset Save</strong> and confirm the prompt.</li>
-            <li>All local chapter progress, unlocked roster state, and preferences are cleared immediately.</li>
+            <li data-i18n-html="s3.ol1">Launch <strong>KamiPulse: Action Breaker RPG</strong>.</li>
+            <li data-i18n-html="s3.ol2">Open the in-game <strong>Settings</strong> menu from the title screen or pause menu.</li>
+            <li data-i18n-html="s3.ol3">Select <strong>Settings &rarr; Clear Save &amp; Restart</strong> and confirm the prompt (or open <strong>Open Source Credits &amp; Privacy &rarr; 1-Tap GDPR/CCPA Erase All Data</strong> for complete privacy erasure).</li>
+            <li data-i18n="s3.ol4">All local chapter progress, unlocked roster state, and preferences are cleared immediately.</li>
           </ol>
-          <p>
+          <p data-i18n="s3.p2">
             On iOS and Android, uninstalling the app also removes the app's sandboxed local storage. On WebGL2 browsers,
             clearing site storage for the game origin also clears local save data.
           </p>
 
-          <h2 id="device-req">Device &amp; Platform Requirements</h2>
+          <h2 id="device-req" data-i18n="s4.heading">Device &amp; Platform Requirements</h2>
           <table class="info-table">
             <tbody>
               <tr>
-                <th>iOS / iPadOS</th>
-                <td>iOS 15.0 or newer; Metal-capable device (iPhone XS / A12 Bionic or newer recommended).</td>
+                <th data-i18n="s4.r1th">iOS / iPadOS</th>
+                <td data-i18n="s4.r1td">iOS 15.0 or newer; Metal-capable device (iPhone XS / A12 Bionic or newer recommended).</td>
               </tr>
               <tr>
-                <th>Android</th>
-                <td>Android 10 (API 29) or newer; OpenGL ES 3.0 / Vulkan; 3 GB RAM or higher recommended.</td>
+                <th data-i18n="s4.r2th">Android</th>
+                <td data-i18n="s4.r2td">Android 10 (API 29) or newer; OpenGL ES 3.0 / Vulkan; 3 GB RAM or higher recommended.</td>
               </tr>
               <tr>
-                <th>WebGL2</th>
-                <td>Desktop or mobile Safari, Chrome, Edge, or Firefox with WebGL2 and hardware acceleration enabled.</td>
+                <th data-i18n="s4.r3th">WebGL2</th>
+                <td data-i18n="s4.r3td">Desktop or mobile Safari, Chrome, Edge, or Firefox with WebGL2 and hardware acceleration enabled.</td>
               </tr>
               <tr>
-                <th>Network</th>
-                <td>Not required for gameplay. Used only for initial app download or updates via your platform store.</td>
+                <th data-i18n="s4.r4th">Network</th>
+                <td data-i18n="s4.r4td">Not required for gameplay. Used only for initial app download or updates via your platform store.</td>
               </tr>
             </tbody>
           </table>
 
-          <h2 id="faq">Troubleshooting FAQ</h2>
-          <h3>Paddle input feels offset or interrupted on mobile</h3>
-          <p>
+          <h2 id="faq" data-i18n="s5.heading">Troubleshooting FAQ</h2>
+          <h3 data-i18n="s5.q1">Paddle input feels offset or interrupted on mobile</h3>
+          <p data-i18n="s5.a1">
             Make sure screen-edge system gestures or accessibility zoom magnifiers are not intercepting touches near
             the bottom bezel. KamiPulse tracks 1:1 relative and direct touch motion across the playfield area.
           </p>
 
-          <h3>Voice-over or sound effects are muted</h3>
-          <p>
+          <h3 data-i18n="s5.q2">Voice-over or sound effects are muted</h3>
+          <p data-i18n-html="s5.a2">
             On iOS, check the physical Ring/Silent switch or Control Center silent toggle. Inside the game, verify
-            Master, BGM, SFX, and Voice volume sliders under <strong>Settings</strong>.
+            <strong>BGM, SFX, and Voice</strong> volume sliders under <strong>Settings</strong>.
           </p>
 
-          <h3>Saving a highlight poster fails on iOS or Android</h3>
-          <p>
+          <h3 data-i18n="s5.q3">Saving a highlight poster fails on iOS or Android</h3>
+          <p data-i18n="s5.a3">
             If your OS prompts for photo library write permission when exporting a poster, ensure permission is granted
             in system settings, or use the native Share option to send the image directly.
           </p>
 
-          <h2 id="bug-report">Bug Report Checklist</h2>
-          <p>
+          <h2 id="bug-report" data-i18n="s6.heading">Bug Report Checklist</h2>
+          <p data-i18n-html="s6.p1">
             When writing to <a href="mailto:support@icestonetech.com">support@icestonetech.com</a>, please share:
           </p>
           <ul>
-            <li>Platform (iOS, Android, or WebGL2 browser) and OS version</li>
-            <li>Device model (e.g., iPhone 15 Pro, Pixel 8)</li>
-            <li>Chapter / Stage number or mode (e.g., Chapter 3 Stage 4, or Catharsis Fever)</li>
-            <li>UI language and Voice-over language selected</li>
-            <li>Brief description of what happened and steps to reproduce it</li>
+            <li data-i18n="s6.li1">Platform (iOS, Android, or WebGL2 browser) and OS version</li>
+            <li data-i18n="s6.li2">Device model (e.g., iPhone 15 Pro, Pixel 8)</li>
+            <li data-i18n="s6.li3">Chapter / Stage number or mode (e.g., Chapter 3 Stage 4, or Catharsis Fever)</li>
+            <li data-i18n="s6.li4">UI language and Voice-over language selected</li>
+            <li data-i18n="s6.li5">Brief description of what happened and steps to reproduce it</li>
           </ul>
         </article>
       </div>
@@ -319,6 +341,239 @@
         </nav>
       </div>
     </footer>
+
+    <script id="kp-i18n" type="application/json">
+      {
+        "ja": {
+          "lang.aria": "言語選択",
+          "bc.home": "ホーム",
+          "bc.kp": "神脈破界 カミパルス",
+          "bc.curr": "サポート",
+          "banner.title": "神脈破界 カミパルス — 公式サポート",
+          "banner.lead": "<strong>IcestoneTech INC</strong> が公開する『<strong>神脈破界 カミパルス</strong>』（<span class=\"code-pill\">tech.icestone.kamipulse</span>）の App Store / Google Play 公式サポート窓口ページです。",
+          "side.title": "クイックリンク",
+          "toc.contact": "サポート窓口",
+          "toc.offline": "完全オフライン仕様",
+          "toc.reset": "ローカルセーブの削除方法",
+          "toc.device": "対応デバイス・動作環境",
+          "toc.faq": "トラブルシューティング FAQ",
+          "toc.bug": "不具合報告チェックリスト",
+          "meta.idLabel": "アプリ識別子",
+          "meta.emailLabel": "サポートメール",
+          "meta.relatedLabel": "関連ページ",
+          "meta.privacyLink": "KamiPulse プライバシーポリシー",
+          "s1.heading": "KamiPulse サポートへの連絡",
+          "s1.calloutTitle": "プレイヤー・審査担当者向けサポート窓口",
+          "s1.calloutBody": "メール：<a href=\"mailto:support@icestonetech.com\"><strong>support@icestonetech.com</strong></a><br />パブリッシャー：<strong>IcestoneTech INC</strong> · 1500 N Grant St, Ste R, Denver, CO 80203, United States",
+          "s1.p1": "迅速な振り分けのため、メール件名に <strong>KamiPulse</strong> をご記載ください。ゲームプレイに関するお問い合わせ、UI 5言語（<span class=\"code-pill\">en</span> / <span class=\"code-pill\">ja</span> / <span class=\"code-pill\">ko</span> / <span class=\"code-pill\">zh-Hans</span> / <span class=\"code-pill\">zh-Hant</span>）およびボイス 4言語（<span class=\"code-pill\">ja</span> / <span class=\"code-pill\">zh</span> / <span class=\"code-pill\">en</span> / <span class=\"code-pill\">ko</span>）の音声・ローカライズに関するご意見、ローカルセーブ管理のご相談に対応しています。",
+          "s2.heading": "完全オフライン仕様に関するご案内",
+          "s2.li1": "<strong>アカウント登録不要：</strong>『神脈破界 カミパルス』は100%オフライン動作のシングルプレイヤーゲームです。全7章（43ステージ）およびスタミナ消費ゼロの18球カタルシス解放モードのプレイに、アカウント作成やサインインは一切不要です。",
+          "s2.li2": "<strong>端末内ローカル保存：</strong>章のクリア状況、解放した神々・仲間、各種設定や音量設定は、すべてお使いの端末内にのみ保存されます。",
+          "s2.li3": "<strong>ローカルでのハイライト・勝利ポスター共有：</strong>ハイライト映像や勝利ポスターは端末内で生成され、お客様がOS標準の共有シートまたは端末保存操作を明示的に実行した場合のみ外部へ共有・保存されます。",
+          "s3.heading": "ローカルセーブデータの削除方法",
+          "s3.p1": "すべてのセーブデータはリモートサーバーにコピーを持たず端末内に直接保存されるため、いつでも即座に削除できます：",
+          "s3.ol1": "<strong>『神脈破界 カミパルス』</strong>を起動します。",
+          "s3.ol2": "タイトル画面またはポーズメニューからゲーム内の<strong>「設定（Settings）」</strong>を開きます。",
+          "s3.ol3": "<strong>設定 &rarr; セーブ消去して再起動（Settings &rarr; Clear Save &amp; Restart）</strong>を選択して確定します（より包括的なプライバシー消去を行う場合は、<strong>OSSクレジット＆プライバシー &rarr; ワンタップGDPR/CCPA全データ消去（Open Source Credits &amp; Privacy &rarr; 1-Tap GDPR/CCPA Erase All Data）</strong>も利用できます）。",
+          "s3.ol4": "ローカルの章進行状況、解放済みキャラクター状態、各種設定が即座に消去されます。",
+          "s3.p2": "iOS / Android ではアプリをアンインストールすることでも、アプリ専用のサンドボックス領域にあるローカルデータが削除されます。WebGL2 ブラウザでは、対象オリジンのサイトデータを消去することでセーブデータを消去できます。",
+          "s4.heading": "対応デバイス・プラットフォーム要件",
+          "s4.r1th": "iOS / iPadOS",
+          "s4.r1td": "iOS 15.0 以降、Metal 対応デバイス（iPhone XS / A12 Bionic 以降推奨）。",
+          "s4.r2th": "Android",
+          "s4.r2td": "Android 10 (API 29) 以降、OpenGL ES 3.0 / Vulkan 対応、RAM 3 GB 以上推奨。",
+          "s4.r3th": "WebGL2",
+          "s4.r3td": "WebGL2 およびハードウェアアクセラレーションが有効なデスクトップ / モバイル版 Safari、Chrome、Edge、Firefox。",
+          "s4.r4th": "ネットワーク",
+          "s4.r4td": "ゲームプレイには不要です。各ストアからの初回ダウンロードおよびアップデート時にのみ使用します。",
+          "s5.heading": "トラブルシューティング FAQ",
+          "s5.q1": "モバイルでパドル操作がずれる・途中で途切れる",
+          "s5.a1": "画面下端のシステムジェスチャーやアクセシビリティの拡大鏡機能などが下部ベゼル付近のタッチ入力に干渉していないかご確認ください。KamiPulse はプレイフィールド全体での1:1相対・ダイレクトタッチ追従に対応しています。",
+          "s5.q2": "ボイスや効果音が鳴らない",
+          "s5.a2": "iOS の場合は本体の着信/消音スイッチやコントロールセンターの消音設定をご確認ください。ゲーム内の<strong>「設定（Settings）」</strong>で <strong>BGM、SFX、ボイス（BGM, SFX, and Voice）</strong>の各音量スライダーが0になっていないかご確認ください。",
+          "s5.q3": "iOS / Android で勝利ポスターの保存に失敗する",
+          "s5.a3": "ポスター書き出し時にOSから写真ライブラリへの書き込み権限を求められた場合は、端末のシステム設定で権限を許可するか、OS標準の共有機能から画像を直接送信してください。",
+          "s6.heading": "不具合報告チェックリスト",
+          "s6.p1": "<a href=\"mailto:support@icestonetech.com\">support@icestonetech.com</a> へご連絡の際は、以下の情報をお知らせください：",
+          "s6.li1": "ご利用プラットフォーム（iOS、Android、または WebGL2 ブラウザ）と OS バージョン",
+          "s6.li2": "端末モデル名（例：iPhone 15 Pro、Pixel 8）",
+          "s6.li3": "発生した章・ステージ番号またはモード（例：第3章 ステージ4、カタルシスフィーバーなど）",
+          "s6.li4": "選択中の UI 言語およびボイス言語",
+          "s6.li5": "発生した現象の概要と再現手順"
+        },
+        "ko": {
+          "lang.aria": "언어 선택",
+          "bc.home": "홈",
+          "bc.kp": "카미펄스: 신맥파계",
+          "bc.curr": "고객지원",
+          "banner.title": "카미펄스: 신맥파계 — 공식 고객지원",
+          "banner.lead": "<strong>IcestoneTech INC</strong>가 퍼블리싱하는 <strong>카미펄스: 신맥파계</strong>(<span class=\"code-pill\">tech.icestone.kamipulse</span>)의 App Store 및 Google Play 공식 지원 URL입니다.",
+          "side.title": "빠른 이동",
+          "toc.contact": "고객지원 연락처",
+          "toc.offline": "오프라인 우선 게임 안내",
+          "toc.reset": "로컬 세이브 데이터 삭제",
+          "toc.device": "기기 및 플랫폼 요구 사양",
+          "toc.faq": "문제 해결 FAQ",
+          "toc.bug": "버그 리포트 작성 안내",
+          "meta.idLabel": "앱 식별자",
+          "meta.emailLabel": "지원 이메일",
+          "meta.relatedLabel": "관련 문서",
+          "meta.privacyLink": "KamiPulse 개인정보 처리방침",
+          "s1.heading": "KamiPulse 고객지원 문의",
+          "s1.calloutTitle": "플레이어 및 스토어 검수 지원 채널",
+          "s1.calloutBody": "이메일: <a href=\"mailto:support@icestonetech.com\"><strong>support@icestonetech.com</strong></a><br />퍼블리셔: <strong>IcestoneTech INC</strong> · 1500 N Grant St, Ste R, Denver, CO 80203, United States",
+          "s1.p1": "신속한 처리를 위해 이메일 제목에 <strong>KamiPulse</strong>를 포함해 주세요. 게임플레이 문제, 5개 UI 언어(<span class=\"code-pill\">en</span> / <span class=\"code-pill\">ja</span> / <span class=\"code-pill\">ko</span> / <span class=\"code-pill\">zh-Hans</span> / <span class=\"code-pill\">zh-Hant</span>) 및 4개 음성 언어(<span class=\"code-pill\">ja</span> / <span class=\"code-pill\">zh</span> / <span class=\"code-pill\">en</span> / <span class=\"code-pill\">ko</span>) 현지화·오디오 피드백, 로컬 세이브 관리 문의를 지원합니다.",
+          "s2.heading": "100% 오프라인 우선 게임플레이 안내",
+          "s2.li1": "<strong>계정 불필요:</strong> 카미펄스는 100% 오프라인 우선 싱글플레이 게임입니다. 전 7장(43스테이지)과 스태미나 없는 18구 카타르시스 피버 모드를 즐기기 위해 계정을 생성하거나 로그인할 필요가 없습니다.",
+          "s2.li2": "<strong>기기 내 진행 저장:</strong> 캠페인 스테이지 클리어 기록, 해금된 신격/동료, 환경설정 및 오디오 설정은 오직 사용자의 기기 내부에만 저장됩니다.",
+          "s2.li3": "<strong>로컬 하이라이트 및 포스터 공유:</strong> 하이라이트 클립과 승리 포스터는 기기에서 로컬로 렌더링되며, 사용자가 기기의 기본 공유 시트나 저장 기능을 직접 선택했을 때만 공유됩니다.",
+          "s3.heading": "로컬 세이브 데이터 초기화 방법",
+          "s3.p1": "모든 카미펄스 세이브 데이터는 원격 서버 복사본 없이 기기에 직접 저장되므로 언제든 즉시 삭제할 수 있습니다.",
+          "s3.ol1": "<strong>카미펄스: 신맥파계</strong>를 실행합니다.",
+          "s3.ol2": "타이틀 화면 또는 일시정지 메뉴에서 게임 내 <strong>설정(Settings)</strong> 메뉴를 엽니다.",
+          "s3.ol3": "<strong>설정 &rarr; 세이브 초기화 및 재시작(Settings &rarr; Clear Save &amp; Restart)</strong>을 선택해 확인합니다(전체 개인정보 초기화가 필요할 경우 <strong>오픈소스 라이선스 및 개인정보 &rarr; 원탭 GDPR/CCPA 전체 데이터 삭제(Open Source Credits &amp; Privacy &rarr; 1-Tap GDPR/CCPA Erase All Data)</strong>도 사용할 수 있습니다).",
+          "s3.ol4": "모든 로컬 챕터 진행률, 해금 로스터 상태 및 환경설정이 즉시 삭제됩니다.",
+          "s3.p2": "iOS 및 Android에서는 앱을 삭제해도 샌드박스 로컬 저장소가 함께 제거됩니다. WebGL2 브라우저에서는 해당 게임 출처의 사이트 저장 데이터를 삭제하면 로컬 세이브가 초기화됩니다.",
+          "s4.heading": "기기 및 플랫폼 요구 사양",
+          "s4.r1th": "iOS / iPadOS",
+          "s4.r1td": "iOS 15.0 이상, Metal 지원 기기(iPhone XS / A12 Bionic 이상 권장).",
+          "s4.r2th": "Android",
+          "s4.r2td": "Android 10(API 29) 이상, OpenGL ES 3.0 / Vulkan, RAM 3 GB 이상 권장.",
+          "s4.r3th": "WebGL2",
+          "s4.r3td": "WebGL2 및 하드웨어 가속이 활성화된 데스크톱·모바일 Safari, Chrome, Edge, Firefox.",
+          "s4.r4th": "네트워크",
+          "s4.r4td": "게임플레이에는 필요하지 않습니다. 스토어 초기 다운로드 및 업데이트 시에만 사용됩니다.",
+          "s5.heading": "문제 해결 FAQ",
+          "s5.q1": "모바일에서 패들 조작이 어긋나거나 중간에 끊깁니다",
+          "s5.a1": "화면 하단 베젤 근처에서 OS 화면 가장자리 제스처나 접근성 확대 기능이 터치를 가로채고 있지 않은지 확인하세요. 카미펄스는 플레이 영역 전체에서 1:1 상대 및 직접 터치 모션을 추적합니다.",
+          "s5.q2": "음성이나 효과음이 들리지 않습니다",
+          "s5.a2": "iOS 기기에서는 측면 벨소리/무음 스위치 또는 제어 센터의 무음 설정을 확인하세요. 게임 내 <strong>설정(Settings)</strong>에서 <strong>BGM, SFX, 음성(BGM, SFX, and Voice)</strong> 볼륨 슬라이더를 확인해 주세요.",
+          "s5.q3": "iOS 또는 Android에서 하이라이트 포스터 저장이 실패합니다",
+          "s5.a3": "포스터 내보내기 시 OS가 사진 보관함 쓰기 권한을 요청하면 시스템 설정에서 권한을 허용하거나, 기본 공유(Share) 옵션으로 이미지를 바로 전송하세요.",
+          "s6.heading": "버그 리포트 체크리스트",
+          "s6.p1": "<a href=\"mailto:support@icestonetech.com\">support@icestonetech.com</a>으로 문의 시 아래 내용을 함께 보내주시면 빠르게 확인해 드립니다.",
+          "s6.li1": "플랫폼(iOS, Android 또는 WebGL2 브라우저) 및 OS 버전",
+          "s6.li2": "기기 모델명(예: iPhone 15 Pro, Pixel 8)",
+          "s6.li3": "챕터 / 스테이지 번호 또는 모드(예: 3장 4스테이지, 카타르시스 피버)",
+          "s6.li4": "선택한 UI 언어 및 음성 언어",
+          "s6.li5": "발생한 문제에 대한 간단한 설명 및 재현 방법"
+        },
+        "zh-Hans": {
+          "lang.aria": "语言切换",
+          "bc.home": "首页",
+          "bc.kp": "神脉破界 KamiPulse",
+          "bc.curr": "支持中心",
+          "banner.title": "神脉破界 KamiPulse — 官方支持",
+          "banner.lead": "由 <strong>IcestoneTech INC</strong> 发行的《<strong>神脉破界 KamiPulse</strong>》（<span class=\"code-pill\">tech.icestone.kamipulse</span>）App Store 与 Google Play 官方支持页面。",
+          "side.title": "快速导航",
+          "toc.contact": "支持联系方式",
+          "toc.offline": "纯离线游玩说明",
+          "toc.reset": "清除本地存档",
+          "toc.device": "设备与平台要求",
+          "toc.faq": "常见故障排查",
+          "toc.bug": "问题反馈清单",
+          "meta.idLabel": "应用标识符",
+          "meta.emailLabel": "支持邮箱",
+          "meta.relatedLabel": "相关页面",
+          "meta.privacyLink": "KamiPulse 隐私政策",
+          "s1.heading": "联系 KamiPulse 支持团队",
+          "s1.calloutTitle": "玩家与商店审核支持通道",
+          "s1.calloutBody": "邮箱：<a href=\"mailto:support@icestonetech.com\"><strong>support@icestonetech.com</strong></a><br />发行商：<strong>IcestoneTech INC</strong> · 1500 N Grant St, Ste R, Denver, CO 80203, United States",
+          "s1.p1": "请在邮件主题中注明 <strong>KamiPulse</strong> 以便最快分派处理。我们受理玩法问题、5种界面语言（<span class=\"code-pill\">en</span> / <span class=\"code-pill\">ja</span> / <span class=\"code-pill\">ko</span> / <span class=\"code-pill\">zh-Hans</span> / <span class=\"code-pill\">zh-Hant</span>）与4语配音（<span class=\"code-pill\">ja</span> / <span class=\"code-pill\">zh</span> / <span class=\"code-pill\">en</span> / <span class=\"code-pill\">ko</span>）反馈，以及本地存档管理咨询。",
+          "s2.heading": "100% 离线优先游玩说明",
+          "s2.li1": "<strong>无需账号：</strong>《神脉破界 KamiPulse》是一款纯离线优先的单机游戏。游玩全部7章（43关）以及零体力消耗的18球宣泄狂热模式均无需注册或登录任何账号。",
+          "s2.li2": "<strong>纯本地进度存储：</strong>关卡推进、已解锁神明与同伴、游戏设置及音频偏好仅保存在您的设备本地。",
+          "s2.li3": "<strong>本地高光与战绩海报分享：</strong>高光片段与胜利海报完全在设备端本地渲染，仅当您主动点击系统原生分享面板或保存到设备时才会导出。",
+          "s3.heading": "如何清除本地存档数据",
+          "s3.p1": "由于 KamiPulse 的所有存档均直接存储在您的设备本地且无远程服务器副本，您可以随时一键彻底清除：",
+          "s3.ol1": "启动<strong>《神脉破界 KamiPulse》</strong>。",
+          "s3.ol2": "在标题画面或暂停菜单中打开游戏内<strong>设置（Settings）</strong>。",
+          "s3.ol3": "选择 <strong>设置 &rarr; 清除存档并重启（Settings &rarr; Clear Save &amp; Restart）</strong> 并确认（如需执行完整隐私清除，也可前往 <strong>开源许可与隐私 &rarr; 一键 GDPR/CCPA 清除全部数据（Open Source Credits &amp; Privacy &rarr; 1-Tap GDPR/CCPA Erase All Data）</strong>）。",
+          "s3.ol4": "所有本地章节进度、已解锁角色状态与偏好设置将立即清空。",
+          "s3.p2": "在 iOS 与 Android 设备上，卸载应用同样会清除应用沙盒内的本地存储。在 WebGL2 浏览器中，清除该游戏站点的浏览器存储数据也可清除本地存档。",
+          "s4.heading": "设备与平台配置要求",
+          "s4.r1th": "iOS / iPadOS",
+          "s4.r1td": "iOS 15.0 或更高版本；支持 Metal 的设备（建议 iPhone XS / A12 仿生芯片及更新机型）。",
+          "s4.r2th": "Android",
+          "s4.r2td": "Android 10 (API 29) 或更高版本；支持 OpenGL ES 3.0 / Vulkan；建议 3 GB 及以上内存。",
+          "s4.r3th": "WebGL2",
+          "s4.r3td": "已启用 WebGL2 与硬件加速的桌面或移动版 Safari、Chrome、Edge 或 Firefox。",
+          "s4.r4th": "网络要求",
+          "s4.r4td": "游玩无需联网。仅在通过应用商店首次下载或更新客户端时需要网络。",
+          "s5.heading": "常见故障排查 FAQ",
+          "s5.q1": "移动端挡板触控出现偏移或中断",
+          "s5.a1": "请确认手机底部边缘的系统手势或无障碍放大镜未拦截靠近屏幕底边的触控操作。KamiPulse 在整个对战区域内支持 1:1 相对与直接触控追踪。",
+          "s5.q2": "语音或音效静音无声",
+          "s5.a2": "在 iOS 上请检查机身侧边的响铃/静音开关或控制中心静音状态。在游戏内，请打开<strong>设置（Settings）</strong>检查 <strong>BGM、SFX 与语音（BGM, SFX, and Voice）</strong>音量滑块。",
+          "s5.q3": "在 iOS 或 Android 上保存战绩海报失败",
+          "s5.a3": "若系统在导出海报时提示需要相册写入权限，请在系统设置中授予权限，或直接使用原生“分享”选项发送图片。",
+          "s6.heading": "问题反馈清单",
+          "s6.p1": "致信 <a href=\"mailto:support@icestonetech.com\">support@icestonetech.com</a> 时，请一并提供以下信息：",
+          "s6.li1": "运行平台（iOS、Android 或 WebGL2 浏览器）及系统版本",
+          "s6.li2": "设备型号（例如 iPhone 15 Pro、Pixel 8）",
+          "s6.li3": "所在章节 / 关卡编号或模式（例如第3章第4关，或宣泄狂热模式）",
+          "s6.li4": "当前选择的界面语言与配音语言",
+          "s6.li5": "问题现象简述及复现步骤"
+        },
+        "zh-Hant": {
+          "lang.aria": "語言切換",
+          "bc.home": "首頁",
+          "bc.kp": "神脈破界 KamiPulse",
+          "bc.curr": "支援中心",
+          "banner.title": "神脈破界 KamiPulse — 官方支援",
+          "banner.lead": "由 <strong>IcestoneTech INC</strong> 發行的《<strong>神脈破界 KamiPulse</strong>》（<span class=\"code-pill\">tech.icestone.kamipulse</span>）App Store 與 Google Play 官方支援頁面。",
+          "side.title": "快速導覽",
+          "toc.contact": "支援聯絡方式",
+          "toc.offline": "純離線遊玩說明",
+          "toc.reset": "清除本地存檔",
+          "toc.device": "裝置與平台需求",
+          "toc.faq": "常見問題排解",
+          "toc.bug": "問題回報清單",
+          "meta.idLabel": "應用識別碼",
+          "meta.emailLabel": "支援信箱",
+          "meta.relatedLabel": "相關頁面",
+          "meta.privacyLink": "KamiPulse 隱私權政策",
+          "s1.heading": "聯絡 KamiPulse 支援團隊",
+          "s1.calloutTitle": "玩家與商店審核支援管道",
+          "s1.calloutBody": "信箱：<a href=\"mailto:support@icestonetech.com\"><strong>support@icestonetech.com</strong></a><br />發行商：<strong>IcestoneTech INC</strong> · 1500 N Grant St, Ste R, Denver, CO 80203, United States",
+          "s1.p1": "請在郵件主旨中註明 <strong>KamiPulse</strong> 以便最快分派處理。我們受理玩法問題、5種介面語言（<span class=\"code-pill\">en</span> / <span class=\"code-pill\">ja</span> / <span class=\"code-pill\">ko</span> / <span class=\"code-pill\">zh-Hans</span> / <span class=\"code-pill\">zh-Hant</span>）與4語配音（<span class=\"code-pill\">ja</span> / <span class=\"code-pill\">zh</span> / <span class=\"code-pill\">en</span> / <span class=\"code-pill\">ko</span>）回饋，以及本地存檔管理諮詢。",
+          "s2.heading": "100% 離線優先遊玩說明",
+          "s2.li1": "<strong>無需帳號：</strong>《神脈破界 KamiPulse》是一款純離線優先的單機遊戲。遊玩全部7章（43關）以及零體力消耗的18球宣洩狂熱模式均無需註冊或登入任何帳號。",
+          "s2.li2": "<strong>純本地進度儲存：</strong>關卡推進、已解鎖神明與同伴、遊戲設定及音訊偏好僅儲存在您的裝置本地。",
+          "s2.li3": "<strong>本地高光與戰績海報分享：</strong>高光片段與勝利海報完全在裝置端本地算圖，僅當您主動點擊系統原生分享面板或儲存至裝置時才會匯出。",
+          "s3.heading": "如何清除本地存檔資料",
+          "s3.p1": "由於 KamiPulse 的所有存檔均直接儲存在您的裝置本地且無遠端伺服器副本，您可以隨時一鍵徹底清除：",
+          "s3.ol1": "啟動<strong>《神脈破界 KamiPulse》</strong>。",
+          "s3.ol2": "在標題畫面或暫停選單中開啟遊戲內<strong>設定（Settings）</strong>。",
+          "s3.ol3": "選擇 <strong>設定 &rarr; 清除存檔並重啟（Settings &rarr; Clear Save &amp; Restart）</strong> 並確認（如需執行完整隱私清除，亦可前往 <strong>開源授權與隱私 &rarr; 一鍵 GDPR/CCPA 清除全部資料（Open Source Credits &amp; Privacy &rarr; 1-Tap GDPR/CCPA Erase All Data）</strong>）。",
+          "s3.ol4": "所有本地章節進度、已解鎖角色狀態與偏好設定將立即清空。",
+          "s3.p2": "在 iOS 與 Android 裝置上，解除安裝應用程式同樣會清除應用沙盒內的本地儲存空間。在 WebGL2 瀏覽器中，清除該遊戲站點的瀏覽器儲存資料亦可清除本地存檔。",
+          "s4.heading": "裝置與平台規格需求",
+          "s4.r1th": "iOS / iPadOS",
+          "s4.r1td": "iOS 15.0 或更高版本；支援 Metal 的裝置（建議 iPhone XS / A12 仿生晶片及更新機型）。",
+          "s4.r2th": "Android",
+          "s4.r2td": "Android 10 (API 29) 或更高版本；支援 OpenGL ES 3.0 / Vulkan；建議 3 GB 及以上記憶體。",
+          "s4.r3th": "WebGL2",
+          "s4.r3td": "已啟用 WebGL2 與硬體加速的桌面或行動版 Safari、Chrome、Edge 或 Firefox。",
+          "s4.r4th": "網路需求",
+          "s4.r4td": "遊玩無需連網。僅在透過應用商店首次下載或更新用戶端時需要網路。",
+          "s5.heading": "常見問題排解 FAQ",
+          "s5.q1": "行動裝置上擋板觸控出現偏移或中斷",
+          "s5.a1": "請確認手機底部邊緣的系統手勢或輔助使用放大鏡未攔截靠近螢幕底邊的觸控操作。KamiPulse 在整個對戰區域內支援 1:1 相對與直接觸控追蹤。",
+          "s5.q2": "語音或音效靜音無聲",
+          "s5.a2": "在 iOS 上請檢查機身側邊的響鈴/靜音開關或控制中心靜音狀態。在遊戲內，請開啟<strong>設定（Settings）</strong>檢查 <strong>BGM、SFX 與語音（BGM, SFX, and Voice）</strong>音量滑桿。",
+          "s5.q3": "在 iOS 或 Android 上儲存戰績海報失敗",
+          "s5.a3": "若系統在匯出海報時提示需要相簿寫入權限，請在系統設定中授予權限，或直接使用原生「分享」選項傳送圖片。",
+          "s6.heading": "問題回報清單",
+          "s6.p1": "致信 <a href=\"mailto:support@icestonetech.com\">support@icestonetech.com</a> 時，請一併提供以下資訊：",
+          "s6.li1": "執行平台（iOS、Android 或 WebGL2 瀏覽器）及系統版本",
+          "s6.li2": "裝置型號（例如 iPhone 15 Pro、Pixel 8）",
+          "s6.li3": "所在章節 / 關卡編號或模式（例如第3章第4關，或宣洩狂熱模式）",
+          "s6.li4": "目前選擇的介面語言與配音語言",
+          "s6.li5": "問題現象簡述與重現步驟"
+        }
+      }
+    </script>
 
     <script src="/assets/vendor/gsap/gsap.min.js" defer></script>
     <script src="/assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
