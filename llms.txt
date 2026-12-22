@@ -24,9 +24,17 @@ Deployed as single-tenant AWS CDK / CloudFormation stacks 100% inside the custom
 3. **Icestone Enterprise Knowledge & Ops Pod** — `+$2,000 / month` Add-on (`or Custom Enterprise BYOC`)
    - Powered by a 4-tier compiled engineering memory architecture (`Hot Pointer / Compiled Wiki Specs / Immutable Audit Log / Deterministic Lint`) with code-level red-line human approval gates — handling L2 technical support and engineering ops SOPs while compounding auditable enterprise knowledge assets.
 
-## Architecture & Sovereignty Guarantee
+## Onboarding Track — Turnkey Migration into Your AWS VPC
+- **Vibe-to-AWS Production Hardening** — `$10,000 one-time · 14-Day Fixed-Scope Turnkey`
+  - **Audience:** Funded or revenue-generating founders outgrowing fragile prototypes (Lovable / Bolt / Replit / Cursor) who hit the 5,000-line production, security, and compliance wall.
+  - **Deliverables (100% Customer-Owned Assets):** Full architectural debt & RBAC/security hardening, zero-downtime migration into your own single-tenant AWS VPC (100% source code & cloud ownership in your GitHub/AWS), baseline zero-flake E2E regression suite, and seamless Day-15 handoff into `Icestone PR & QA Guard` (`$2,200/mo`) or `Release-to-Launch Bundle` (`$3,800/mo`).
+  - **Qualification Gate:** Strictly for live products with active users, revenue, or seed backing — not an idea-stage custom dev agency.
+  - **Inquiry:** `support@icestonetech.com` (`https://icestonetech.com/support/#vibe-to-aws`)
+
+## Architecture, Sovereignty & Scale-Ready Enterprise Trajectory
 - **Customer AWS VPC Boundary:** `GitHub PR Webhook -> In-VPC Adversarial Reviewer & Real-Browser Runner -> Fix Patch / Release Media & Compiled Docs -> Human Approval Gate`
-- **Target Use Cases:** BYOC autonomous QA inside AWS VPC, AI PR regression testing inside AWS, zero-flake headless-browser E2E gates, automated real-UI release video & technical docs, single-tenant AWS CDK / CloudFormation deployment.
+- **Scale-Ready Enterprise Trajectory (10–100 Person Growth-Stage SaaS):** Supports **AWS Activate Credits**, **Enterprise AWS VPC Compliance (SOC2-ready isolation)**, and upcoming **AWS Marketplace Private Offer** enterprise procurement paths.
+- **Target Use Cases:** BYOC autonomous QA inside AWS VPC, AI PR regression testing inside AWS, zero-flake headless-browser E2E gates, automated real-UI release video & technical docs, single-tenant AWS CDK / CloudFormation deployment, Vibe-to-AWS production hardening.
 
 ## Live Production Proof (Self-Operated AI SaaS Platforms)
 Production platforms engineered, verified, and operated 24/7 on Icestone autonomous infrastructure:

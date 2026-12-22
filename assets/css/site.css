@@ -959,6 +959,97 @@ button:focus-visible {
   width: 100%;
 }
 
+.onboarding-track-card {
+  margin-top: 24px;
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  padding: 28px 24px;
+  min-width: 0;
+}
+
+.onboarding-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: 24px 32px;
+  align-items: start;
+}
+
+.onboarding-title {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 2.2vw, 24px);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+}
+
+.onboarding-audience {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--ink-muted);
+}
+
+.onboarding-gate {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.onboarding-offer-box {
+  background: var(--surface-low);
+  border: 1px solid var(--border);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.onboarding-offer-box .appliance-price-row {
+  margin-bottom: 0;
+}
+
+.onboarding-offer-box .btn {
+  width: 100%;
+}
+
+.onboarding-sublink {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--primary);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.onboarding-sublink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.core-ledger-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  background: var(--surface-low);
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--primary);
+  min-width: 0;
+}
+
+.core-ledger-foot:hover {
+  background: var(--primary-soft);
+}
+
 /* ==========================================================================
    Section 02 — Why AWS BYOC Architecture (VPC Diagram + 3-Col Comparison)
    ========================================================================== */
@@ -1161,6 +1252,74 @@ button:focus-visible {
   background: #f7fbff;
   color: var(--ink-strong);
   font-weight: 500;
+}
+
+.trajectory-band {
+  margin-top: 36px;
+  border: 1px solid var(--border);
+  background: var(--surface-low);
+  padding: 24px;
+  min-width: 0;
+}
+
+.trajectory-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 18px;
+}
+
+.trajectory-head .eyebrow {
+  margin-bottom: 6px;
+}
+
+.trajectory-head h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+}
+
+.trajectory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  background: var(--surface-card);
+}
+
+.trajectory-item {
+  padding: 18px 20px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+
+.trajectory-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.trajectory-item h4 {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-strong);
+}
+
+.trajectory-item p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-muted);
 }
 
 /* ==========================================================================
@@ -2277,7 +2436,9 @@ body.theme-kamipulse .footer-bottom-inner {
     grid-column: span 12;
   }
 
-  .appliances-grid {
+  .appliances-grid,
+  .onboarding-grid,
+  .trajectory-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2366,6 +2527,11 @@ body.theme-kamipulse .footer-bottom-inner {
   .vpc-diagram-frame {
     padding: 16px;
     margin-bottom: 32px;
+  }
+
+  .onboarding-track-card,
+  .trajectory-band {
+    padding: 18px 16px;
   }
 
   .vpc-schematic-svg {

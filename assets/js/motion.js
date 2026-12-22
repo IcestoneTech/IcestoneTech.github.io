@@ -85,8 +85,10 @@
 
     var revealSelectors = [
       ".appliance-card",
+      ".onboarding-track-card",
       ".vpc-diagram-frame",
       ".comparison-wrap",
+      ".trajectory-band",
       ".chapter-visuals",
       ".service-pillar",
       ".corporate-mission-card",
