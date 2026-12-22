@@ -278,13 +278,13 @@
         </a>
 
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="#appliances">Appliances</a>
+          <a href="#offerings">Offerings</a>
           <a href="#architecture">Architecture</a>
-          <a href="#production-proof">Production Proof</a>
-          <a href="/support/">Support</a>
-          <a href="#corporate">Company</a>
+          <a href="#products">Products</a>
+          <a href="#company">Company</a>
           <span class="nav-divider" aria-hidden="true"></span>
-          <a class="nav-interactive" href="#kamipulse">Interactive</a>
+          <a class="nav-side-venture" href="#side-venture">Side Venture</a>
+          <a class="btn btn-primary btn-nav" href="/support/#byoc-pilot">Request Pilot</a>
         </nav>
 
         <button
@@ -295,12 +295,12 @@
           aria-controls="mobile-drawer"
           aria-label="Toggle navigation menu"
         >
-          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6" />
             <line x1="3" y1="12" x2="21" y2="12" />
             <line x1="3" y1="18" x2="21" y2="18" />
           </svg>
-          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
@@ -310,40 +310,37 @@
       <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer hidden>
         <div class="container mobile-drawer-inner">
           <ul class="mobile-drawer-list">
-            <li><a href="#appliances">Appliances</a></li>
+            <li><a href="#offerings">Offerings</a></li>
             <li><a href="#architecture">Architecture</a></li>
-            <li><a href="#production-proof">Production Proof</a></li>
-            <li><a href="/support/">Support</a></li>
-            <li><a href="#corporate">Company</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#company">Company</a></li>
           </ul>
           <div class="mobile-drawer-side">
-            <a href="#kamipulse">
+            <a href="#side-venture">
               <span>Side Venture: KamiPulse</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19" />
                 <polyline points="19 12 12 19 5 12" />
               </svg>
             </a>
+            <a class="btn btn-primary" href="/support/#byoc-pilot">Request Pilot</a>
           </div>
         </div>
       </div>
     </header>
 
     <main>
-      <!-- 00 / HERO: AUTONOMOUS AWS BYOC APPLIANCES -->
+      <!-- Hero -->
       <section class="hero-section">
         <div class="container">
           <div class="hero-grid">
             <div class="hero-narrative">
-              <div class="eyebrow">
-                <span class="eyebrow-square" aria-hidden="true"></span>
-                <span>00 / AUTONOMOUS AWS BYOC APPLIANCES</span>
-              </div>
+              <p class="kicker">Single-tenant AWS BYOC engineering</p>
               <h1 class="hero-headline">
-                Autonomous PR Verification, Zero-Flake Browser QA &amp; Release Media — Running 100% Inside Your AWS VPC.
+                Autonomous PR verification, real-browser QA, and release launches inside your AWS VPC.
               </h1>
               <p class="hero-subhead">
-                Built for fast-shipping B2B SaaS teams building with AI coding workflows. Block production regressions before merge via cross-model adversarial PR review and real-browser E2E gates, and automatically turn verified releases into real-UI product launch videos and compiled technical docs — zero staging data or source code ever leaves your AWS account.
+                Built for fast-shipping B2B SaaS teams. Catch regressions before merge and turn verified releases into real-UI launch videos and compiled docs — with zero source code or staging data egress.
               </p>
               <div class="hero-cta-row">
                 <a
@@ -352,417 +349,208 @@
                 >
                   Request 14-Day Free BYOC PR Pilot
                 </a>
-                <a class="hero-cta-link" href="#appliances">
-                  <span>View Appliances &amp; Transparent Pricing</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <line x1="12" y1="5" x2="12" y2="19" />
-                    <polyline points="19 12 12 19 5 12" />
+                <a class="quiet-action" href="#architecture">
+                  <span>Explore architecture</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
                   </svg>
                 </a>
               </div>
             </div>
 
-            <div class="hero-index-wrap">
-              <div class="core-ledger" aria-label="Core Offerings Index">
-                <div class="core-ledger-head">
-                  <span class="eyebrow">CORE OFFERINGS</span>
-                  <span class="mono-label">01–04</span>
+            <div class="hero-showcase-wrap">
+              <div class="vpc-showcase" aria-label="Single-tenant AWS VPC live verification summary">
+                <div class="vpc-showcase-head">
+                  <span class="vpc-showcase-title">Customer AWS VPC · Single-Tenant Isolation</span>
+                  <span class="status-chip chip-live">PR #418 · Live</span>
                 </div>
-                <a class="core-ledger-row" href="#appliances">
-                  <span class="core-ledger-left">
-                    <span class="core-ledger-num">01</span>
-                    <span class="core-ledger-name">Icestone PR &amp; QA Guard</span>
-                  </span>
-                  <span class="core-ledger-right">
-                    <span>$2,200/MO</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
-                  </span>
-                </a>
-                <a class="core-ledger-row" href="#appliances">
-                  <span class="core-ledger-left">
-                    <span class="core-ledger-num">02</span>
-                    <span class="core-ledger-name">Release-to-Launch Bundle</span>
-                  </span>
-                  <span class="core-ledger-right">
-                    <span>$3,800/MO</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
-                  </span>
-                </a>
-                <a class="core-ledger-row" href="#appliances">
-                  <span class="core-ledger-left">
-                    <span class="core-ledger-num">03</span>
-                    <span class="core-ledger-name">Knowledge &amp; Ops Pod</span>
-                  </span>
-                  <span class="core-ledger-right">
-                    <span>+$2,000/MO</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
-                  </span>
-                </a>
-                <a class="core-ledger-row" href="#production-proof">
-                  <span class="core-ledger-left">
-                    <span class="core-ledger-num">04</span>
-                    <span class="core-ledger-name">Live Production Proof</span>
-                  </span>
-                  <span class="core-ledger-right">
-                    <span>LIMFX · NOVMUSER</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
-                  </span>
-                </a>
-                <a class="core-ledger-foot" href="#vibe-to-aws">
-                  <span>ONBOARDING: VIBE-TO-AWS HARDENING</span>
-                  <span>$10,000 TURNKEY &rarr;</span>
-                </a>
+                <div class="vpc-rows">
+                  <div class="vpc-row">
+                    <span class="vpc-row-label">Adversarial diff verification &amp; root-cause patch ready</span>
+                    <span class="status-chip chip-verified">Verified</span>
+                  </div>
+                  <div class="vpc-row">
+                    <span class="vpc-row-label">Zero-flake headless browser E2E checks passing</span>
+                    <span class="status-chip chip-verified">24 / 24</span>
+                  </div>
+                  <div class="vpc-row">
+                    <span class="vpc-row-label">Compiled 16:9 &amp; 9:16 launch media plus help docs staged</span>
+                    <span class="status-chip chip-staged">Staged</span>
+                  </div>
+                  <div class="vpc-row">
+                    <span class="vpc-row-label">Human publish approval ready</span>
+                    <span class="status-chip chip-approve">Approve</span>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div class="hero-substrip">
-            <a class="hero-beyond-link" href="#kamipulse">
-              <span>Beyond Core: KamiPulse (Pre-release) &#8595;</span>
-            </a>
-            <span class="hero-origin-tag">DENVER, CO · EST. 2024</span>
           </div>
         </div>
       </section>
 
-      <!-- 01 / CORE COMMERCIAL OFFERINGS: 3 AWS BYOC APPLIANCES -->
-      <section class="appliances-section" id="appliances">
+      <!-- Core Offerings -->
+      <section class="offerings-section" id="offerings">
+        <span id="appliances" class="anchor-alias" aria-hidden="true"></span>
         <div class="container">
-          <div class="services-head">
-            <div>
-              <div class="eyebrow">01 / CORE COMMERCIAL OFFERINGS · AWS BYOC APPLIANCES</div>
-              <h2 class="chapter-title">Three Pluggable BYOC Appliances</h2>
-              <p class="section-lead">
-                Transparent month-to-month pricing with zero annual lock-in. Deployed as single-tenant AWS CDK or CloudFormation stacks directly inside your AWS VPC.
-              </p>
-            </div>
-            <div class="appliances-meta-tag">SINGLE-TENANT AWS CDK / CLOUDFORMATION · NO LOCK-IN</div>
+          <div class="section-header-bar">
+            <h2 class="section-heading">Core Offerings</h2>
+            <span class="section-meta-note">Month-to-month, no lock-in</span>
           </div>
 
-          <div class="appliances-grid">
-            <!-- Appliance 1 -->
-            <article class="appliance-card">
+          <div class="offerings-grid">
+            <article class="offering-tier">
               <div>
-                <div class="appliance-tier">01.1 · CORE BYOC APPLIANCE</div>
-                <h3>Icestone PR &amp; QA Guard</h3>
-                <div class="appliance-price-row">
-                  <span class="appliance-price">$2,200</span>
-                  <span class="appliance-period">/ month · month-to-month</span>
-                </div>
-                <div class="appliance-deploy-tag">IN-VPC PRIVATE STAGING ACCESS · ZERO EGRESS</div>
-                <ul class="appliance-list">
-                  <li>
-                    Deployed inside your own AWS VPC with direct access to private staging services and test databases — zero public internet exposure.
-                  </li>
-                  <li>
-                    Every GitHub Pull Request triggers cross-model adversarial code review and real headless-browser zero-flake E2E verification.
-                  </li>
-                  <li>
-                    Delivers code-level root-cause localization and automated fix patch generation immediately upon regression.
-                  </li>
-                </ul>
+                <h3 class="offering-title">Icestone PR &amp; QA Guard</h3>
+                <div class="offering-price">$2,200<span class="offering-price-note">/mo</span></div>
+                <p class="offering-desc">
+                  Deployed inside your AWS VPC with direct access to private staging services and test databases. Every GitHub PR runs cross-model adversarial review, zero-flake headless browser E2E checks, and code-level root-cause localization with automated fix patches — saving ~70% vs outsourced QA ($80k+/yr).
+                </p>
               </div>
-              <div class="appliance-foot">
-                <div class="appliance-anchor">
-                  <strong>Value anchor:</strong> Saves ~70% vs legacy outsourced QA ($80k+/yr with staging exposure); eliminates 100% of engineer test-script writing and flaky-test maintenance vs DIY test tools.
-                </div>
+              <div>
                 <a
-                  class="btn btn-outline-dark"
+                  class="quiet-action"
                   href="mailto:support@icestonetech.com?subject=14-Day%20Free%20BYOC%20PR%20Pilot%20Request%20(%20Icestone%20PR%20%26%20QA%20Guard%20)&amp;body=Company%20%2F%20GitHub%20Org%3A%0ATeam%20Size%20(Engineers)%3A%0AAWS%20Region%20%26%20VPC%20Setup%3A%0APrimary%20Stack%20%26%20Staging%20URL%3A%0ATarget%20Timeline%3A"
                 >
-                  Request 14-Day Free Pilot
+                  Request 14-day pilot &rarr;
                 </a>
               </div>
             </article>
 
-            <!-- Appliance 2 -->
-            <article class="appliance-card appliance-card--featured">
+            <article class="offering-tier offering-tier--featured">
               <div>
-                <div class="appliance-tier">01.2 · GUARD + AUTOMATED RELEASE VIDEO &amp; DOCS</div>
-                <h3>Icestone Release-to-Launch Bundle</h3>
-                <div class="appliance-price-row">
-                  <span class="appliance-price">$3,800</span>
-                  <span class="appliance-period">/ month · month-to-month</span>
-                </div>
-                <div class="appliance-deploy-tag">REAL-UI LAUNCH MEDIA + COMPILED DOCS IN 10 MIN</div>
-                <ul class="appliance-list">
-                  <li>
-                    Includes all <strong>Icestone PR &amp; QA Guard</strong> capabilities running inside your single-tenant AWS VPC.
-                  </li>
-                  <li>
-                    After every major release PR passes QA and merges, captures real verified product UI and synthesizes zero-UI-hallucination HD product launch videos (16:9 web/YouTube + 9:16 social).
-                  </li>
-                  <li>
-                    Generates synchronized compiled help documentation within 10 minutes — routed to team Slack for one-click human publish approval.
-                  </li>
-                </ul>
+                <p class="featured-note">Recommended for shipping teams</p>
+                <h3 class="offering-title">Icestone Release-to-Launch Bundle</h3>
+                <div class="offering-price">$3,800<span class="offering-price-note">/mo</span></div>
+                <p class="offering-desc">
+                  Includes everything in Icestone PR &amp; QA Guard inside your single-tenant AWS VPC. After each verified release PR merges, captures real product UI into zero-hallucination 16:9 and 9:16 launch videos plus synchronized compiled help documentation within 10 minutes — routed to Slack for one-click publish approval.
+                </p>
               </div>
-              <div class="appliance-foot">
-                <div class="appliance-anchor">
-                  <strong>Ship-ready media:</strong> Every merged release yields verified 16:9 &amp; 9:16 launch video plus synchronized help docs under strict human-in-the-loop approval.
-                </div>
+              <div>
                 <a
-                  class="btn btn-primary"
+                  class="quiet-action"
                   href="mailto:support@icestonetech.com?subject=14-Day%20Free%20BYOC%20PR%20Pilot%20Request%20(%20Release-to-Launch%20Bundle%20)&amp;body=Company%20%2F%20GitHub%20Org%3A%0ATeam%20Size%20(Engineers)%3A%0AAWS%20Region%20%26%20VPC%20Setup%3A%0APrimary%20Stack%20%26%20Staging%20URL%3A%0ATarget%20Timeline%3A"
                 >
-                  Pilot Release-to-Launch Bundle
+                  Pilot Release-to-Launch &rarr;
                 </a>
               </div>
             </article>
 
-            <!-- Appliance 3 -->
-            <article class="appliance-card">
+            <article class="offering-tier">
               <div>
-                <div class="appliance-tier">01.3 · ADD-ON OR CUSTOM ENTERPRISE BYOC</div>
-                <h3>Icestone Enterprise Knowledge &amp; Ops Pod</h3>
-                <div class="appliance-price-row">
-                  <span class="appliance-price">+$2,000</span>
-                  <span class="appliance-period">/ month add-on · or Custom BYOC</span>
-                </div>
-                <div class="appliance-deploy-tag">4-TIER COMPILED MEMORY · RED-LINE GATES</div>
-                <ul class="appliance-list">
-                  <li>
-                    Powered by a 4-tier compiled engineering memory architecture: <strong>Hot Pointer / Compiled Wiki Specs / Immutable Audit Log / Deterministic Lint</strong>.
-                  </li>
-                  <li>
-                    Enforces code-level red-line human approval gates across every operational runbook and production-adjacent action.
-                  </li>
-                  <li>
-                    Handles L2 technical support triage and engineering ops SOPs while compounding auditable enterprise knowledge assets inside your VPC.
-                  </li>
-                </ul>
+                <h3 class="offering-title">Icestone Enterprise Knowledge &amp; Ops Pod</h3>
+                <div class="offering-price">+$2,000<span class="offering-price-note">/mo (add-on or Custom BYOC)</span></div>
+                <p class="offering-desc">
+                  Powered by a 4-tier compiled engineering memory architecture (Hot Pointer, Compiled Wiki Specs, Immutable Audit Log, Deterministic Lint) with code-level red-line human approval gates. Handles L2 technical support triage and engineering ops SOPs inside your VPC.
+                </p>
               </div>
-              <div class="appliance-foot">
-                <div class="appliance-anchor">
-                  <strong>Auditable compounding memory:</strong> Deterministic lint and immutable audit logs keep L2 ops and compiled engineering specs verifiable across teams.
-                </div>
+              <div>
                 <a
-                  class="btn btn-outline-dark"
+                  class="quiet-action"
                   href="mailto:support@icestonetech.com?subject=Enterprise%20Knowledge%20%26%20Ops%20Pod%20BYOC%20Inquiry&amp;body=Company%20%2F%20GitHub%20Org%3A%0ATeam%20Size%20(Engineers)%3A%0AAWS%20Region%20%26%20VPC%20Setup%3A%0APrimary%20Stack%20%26%20Staging%20URL%3A%0ATarget%20Timeline%3A"
                 >
-                  Inquire Enterprise BYOC
+                  Inquire Enterprise BYOC &rarr;
                 </a>
               </div>
             </article>
           </div>
 
-          <!-- Onboarding Track Card -->
-          <article class="onboarding-track-card" id="vibe-to-aws">
-            <div class="onboarding-grid">
-              <div>
-                <div class="appliance-tier">ONBOARDING TRACK · 14-DAY FIXED-SCOPE TURNKEY</div>
-                <h3 class="onboarding-title">Vibe-to-AWS Production Hardening</h3>
-                <p class="onboarding-audience">
-                  For funded or revenue-generating founders outgrowing fragile prototypes (Lovable / Bolt / Replit / Cursor) who hit the 5,000-line production, security, and compliance wall.
-                </p>
-                <ul class="appliance-list">
-                  <li>
-                    Full architectural debt &amp; RBAC/security hardening across auth, API, and database boundaries.
-                  </li>
-                  <li>
-                    Zero-downtime migration into <strong>your own single-tenant AWS VPC</strong> — 100% source code &amp; cloud ownership in your GitHub and AWS account.
-                  </li>
-                  <li>
-                    Baseline zero-flake E2E regression suite wired directly into your PR pipeline.
-                  </li>
-                  <li>
-                    Seamless Day-15 handoff into <strong>Icestone PR &amp; QA Guard ($2,200/mo)</strong> or <strong>Release-to-Launch Bundle ($3,800/mo)</strong> for continuous autonomous protection.
-                  </li>
-                </ul>
-                <p class="onboarding-gate">
-                  Strictly for live products with active users, revenue, or seed backing — not an idea-stage custom dev agency.
-                </p>
-              </div>
-
-              <div class="onboarding-offer-box">
-                <div class="appliance-price-row">
-                  <span class="appliance-price">$10,000</span>
-                  <span class="appliance-period">one-time · 14-Day Fixed-Scope Turnkey</span>
-                </div>
-                <div class="appliance-anchor">
-                  <strong>100% Customer-Owned Assets:</strong> All hardened code, Terraform/CDK IaC, and baseline E2E tests stay in your GitHub &amp; AWS VPC, ready for Day-15 continuous QA.
-                </div>
-                <a
-                  class="btn btn-primary"
-                  href="mailto:support@icestonetech.com?subject=Vibe-to-AWS%20Production%20Hardening%20(%2410k%20Turnkey)&amp;body=Company%20%2F%20Product%20URL%3A%0ACurrent%20Stack%20(Lovable%20%2F%20Bolt%20%2F%20Replit%20%2F%20Cursor)%3A%0AActive%20Users%20%2F%20Revenue%20%2F%20Backing%3A%0AAWS%20Account%20%26%20Region%3A%0ATarget%2014-Day%20Window%3A"
-                >
-                  Request Vibe-to-AWS Turnkey Hardening
-                </a>
-                <a class="onboarding-sublink" href="/support/#vibe-to-aws">
-                  View Qualification &amp; Turnkey Checklist &rarr; /support/#vibe-to-aws
-                </a>
-              </div>
+          <div class="vibe-aws-band" id="vibe-to-aws">
+            <div class="vibe-aws-copy">
+              <h3>Vibe-to-AWS Production Hardening</h3>
+              <p>
+                For funded or revenue-generating founders outgrowing fragile prototypes (Lovable, Bolt, Replit, Cursor). Delivers full architectural debt and RBAC/security hardening, zero-downtime migration into your own single-tenant AWS VPC with 100% customer code and cloud ownership, a baseline zero-flake E2E regression suite, and Day-15 handoff into continuous QA. Strictly for live products with active users, revenue, or seed backing.
+              </p>
             </div>
-          </article>
+            <div class="vibe-aws-action">
+              <div class="vibe-aws-price">$10,000 one-time</div>
+              <div class="vibe-aws-term">14-Day Fixed-Scope Turnkey</div>
+              <a
+                class="btn btn-primary"
+                href="mailto:support@icestonetech.com?subject=Vibe-to-AWS%20Production%20Hardening%20(%2410k%20Turnkey)&amp;body=Company%20%2F%20Product%20URL%3A%0ACurrent%20Stack%20(Lovable%20%2F%20Bolt%20%2F%20Replit%20%2F%20Cursor)%3A%0AActive%20Users%20%2F%20Revenue%20%2F%20Backing%3A%0AAWS%20Account%20%26%20Region%3A%0ATarget%2014-Day%20Window%3A"
+              >
+                Request Vibe-to-AWS Turnkey Hardening
+              </a>
+              <a class="quiet-action" href="/support/#vibe-to-aws">
+                Qualification &amp; turnkey checklist &rarr;
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- 02 / WHY AWS BYOC ARCHITECTURE -->
+      <!-- Architecture & Enterprise Readiness -->
       <section class="architecture-section" id="architecture">
         <div class="container">
-          <div class="services-head">
-            <div>
-              <div class="eyebrow">02 / WHY AWS BYOC ARCHITECTURE</div>
-              <h2 class="chapter-title">Customer AWS VPC Sovereignty</h2>
-              <p class="section-lead">
-                Zero telemetry, zero source code, and zero staging data egress. Every verification pass, headless browser session, fix patch, and release asset executes inside your single-tenant AWS account.
-              </p>
-            </div>
-            <a class="services-cta" href="/support/#byoc-pilot">
-              <span>Pilot Deployment Checklist</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
+          <h2 class="section-heading">Architecture &amp; Enterprise Readiness</h2>
+          <p class="section-lead">
+            Zero telemetry, zero source code, and zero staging data egress. Every verification pass, headless browser run, fix patch, and release asset executes inside your single-tenant AWS account via CDK or CloudFormation.
+          </p>
+
+          <div class="flow-steps" role="list" aria-label="In-VPC verification workflow">
+            <div class="flow-step" role="listitem">
+              <svg class="flow-step-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="18" cy="18" r="3" />
+                <circle cx="6" cy="6" r="3" />
+                <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+                <line x1="6" y1="9" x2="6" y2="21" />
               </svg>
-            </a>
-          </div>
-
-          <!-- Pure Static Inline SVG + HTML Architecture Diagram -->
-          <div class="vpc-diagram-frame" role="region" aria-label="Customer AWS VPC Architecture Diagram">
-            <div class="vpc-boundary-bar">
-              <div class="vpc-boundary-title">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <rect x="3" y="11" width="18" height="11" rx="0" />
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                </svg>
-                <span>CUSTOMER AWS VPC BOUNDARY · SINGLE-TENANT CDK / CLOUDFORMATION</span>
-              </div>
-              <div class="vpc-egress-pill">ZERO TELEMETRY / SOURCE CODE / STAGING DATA EGRESS</div>
+              <span class="flow-step-label">GitHub PR Webhook</span>
             </div>
 
-            <svg
-              class="vpc-schematic-svg"
-              viewBox="0 0 960 66"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              role="img"
-              aria-label="In-VPC data flow from GitHub PR Webhook through In-VPC Adversarial Reviewer and Real-Browser Runner to Fix Patch, Release Media and Compiled Docs, and Human Approval Gate"
-            >
-              <rect x="0.5" y="0.5" width="959" height="65" fill="#FFFFFF" stroke="#CBD5E1" />
-              <rect x="14" y="13" width="186" height="40" fill="#F4F6F9" stroke="#CBD5E1" />
-              <text x="107" y="37" text-anchor="middle" fill="#111316" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">GitHub PR Webhook</text>
-              <line x1="204" y1="33" x2="230" y2="33" stroke="#006194" stroke-width="1.6" />
-              <polyline points="224,28 231,33 224,38" stroke="#006194" stroke-width="1.6" fill="none" />
-
-              <rect x="234" y="8" width="492" height="50" fill="#E6F2FA" stroke="#006194" stroke-dasharray="4 3" />
-              <rect x="244" y="15" width="234" height="36" fill="#FFFFFF" stroke="#CBD5E1" />
-              <text x="361" y="37" text-anchor="middle" fill="#111316" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">In-VPC Reviewer &amp; Browser Runner</text>
-              <line x1="482" y1="33" x2="504" y2="33" stroke="#006194" stroke-width="1.6" />
-              <polyline points="498,28 505,33 498,38" stroke="#006194" stroke-width="1.6" fill="none" />
-
-              <rect x="508" y="15" width="208" height="36" fill="#FFFFFF" stroke="#CBD5E1" />
-              <text x="612" y="37" text-anchor="middle" fill="#111316" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">Fix Patch / Media &amp; Docs</text>
-
-              <line x1="730" y1="33" x2="754" y2="33" stroke="#006194" stroke-width="1.6" />
-              <polyline points="748,28 755,33 748,38" stroke="#006194" stroke-width="1.6" fill="none" />
-
-              <rect x="758" y="13" width="188" height="40" fill="#F4F6F9" stroke="#006194" />
-              <text x="852" y="37" text-anchor="middle" fill="#006194" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">Human Approval Gate</text>
-            </svg>
-
-            <div class="vpc-pipeline">
-              <div class="vpc-node">
-                <div class="vpc-node-head">
-                  <span>01 / TRIGGER</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <circle cx="18" cy="18" r="3" />
-                    <circle cx="6" cy="6" r="3" />
-                    <path d="M13 6h3a2 2 0 0 1 2 2v7" />
-                    <line x1="6" y1="9" x2="6" y2="21" />
-                  </svg>
-                </div>
-                <h3>GitHub PR Webhook</h3>
-                <p>Signed PR open, synchronize, and merge events land directly at your private VPC ingress.</p>
-              </div>
-
-              <div class="vpc-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </div>
-
-              <div class="vpc-node">
-                <div class="vpc-node-head">
-                  <span>02 / IN-VPC EXECUTION</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <rect x="2" y="3" width="20" height="14" rx="0" />
-                    <line x1="8" y1="21" x2="16" y2="21" />
-                    <line x1="12" y1="17" x2="12" y2="21" />
-                  </svg>
-                </div>
-                <h3>In-VPC Adversarial Reviewer &amp; Real-Browser Runner</h3>
-                <p>Cross-model PR diff review plus zero-flake headless Chromium E2E runs against private staging and test databases.</p>
-              </div>
-
-              <div class="vpc-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </div>
-
-              <div class="vpc-node">
-                <div class="vpc-node-head">
-                  <span>03 / ARTIFACTS</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <polygon points="23 7 16 12 23 17 23 7" />
-                    <rect x="1" y="5" width="15" height="14" rx="0" />
-                  </svg>
-                </div>
-                <h3>Fix Patch / Release Media &amp; Compiled Docs</h3>
-                <p>Regression root-cause diff + fix patch before merge; 16:9 &amp; 9:16 real-UI launch video + compiled help docs within 10 min of release.</p>
-              </div>
-
-              <div class="vpc-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </div>
-
-              <div class="vpc-node">
-                <div class="vpc-node-head">
-                  <span>04 / CONTROL</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                    <polyline points="9 12 11 14 15 10" />
-                  </svg>
-                </div>
-                <h3>Human Approval Gate</h3>
-                <p>Code-level red-line PR sign-off and one-click Slack publish approval ensure humans control every merge and external asset.</p>
-              </div>
+            <div class="flow-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <polyline points="19 12 12 19 5 12" />
+              </svg>
             </div>
 
-            <div class="vpc-egress-footer">
-              <span>EGRESS GUARANTEE: SOURCE CODE, STAGING DBS, SCREENSHOTS &amp; INTERMEDIATE VIDEO STAY IN YOUR AWS ACCOUNT</span>
-              <span>IAM LEAST-PRIVILEGE · AUDIT LOGGED</span>
+            <div class="flow-step" role="listitem">
+              <svg class="flow-step-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+              <span class="flow-step-label">In-VPC Adversarial Reviewer &amp; Real-Browser Runner</span>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <polyline points="19 12 12 19 5 12" />
+              </svg>
+            </div>
+
+            <div class="flow-step" role="listitem">
+              <svg class="flow-step-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <polygon points="23 7 16 12 23 17 23 7" />
+                <rect x="1" y="5" width="15" height="14" rx="2" />
+              </svg>
+              <span class="flow-step-label">Fix Patch, Release Media &amp; Compiled Docs</span>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <polyline points="19 12 12 19 5 12" />
+              </svg>
+            </div>
+
+            <div class="flow-step" role="listitem">
+              <svg class="flow-step-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+              <span class="flow-step-label">Human Approval Gate</span>
             </div>
           </div>
 
-          <!-- 3-Column Comparison Table -->
           <div class="comparison-wrap">
-            <div class="comparison-head">
-              <h3>Icestone AWS BYOC vs. Legacy Outsourced QA vs. DIY Cloud Test Tools</h3>
-              <span class="mono-label">ENGINEERING &amp; TCO BENCHMARK</span>
-            </div>
             <table class="comparison-table">
               <thead>
                 <tr>
-                  <th scope="col">Evaluation Dimension</th>
-                  <th scope="col" class="col-featured">Icestone AWS BYOC Appliances</th>
+                  <th scope="col">Capability</th>
+                  <th scope="col" class="col-byoc">Icestone AWS BYOC</th>
                   <th scope="col">Legacy Outsourced QA ($80k+/yr)</th>
                   <th scope="col">DIY Cloud Test Tools</th>
                 </tr>
@@ -770,11 +558,11 @@
               <tbody>
                 <tr>
                   <th scope="row">VPC Data Sovereignty</th>
-                  <td class="col-featured" data-label="Icestone AWS BYOC Appliances">
+                  <td class="col-byoc" data-label="Icestone AWS BYOC">
                     100% inside your AWS VPC — zero source code, staging data, or telemetry egress.
                   </td>
                   <td data-label="Legacy Outsourced QA ($80k+/yr)">
-                    External staging exposure to contractor laptops and third-party QA vendor environments.
+                    External staging exposure to contractor devices and third-party vendor environments.
                   </td>
                   <td data-label="DIY Cloud Test Tools">
                     Multi-tenant SaaS cloud execution requiring public staging URLs or ingress tunnels.
@@ -782,11 +570,11 @@
                 </tr>
                 <tr>
                   <th scope="row">Engineer Maintenance</th>
-                  <td class="col-featured" data-label="Icestone AWS BYOC Appliances">
-                    Zero test-script authoring or flaky-test repair across rapidly shifting UIs.
+                  <td class="col-byoc" data-label="Icestone AWS BYOC">
+                    Zero test-script authoring or flaky-test repair across shifting UIs.
                   </td>
                   <td data-label="Legacy Outsourced QA ($80k+/yr)">
-                    Manual test-plan handoffs, delayed regression cycles, and brittle contractor scripts.
+                    Manual test-plan handoffs, slower regression cycles, and brittle contractor scripts.
                   </td>
                   <td data-label="DIY Cloud Test Tools">
                     High ongoing engineer upkeep writing selectors, mocks, and repairing CI flakes.
@@ -794,8 +582,8 @@
                 </tr>
                 <tr>
                   <th scope="row">Failure Resolution</th>
-                  <td class="col-featured" data-label="Icestone AWS BYOC Appliances">
-                    Code-level root-cause localization + automated fix patch generation on PR.
+                  <td class="col-byoc" data-label="Icestone AWS BYOC">
+                    Code-level root-cause localization plus automated fix patch generation on PR.
                   </td>
                   <td data-label="Legacy Outsourced QA ($80k+/yr)">
                     Ticket-only bug reports without code-level root cause or fix diffs.
@@ -806,11 +594,11 @@
                 </tr>
                 <tr>
                   <th scope="row">Release Media &amp; Docs</th>
-                  <td class="col-featured" data-label="Icestone AWS BYOC Appliances">
-                    Built-in 10-min real-UI 16:9 + 9:16 launch videos &amp; compiled help docs.
+                  <td class="col-byoc" data-label="Icestone AWS BYOC">
+                    Built-in 10-minute real-UI 16:9 and 9:16 launch videos plus compiled help docs.
                   </td>
                   <td data-label="Legacy Outsourced QA ($80k+/yr)">
-                    Not included — requires separate manual screen recording and docs sprints.
+                    Not included — requires separate manual screen recording and documentation sprints.
                   </td>
                   <td data-label="DIY Cloud Test Tools">
                     Not included — outputs raw test execution artifacts only.
@@ -818,7 +606,7 @@
                 </tr>
                 <tr>
                   <th scope="row">Pricing &amp; Commitment</th>
-                  <td class="col-featured" data-label="Icestone AWS BYOC Appliances">
+                  <td class="col-byoc" data-label="Icestone AWS BYOC">
                     $2,200/mo &amp; $3,800/mo month-to-month, zero lock-in (14-day free pilot).
                   </td>
                   <td data-label="Legacy Outsourced QA ($80k+/yr)">
@@ -832,170 +620,89 @@
             </table>
           </div>
 
-          <!-- Scale-Ready Enterprise Trajectory -->
-          <div class="trajectory-band" id="enterprise-trajectory">
-            <div class="trajectory-head">
-              <div>
-                <div class="eyebrow">SCALE-READY ENTERPRISE TRAJECTORY · 10–100 PERSON GROWTH-STAGE SAAS</div>
-                <h3>Built for Startup Speed and Enterprise AWS Procurement</h3>
-              </div>
-              <span class="mono-label">ACTIVATE CREDITS · SOC2-READY · MARKETPLACE READY</span>
-            </div>
-            <div class="trajectory-grid">
-              <div class="trajectory-item">
-                <div class="trajectory-tag">01 / AWS ACTIVATE CREDITS</div>
-                <h4>AWS Credit-Compatible Execution</h4>
-                <p>
-                  Single-tenant AWS CDK and CloudFormation stacks execute inside your own AWS account, letting eligible startups apply AWS Activate Credits toward in-VPC runner compute.
-                </p>
-              </div>
-              <div class="trajectory-item">
-                <div class="trajectory-tag">02 / SOC2-READY ISOLATION</div>
-                <h4>Enterprise AWS VPC Compliance</h4>
-                <p>
-                  Zero source code, staging data, or media egress combined with IAM least-privilege boundaries, immutable audit logs, and deterministic lint aligned for SOC 2 readiness.
-                </p>
-              </div>
-              <div class="trajectory-item">
-                <div class="trajectory-tag">03 / ENTERPRISE PROCUREMENT</div>
-                <h4>Upcoming AWS Marketplace Private Offer</h4>
-                <p>
-                  Engineered for 10–100 person growth-stage SaaS teams scaling into consolidated AWS billing and upcoming AWS Marketplace Private Offer procurement workflows.
-                </p>
-              </div>
-            </div>
+          <div class="readiness-strip">
+            <span>AWS Activate Credits compatible · SOC2-ready VPC isolation · Upcoming AWS Marketplace Private Offer</span>
+            <a href="/support/#byoc-pilot">Pilot deployment checklist &rarr;</a>
           </div>
         </div>
       </section>
 
-      <!-- 03 / LIVE PRODUCTION PROOF -->
-      <div id="production-proof">
-        <section class="proof-intro-band">
-          <div class="container">
-            <div class="eyebrow">03 / LIVE PRODUCTION PROOF</div>
-            <h2 class="chapter-title">
-              Production Platforms Engineered, Verified &amp; Operated 24/7 on Icestone Autonomous Infrastructure
-            </h2>
-            <p class="section-lead">
-              Every Icestone AWS BYOC appliance is battle-tested daily on our own live multi-region AI SaaS platforms — validating complex interactive canvases, symbolic math verification, and multi-format manuscript workflows before every release.
-            </p>
-          </div>
-        </section>
-
-        <!-- 03.1: LIMFX -->
-        <section class="chapter-section" id="chapter-01">
-          <div class="container">
-            <div class="chapter-grid">
-              <div class="chapter-narrative">
-                <div>
-                  <div class="eyebrow chapter-eyebrow">03.1 / LIVE PRODUCTION PROOF · GLOBAL &amp; CHINA</div>
-                  <div class="product-lockup">
-                    <img
-                      class="product-mark"
-                      src="/assets/img/products/limfx-icon.svg"
-                      alt="LimFx mark"
-                      width="28"
-                      height="28"
-                    />
-                    <h2 class="chapter-title">LimFx</h2>
-                  </div>
-                  <p class="chapter-subtitle">
-                    LimFx — Interactive Math Lab: Visual Step-by-Step Solver · Don't just read answers. See the math unfold.
-                  </p>
-                  <p class="chapter-desc">
-                    An interactive AI math lab pairing step-by-step reasoning and SymPy symbolic checks with live draggable 2D JSXGraph and 3D Three.js parameter sandboxes, whole-paper PDF and image parsing, and standalone offline MathML HTML, LaTeX, PDF, and JSON export. Includes 100 free credits on sign-up across Web and PWA.
-                  </p>
-
-                  <div class="spec-rows">
-                    <div class="spec-row">
-                      <span class="spec-row-title">Step-by-Step Reasoning &amp; SymPy Symbolic Checks</span>
-                      <span class="spec-row-tag">VERIFIED MATH</span>
-                    </div>
-                    <div class="spec-row">
-                      <span class="spec-row-title">Draggable 2D JSXGraph &amp; 3D Three.js Sandboxes</span>
-                      <span class="spec-row-tag">INTERACTIVE LAB</span>
-                    </div>
-                    <div class="spec-row">
-                      <span class="spec-row-title">Whole-Paper Parsing &amp; Offline MathML / LaTeX / PDF / JSON Export</span>
-                      <span class="spec-row-tag">WEB / PWA LIVE</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="quiet-links">
-                  <a class="quiet-primary" href="https://limfx.ai" target="_blank" rel="noopener noreferrer">limfx.ai &#8599;</a>
-                  <a class="quiet-primary" href="https://limfx.cn" target="_blank" rel="noopener noreferrer">limfx.cn &#8599;</a>
-                  <a href="https://limfx.ai/ph" target="_blank" rel="noopener noreferrer">Interactive Lab &#8599;</a>
-                  <a href="https://app.arcade.software/share/3p1uBxUfS7biWFOh1iRB" target="_blank" rel="noopener noreferrer">Walkthrough &#8599;</a>
-                  <a href="https://www.producthunt.com/products/limfx-2" target="_blank" rel="noopener noreferrer">Product Hunt &#8599;</a>
-                  <a href="https://limfx.ai/privacy" target="_blank" rel="noopener noreferrer">Privacy &#8599;</a>
-                  <a href="https://limfx.ai/terms" target="_blank" rel="noopener noreferrer">Terms &#8599;</a>
-                </div>
+      <!-- Live Production Proof -->
+      <section class="products-section" id="products">
+        <span id="production-proof" class="anchor-alias" aria-hidden="true"></span>
+        <div class="container">
+          <!-- LimFx -->
+          <div class="product-spread">
+            <div class="product-copy">
+              <div class="product-lockup">
+                <img
+                  class="product-mark"
+                  src="/assets/img/products/limfx-icon.svg"
+                  alt="LimFx icon"
+                  width="30"
+                  height="30"
+                />
+                <h2 class="product-title">LimFx</h2>
               </div>
+              <p class="product-descriptor">Visual step-by-step interactive math lab.</p>
+              <p class="product-tagline">Don't just read answers. See the math unfold.</p>
+              <p class="product-desc">
+                Interactive AI math lab pairing step-by-step reasoning and SymPy symbolic checks with live draggable 2D JSXGraph and 3D Three.js parameter sandboxes, whole-paper PDF and image parsing, and standalone offline MathML HTML, LaTeX, PDF, and JSON export. Includes 100 free credits across Web and PWA.
+              </p>
 
-              <div class="chapter-visuals">
-                <div class="media-frame">
-                  <div class="media-frame-bar">
-                    <span class="media-frame-label">PRODUCT / LIMFX_CAPABILITY_CANVAS.WEBP</span>
-                    <span class="media-frame-status">WEB / PWA LIVE</span>
-                  </div>
-                  <div class="media-frame-viewport ratio-16-10">
-                    <img
-                      src="/assets/img/limfx-live.webp"
-                      alt="LimFx capability canvas showing interactive math curve plotting, parameter slider, and symbolic reasoning modules"
-                      width="1280"
-                      height="800"
-                    />
-                  </div>
-                </div>
+              <div class="product-links-primary">
+                <a href="https://limfx.ai" target="_blank" rel="noopener noreferrer">limfx.ai &#8599;</a>
+                <a href="https://limfx.cn" target="_blank" rel="noopener noreferrer">limfx.cn &#8599;</a>
+              </div>
+              <div class="product-links-secondary">
+                <a href="https://limfx.ai/ph" target="_blank" rel="noopener noreferrer">Interactive Lab &#8599;</a>
+                <a href="https://app.arcade.software/share/3p1uBxUfS7biWFOh1iRB" target="_blank" rel="noopener noreferrer">Arcade Walkthrough &#8599;</a>
+                <a href="https://www.producthunt.com/products/limfx-2" target="_blank" rel="noopener noreferrer">Product Hunt &#8599;</a>
+                <a href="https://limfx.ai/privacy" target="_blank" rel="noopener noreferrer">Privacy &#8599;</a>
+                <a href="https://limfx.ai/terms" target="_blank" rel="noopener noreferrer">Terms &#8599;</a>
+              </div>
+            </div>
 
-                <div class="media-frame">
-                  <div class="media-frame-bar">
-                    <span class="media-frame-label">WORKSPACE / LIMFX_INTERACTIVE_LAB.WEBP</span>
-                    <span class="media-frame-status">SYMPY CHECKED</span>
-                  </div>
-                  <div class="media-frame-viewport ratio-16-10">
+            <div class="product-visual">
+              <div class="product-mat">
+                <div class="diptych diptych--limfx">
+                  <div class="diptych-main">
                     <img
                       src="/assets/img/limfx-lab.webp"
-                      alt="LimFx Interactive Acoustic Beat Wave Lab displaying side-by-side SymPy verified derivation and draggable JSXGraph plot"
+                      alt="LimFx Interactive Acoustic Beat Wave Lab displaying SymPy verified derivation and draggable JSXGraph plot"
                       width="1200"
                       height="750"
                       loading="lazy"
                     />
                   </div>
+                  <div class="diptych-side">
+                    <img
+                      src="/assets/img/limfx-live.webp"
+                      alt="LimFx capability canvas showing interactive curve plotting and symbolic reasoning modules"
+                      width="1280"
+                      height="800"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </section>
 
-        <!-- 03.2: NOVMUSER -->
-        <section class="chapter-section chapter-section--alt" id="chapter-02">
-          <div class="container">
-            <div class="chapter-grid">
-              <div class="chapter-visuals chapter-visuals--mirrored">
-                <div class="media-frame">
-                  <div class="media-frame-bar">
-                    <span class="media-frame-label">STUDIO / NOVMUSER_STORY_WORLD.WEBP</span>
-                    <span class="media-frame-status">LIVE PRODUCTION</span>
-                  </div>
-                  <div class="media-frame-viewport ratio-16-10">
+          <!-- Novmuser (mirrored) -->
+          <div class="product-spread product-spread--mirrored">
+            <div class="product-visual">
+              <div class="product-mat">
+                <div class="diptych diptych--novmuser">
+                  <div class="diptych-main">
                     <img
                       src="/assets/img/novmuser-live.webp"
-                      alt="Novmuser official brand illustration showing a writer beside a flowing screenplay and story-world ribbon"
+                      alt="Novmuser brand illustration showing a writer beside a flowing screenplay and story-world ribbon"
                       width="1280"
                       height="853"
                       loading="lazy"
                     />
                   </div>
-                </div>
-
-                <div class="media-frame">
-                  <div class="media-frame-bar">
-                    <span class="media-frame-label">ARTWORK / NOVMUSER_HERO_STAGE.WEBP</span>
-                    <span class="media-frame-status">100% CREATOR IP</span>
-                  </div>
-                  <div class="media-frame-viewport ratio-16-9">
+                  <div class="diptych-side">
                     <img
                       src="/assets/img/novmuser-hero.webp"
                       alt="Novmuser architectural manuscript archway artwork opening onto a sunlit horizon"
@@ -1006,234 +713,134 @@
                   </div>
                 </div>
               </div>
+            </div>
 
-              <div class="chapter-narrative chapter-narrative--mirrored">
-                <div>
-                  <div class="eyebrow chapter-eyebrow">03.2 / LIVE PRODUCTION PROOF · CREATOR STUDIO GA</div>
-                  <div class="product-lockup">
-                    <img
-                      class="product-mark product-mark--rounded"
-                      src="/assets/img/products/novmuser-logo.webp"
-                      alt="Novmuser mark"
-                      width="28"
-                      height="28"
-                    />
-                    <h2 class="chapter-title">Novmuser</h2>
-                  </div>
-                  <p class="chapter-subtitle">
-                    Novmuser — AI-Assisted Creative Writing &amp; Screenplay Studio · A whole world. One opening line.
-                  </p>
-                  <p class="chapter-desc">
-                    Purpose-built for screenwriters and novelists: import multi-format manuscripts (.txt, .fountain, .fdx, .pdf, .docx), iterate on editable candidate drafts with 3-way conflict rebase, collaborate with 3 specialized AI partner roles, and organize canon in the Inspiration Library—with 100% creator IP ownership and zero AI training on private manuscripts.
-                  </p>
-
-                  <div class="spec-rows">
-                    <div class="spec-row">
-                      <span class="spec-row-title">Multi-Format Import (.txt / .fountain / .fdx / .pdf / .docx)</span>
-                      <span class="spec-row-tag">INGESTION</span>
-                    </div>
-                    <div class="spec-row">
-                      <span class="spec-row-title">Editable Candidate Drafts &amp; 3-Way Conflict Rebase</span>
-                      <span class="spec-row-tag">VERSIONING</span>
-                    </div>
-                    <div class="spec-row">
-                      <span class="spec-row-title">3 AI Partner Roles, Inspiration Library &amp; 100% Creator IP</span>
-                      <span class="spec-row-tag">ZERO TRAINING</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="quiet-links">
-                  <a class="quiet-primary" href="https://novmuser.ai" target="_blank" rel="noopener noreferrer">novmuser.ai &#8599;</a>
-                  <a href="https://novmuser.ai/privacy" target="_blank" rel="noopener noreferrer">Privacy &#8599;</a>
-                  <a href="https://novmuser.ai/terms" target="_blank" rel="noopener noreferrer">Terms &#8599;</a>
-                </div>
+            <div class="product-copy">
+              <div class="product-lockup">
+                <img
+                  class="product-mark product-mark--rounded"
+                  src="/assets/img/products/novmuser-logo.webp"
+                  alt="Novmuser icon"
+                  width="30"
+                  height="30"
+                />
+                <h2 class="product-title">Novmuser</h2>
               </div>
-            </div>
-          </div>
-        </section>
-      </div>
+              <p class="product-descriptor">AI-assisted creative writing &amp; screenplay studio.</p>
+              <p class="product-tagline">A whole world. One opening line.</p>
+              <p class="product-desc">
+                Purpose-built for screenwriters and novelists: import multi-format scripts and manuscripts (.txt, .fountain, .fdx, .pdf, .docx), iterate on editable candidate drafts with 3-way conflict rebase, collaborate with 3 specialized AI partner roles, and maintain 100% creator IP ownership with zero AI training on private manuscripts.
+              </p>
 
-      <!-- 04 / CORPORATE OVERVIEW & ENGINEERING ADVISORY -->
-      <section class="corporate-section" id="corporate">
-        <div class="container">
-          <div class="services-head">
-            <div>
-              <div class="eyebrow">04 / CORPORATE OVERVIEW · ICESTONETECH INC</div>
-              <h2 class="chapter-title">Engineering Foundation &amp; Advisory</h2>
-            </div>
-            <a class="services-cta" href="mailto:support@icestonetech.com">
-              <span>support@icestonetech.com</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
-            </a>
-          </div>
-
-          <div class="corporate-mission-card">
-            <p class="corporate-mission-text">
-              IcestoneTech INC provides AI-powered SaaS solutions and general software development services to global clients. We focus on delivering intelligent, scalable, and user-friendly platforms that help businesses enhance efficiency and innovation.
-            </p>
-            <div class="corporate-meta-strip">
-              <span>COLORADO CORPORATION · INCORPORATED FEBRUARY 22, 2024</span>
-              <span>1500 N GRANT ST, STE R, DENVER, CO 80203, UNITED STATES</span>
-              <span><a href="/support/">SUPPORT &amp; PILOT HUB</a></span>
-              <span><a href="/legal/">LEGAL &amp; EU DSA NOTICE</a></span>
-            </div>
-          </div>
-
-          <div class="arch-grid-3">
-            <div class="service-pillar">
-              <div>
-                <div class="service-pillar-num">04.1</div>
-                <h3>AWS BYOC &amp; AI SaaS Architecture</h3>
-                <p>
-                  Single-tenant AWS CDK and CloudFormation appliances, cross-model verification pipelines, and zero-egress inference workflows engineered for strict data sovereignty.
-                </p>
+              <div class="product-links-primary">
+                <a href="https://novmuser.ai" target="_blank" rel="noopener noreferrer">novmuser.ai &#8599;</a>
               </div>
-              <div class="service-pillar-tags">AWS VPC · CDK · VERIFICATION</div>
-            </div>
-
-            <div class="service-pillar">
-              <div>
-                <div class="service-pillar-num">04.2</div>
-                <h3>Custom Software Engineering</h3>
-                <p>
-                  Full-stack web, API, and developer tooling delivery built with strict type safety, deterministic test gates, and predictable release automation.
-                </p>
+              <div class="product-links-secondary">
+                <a href="https://novmuser.ai/privacy" target="_blank" rel="noopener noreferrer">Privacy &#8599;</a>
+                <a href="https://novmuser.ai/terms" target="_blank" rel="noopener noreferrer">Terms &#8599;</a>
               </div>
-              <div class="service-pillar-tags">FULL-STACK · APIS · RELEASE OPS</div>
-            </div>
-
-            <div class="service-pillar">
-              <div>
-                <div class="service-pillar-num">04.3</div>
-                <h3>Cloud &amp; Integration Advisory</h3>
-                <p>
-                  Infrastructure modernization, multi-region deployment strategy, and enterprise system integration for US and EU SaaS engineering organizations.
-                </p>
-              </div>
-              <div class="service-pillar-tags">CLOUD INFRA · COMPLIANCE · ADVISORY</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 05 / KAMIPULSE SIDE VENTURE (DARK ARCHITECTURAL CAPSULE) -->
-      <section class="kamipulse-capsule" id="kamipulse">
+      <!-- Corporate Overview -->
+      <section class="company-section" id="company">
+        <span id="corporate" class="anchor-alias" aria-hidden="true"></span>
         <div class="container">
-          <div class="capsule-grid">
-            <div class="capsule-info">
-              <div class="capsule-eyebrow">OUTSIDE CORE TRACK · SIDE VENTURE</div>
-              <h2 class="capsule-title">KamiPulse</h2>
-              <p class="capsule-endorsement">
-                An independent interactive entertainment project by IcestoneTech INC
-              </p>
-              <p class="capsule-summary">
-                1:1 direct-feel action brick-breaker RPG rooted in cyber-ukiyo-e Japanese mythology, featuring 16 playable deities and subjugated demon allies across 7 chapters (43 stages).
-              </p>
+          <p class="kicker">IcestoneTech INC</p>
+          <blockquote class="mission-quote">
+            IcestoneTech INC provides AI-powered SaaS solutions and general software development services to global clients. We focus on delivering intelligent, scalable, and user-friendly platforms that help businesses enhance efficiency and innovation.
+          </blockquote>
 
-              <div class="capsule-specs">
-                <div class="capsule-spec-row">
-                  <span class="capsule-spec-key">Platform</span>
-                  <span class="capsule-spec-val">iOS / Android / WebGL2</span>
-                </div>
-                <div class="capsule-spec-row">
-                  <span class="capsule-spec-key">Status</span>
-                  <span class="capsule-spec-val">Pre-release</span>
-                </div>
-                <div class="capsule-spec-row">
-                  <span class="capsule-spec-key">Identifier</span>
-                  <span class="capsule-spec-val">tech.icestone.kamipulse</span>
-                </div>
-              </div>
-
-              <a class="capsule-cta" href="/kamipulse/">
-                <span>Explore KamiPulse &rarr; /kamipulse/</span>
-              </a>
+          <div class="pillars-grid">
+            <div class="pillar-item">
+              <h3>AWS BYOC &amp; AI SaaS Architecture</h3>
+              <p>
+                Single-tenant AWS CDK and CloudFormation appliances, cross-model verification pipelines, and zero-egress inference workflows engineered for strict data sovereignty.
+              </p>
             </div>
 
-            <div class="capsule-media-pair">
-              <div class="dark-frame">
-                <div class="dark-frame-bar">
-                  <span>KEY CG / AMATERASU.WEBP</span>
-                </div>
-                <div class="dark-frame-viewport">
-                  <img
-                    src="/assets/kamipulse/cg_banner_up_amaterasu.webp"
-                    alt="KamiPulse key illustration featuring solar deity Amaterasu with sacred mirror before torii gates"
-                    width="1080"
-                    height="608"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
+            <div class="pillar-item">
+              <h3>Custom Software Engineering</h3>
+              <p>
+                Full-stack web, API, and developer tooling delivery built with strict type safety, deterministic test gates, and predictable release automation.
+              </p>
+            </div>
 
-              <div class="dark-frame">
-                <div class="dark-frame-bar">
-                  <span>KEY CG / DEITY_QUARTET.WEBP</span>
-                </div>
-                <div class="dark-frame-viewport">
-                  <img
-                    src="/assets/kamipulse/cg_banner_standard.webp"
-                    alt="KamiPulse ensemble illustration featuring four Japanese deities before a celestial torii"
-                    width="1080"
-                    height="608"
-                    loading="lazy"
-                  />
-                </div>
+            <div class="pillar-item">
+              <h3>Cloud &amp; Integration Advisory</h3>
+              <p>
+                Infrastructure modernization, multi-region deployment strategy, and enterprise system integration for US and EU SaaS engineering organizations.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Side Venture: KamiPulse -->
+      <section class="side-venture-section" id="side-venture">
+        <span id="kamipulse" class="anchor-alias" aria-hidden="true"></span>
+        <div class="container">
+          <div class="side-venture-inner">
+            <div class="side-venture-copy">
+              <p class="kp-kicker">Interactive Entertainment · Side Venture</p>
+              <div class="kp-band-header">
+                <h2 class="kp-band-title">KamiPulse</h2>
+                <span class="kp-band-status">Action Breaker RPG · Pre-release</span>
               </div>
+              <p class="kp-band-endorsement">
+                An independent interactive entertainment project by IcestoneTech INC
+              </p>
+              <div class="kp-band-meta">
+                <span>iOS · Android · WebGL2</span>
+                <span class="wrap-anywhere">tech.icestone.kamipulse</span>
+              </div>
+              <a class="btn btn-kp-light" href="/kamipulse/">Explore KamiPulse</a>
+            </div>
+
+            <div class="side-venture-media">
+              <img
+                class="kp-banner-img"
+                src="/assets/kamipulse/cg_banner_up_amaterasu.webp"
+                alt="KamiPulse key illustration featuring solar deity Amaterasu with sacred mirror before torii gates"
+                width="1080"
+                height="608"
+                loading="lazy"
+              />
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- 06 / INSTITUTIONAL FOOTER -->
+    <!-- Calm Institutional Footer -->
     <footer class="site-footer" id="footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div class="footer-col">
-            <div class="footer-col-title">Company</div>
-            <p class="footer-entity">IcestoneTech INC</p>
-            <address class="footer-address">
-              Colorado Corporation · Incorporated February 22, 2024<br />
-              1500 N Grant St, Ste R, Denver, CO 80203, United States
-            </address>
-            <div class="footer-contact-list">
-              <a href="mailto:support@icestonetech.com">support@icestonetech.com</a>
-              <a href="tel:+17347063087">+1 (734) 706-3087</a>
-            </div>
-          </div>
+      <div class="container footer-inner">
+        <div class="footer-brand-block">
+          <a class="brand footer-brand" href="/">
+            <img class="brand-mark" src="/assets/img/icestone-logo.svg" alt="" width="28" height="28" />
+            <img class="brand-wordmark" src="/assets/img/icestone-wordmark-dark.svg" alt="IcestoneTech INC" width="136" height="22" />
+          </a>
 
-          <div class="footer-col">
-            <div class="footer-col-title">Legal &amp; Compliance</div>
-            <ul class="footer-links">
-              <li><a href="/legal/">Legal &amp; EU DSA Notice</a></li>
-              <li><a href="/privacy/">Corporate Privacy Notice</a></li>
-              <li><a href="/terms/">Terms of Service</a></li>
-              <li><a href="/support/">Corporate Support &amp; BYOC Pilot</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-col">
-            <div class="footer-col-title">Product Archives</div>
-            <ul class="footer-links">
-              <li><a href="/HandyTote/privacyPolicy.html">HandyTote Privacy Policy</a></li>
-              <li><a href="/NovmuserAI/privacypolicy.html">Novmuser Privacy Policy</a></li>
-              <li><a href="/kamipulse/">KamiPulse Showcase</a></li>
-              <li><a href="/kamipulse/support/">KamiPulse Support</a></li>
-              <li><a href="/kamipulse/privacy/">KamiPulse Privacy Policy</a></li>
-            </ul>
+          <div class="footer-disclosures">
+            <span>IcestoneTech INC (Colorado Corporation, incorporated February 22, 2024)</span>
+            <address class="wrap-anywhere">1500 N Grant St, Ste R, Denver, CO 80203, United States</address>
+            <a class="wrap-anywhere" href="mailto:support@icestonetech.com">support@icestonetech.com</a>
+            <a href="tel:+17347063087">+1 (734) 706-3087</a>
+            <span class="footer-copyright">&copy; 2026 IcestoneTech INC. All rights reserved.</span>
           </div>
         </div>
-      </div>
 
-      <div class="footer-bottom">
-        <div class="container footer-bottom-inner">
-          <span>&copy; 2026 IcestoneTech INC. All rights reserved.</span>
-        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Service</a>
+          <a href="/legal/">Legal &amp; EU DSA Notice</a>
+          <a href="/HandyTote/privacyPolicy.html">HandyTote Privacy Policy</a>
+          <a href="/NovmuserAI/privacypolicy.html">Novmuser Privacy Policy</a>
+          <a href="/kamipulse/">KamiPulse</a>
+        </nav>
       </div>
     </footer>
 
