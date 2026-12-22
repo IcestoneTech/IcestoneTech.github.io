@@ -18,7 +18,7 @@
       content="Zero-lag paddle tracking, 6+ active ball arts, Battle Awakenings, 16 Japanese deities & bosses, and 100% offline-first gameplay."
     />
     <meta property="og:url" content="https://icestonetech.com/kamipulse/" />
-    <meta property="og:image" content="https://icestonetech.com/assets/img/icestone-og.png" />
+    <meta property="og:image" content="https://icestonetech.com/assets/img/kamipulse-og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <link rel="stylesheet" href="/assets/css/site.css" />
@@ -31,7 +31,7 @@
             "name": "KamiPulse: Action Breaker RPG",
             "identifier": "tech.icestone.kamipulse",
             "url": "https://icestonetech.com/kamipulse/",
-            "image": "https://icestonetech.com/assets/kamipulse/app_icon_512.webp",
+            "image": "https://icestonetech.com/assets/img/kamipulse-og.png",
             "applicationCategory": "GameApplication",
             "genre": ["Action RPG", "Brick Breaker", "Arcade"],
             "operatingSystem": "iOS, Android, WebGL2",
@@ -70,34 +70,55 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="/">
-          <img class="brand-mark" src="/assets/img/icestone-logo.svg" alt="" width="30" height="30" />
+          <img class="brand-mark" src="/assets/img/icestone-logo.svg" alt="" width="28" height="28" />
           <img class="brand-wordmark" src="/assets/img/icestone-wordmark-light.svg" alt="IcestoneTech INC" width="136" height="22" />
         </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="/#chapter-01">Platforms</a>
+          <a href="/#chapter-03">Services</a>
+          <a href="/#footer">Company</a>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <a class="nav-interactive" href="/kamipulse/" aria-current="page">Interactive</a>
+        </nav>
 
         <button
           class="nav-toggle"
           type="button"
           data-nav-toggle
           aria-expanded="false"
-          aria-controls="primary-nav"
+          aria-controls="mobile-drawer"
           aria-label="Toggle navigation menu"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6" />
             <line x1="3" y1="12" x2="21" y2="12" />
             <line x1="3" y1="18" x2="21" y2="18" />
           </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
+      </div>
 
-        <nav class="site-nav" id="primary-nav" data-site-nav aria-label="Primary navigation">
-          <a href="/">Home</a>
-          <a href="/kamipulse/" aria-current="page">KamiPulse</a>
-          <a href="/kamipulse/support/">Game Support</a>
-          <a href="/kamipulse/privacy/">Game Privacy</a>
-          <a href="/support/">Corp Support</a>
-          <a href="/legal/">Legal</a>
-          <a class="nav-cta" href="mailto:support@icestonetech.com">Contact</a>
-        </nav>
+      <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer hidden>
+        <div class="container mobile-drawer-inner">
+          <ul class="mobile-drawer-list">
+            <li><a href="/#chapter-01">Platforms</a></li>
+            <li><a href="/#chapter-03">Services</a></li>
+            <li><a href="/#footer">Company</a></li>
+          </ul>
+          <div class="mobile-drawer-side">
+            <a href="/kamipulse/" aria-current="page">
+              <span>Side Venture: KamiPulse</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -115,20 +136,20 @@
 
             <div class="kp-locale-panel" data-lang-panel="en" lang="en">
               <div class="kp-title-row">
-                <img class="kp-app-icon" src="/assets/kamipulse/app_icon_512.webp" alt="KamiPulse app icon" width="72" height="72" />
+                <img class="kp-app-icon" src="/assets/kamipulse/app_icon_512.webp" alt="KamiPulse app icon" width="70" height="70" />
                 <div>
                   <h1 class="kp-title">KamiPulse: Action Breaker RPG</h1>
                   <p class="kp-tagline">1:1 Direct-Feel Mythic Arcade</p>
                 </div>
               </div>
               <p class="kp-summary">
-                1:1 direct-feel action brick-breaker RPG with 16 Japanese deities &amp; bosses! Features zero-lag paddle tracking, 6+ active ball arts (Air-Pulse mid-air redirects, Snap-Recall, Brush Spin Slashes, Charged Smashes, Counter Parries), non-generic Battle Awakenings, 7 chapters (43 stages), 0-stamina 18-ball Catharsis Fever mode, and 100% local highlight/poster sharing.
+                1:1 direct-feel action brick-breaker RPG rooted in cyber-ukiyo-e Japanese mythology, featuring 16 playable deities and subjugated demon allies across 7 chapters (43 stages)! Features zero-lag paddle tracking, 6+ active ball arts (Air-Pulse mid-air redirects, Snap-Recall, Brush Spin Slashes, Charged Smashes, Counter Parries), non-generic Battle Awakenings, 0-stamina 18-ball Catharsis Fever mode, and 100% local highlight/poster sharing.
               </p>
             </div>
 
             <div class="kp-locale-panel" data-lang-panel="ja" lang="ja" hidden>
               <div class="kp-title-row">
-                <img class="kp-app-icon" src="/assets/kamipulse/app_icon_512.webp" alt="神脈破界 カミパルス アイコン" width="72" height="72" />
+                <img class="kp-app-icon" src="/assets/kamipulse/app_icon_512.webp" alt="神脈破界 カミパルス アイコン" width="70" height="70" />
                 <div>
                   <h2 class="kp-title">神脈破界 カミパルス</h2>
                   <p class="kp-tagline">1:1直感アクション×和風神魔RPG</p>
@@ -141,7 +162,7 @@
 
             <div class="kp-locale-panel" data-lang-panel="ko" lang="ko" hidden>
               <div class="kp-title-row">
-                <img class="kp-app-icon" src="/assets/kamipulse/app_icon_512.webp" alt="카미펄스: 신맥파계 앱 아이콘" width="72" height="72" />
+                <img class="kp-app-icon" src="/assets/kamipulse/app_icon_512.webp" alt="카미펄스: 신맥파계 앱 아이콘" width="70" height="70" />
                 <div>
                   <h2 class="kp-title">카미펄스: 신맥파계</h2>
                   <p class="kp-tagline">1:1 직감 액션 브레이커 RPG</p>
@@ -154,7 +175,7 @@
 
             <div class="kp-locale-panel" data-lang-panel="zh-Hans" lang="zh-Hans" hidden>
               <div class="kp-title-row">
-                <img class="kp-app-icon" src="/assets/kamipulse/app_icon_512.webp" alt="神脉破界 KamiPulse 应用图标" width="72" height="72" />
+                <img class="kp-app-icon" src="/assets/kamipulse/app_icon_512.webp" alt="神脉破界 KamiPulse 应用图标" width="70" height="70" />
                 <div>
                   <h2 class="kp-title">神脉破界 KamiPulse</h2>
                   <p class="kp-tagline">1:1直跟和风动作破界弹珠RPG</p>
@@ -167,7 +188,7 @@
 
             <div class="kp-locale-panel" data-lang-panel="zh-Hant" lang="zh-Hant" hidden>
               <div class="kp-title-row">
-                <img class="kp-app-icon" src="/assets/kamipulse/app_icon_512.webp" alt="神脈破界 KamiPulse 應用圖示" width="72" height="72" />
+                <img class="kp-app-icon" src="/assets/kamipulse/app_icon_512.webp" alt="神脈破界 KamiPulse 應用圖示" width="70" height="70" />
                 <div>
                   <h2 class="kp-title">神脈破界 KamiPulse</h2>
                   <p class="kp-tagline">1:1直跟和風動作破界彈珠RPG</p>
@@ -181,7 +202,7 @@
             <div class="kp-spec-grid">
               <div class="kp-spec">
                 <span class="kp-spec-label">Bundle ID &amp; Status</span>
-                <span class="kp-spec-val">tech.icestone.kamipulse · Coming Soon</span>
+                <span class="kp-spec-val">tech.icestone.kamipulse · Pre-release</span>
               </div>
               <div class="kp-spec">
                 <span class="kp-spec-label">Target Platforms</span>
@@ -209,7 +230,7 @@
             <img src="/assets/kamipulse/kv_mid_torii.webp" alt="" />
             <img src="/assets/kamipulse/kv_fg_quartet.webp" alt="KamiPulse quartet key visual over torii skyline" />
             <div class="kp-stage-caption">
-              <span>Key Visual · Cyber-Ukiyo-e Action Breaker</span>
+              <span>KEY VISUAL · CYBER-UKIYO-E ACTION BREAKER</span>
               <span class="badge badge-dark">12+ / Teen</span>
             </div>
           </div>
@@ -274,7 +295,7 @@
         </div>
       </section>
 
-      <section class="kp-section">
+      <section class="kp-section" id="kp-roster">
         <div class="container">
           <div class="section-header">
             <span class="section-kicker">Mythic Roster</span>
@@ -288,7 +309,7 @@
           <div class="roster-grid">
             <article class="roster-card">
               <div class="roster-img-wrap">
-                <img src="/assets/kamipulse/amaterasu_body.webp" alt="Amaterasu" />
+                <img src="/assets/kamipulse/amaterasu_body.webp" alt="Amaterasu" loading="lazy" />
               </div>
               <div class="roster-body">
                 <span class="roster-role">Solar Deity</span>
@@ -299,7 +320,7 @@
 
             <article class="roster-card">
               <div class="roster-img-wrap">
-                <img src="/assets/kamipulse/tsukuyomi_body.webp" alt="Tsukuyomi" />
+                <img src="/assets/kamipulse/tsukuyomi_body.webp" alt="Tsukuyomi" loading="lazy" />
               </div>
               <div class="roster-body">
                 <span class="roster-role">Lunar Deity</span>
@@ -310,7 +331,7 @@
 
             <article class="roster-card">
               <div class="roster-img-wrap">
-                <img src="/assets/kamipulse/susanoo_body.webp" alt="Susanoo" />
+                <img src="/assets/kamipulse/susanoo_body.webp" alt="Susanoo" loading="lazy" />
               </div>
               <div class="roster-body">
                 <span class="roster-role">Storm Deity</span>
@@ -321,7 +342,7 @@
 
             <article class="roster-card">
               <div class="roster-img-wrap">
-                <img src="/assets/kamipulse/kagutsuchi_body.webp" alt="Kagutsuchi" />
+                <img src="/assets/kamipulse/kagutsuchi_body.webp" alt="Kagutsuchi" loading="lazy" />
               </div>
               <div class="roster-body">
                 <span class="roster-role">Flame Deity</span>
@@ -332,7 +353,7 @@
 
             <article class="roster-card">
               <div class="roster-img-wrap">
-                <img src="/assets/kamipulse/shuten_awaken.webp" alt="Shuten Awakened" />
+                <img src="/assets/kamipulse/shuten_awaken.webp" alt="Shuten Awakened" loading="lazy" />
               </div>
               <div class="roster-body">
                 <span class="roster-role">Awakened Ally</span>
@@ -343,7 +364,7 @@
 
             <article class="roster-card">
               <div class="roster-img-wrap">
-                <img src="/assets/kamipulse/tamamo_awaken.webp" alt="Tamamo Awakened" />
+                <img src="/assets/kamipulse/tamamo_awaken.webp" alt="Tamamo Awakened" loading="lazy" />
               </div>
               <div class="roster-body">
                 <span class="roster-role">Awakened Ally</span>
@@ -354,7 +375,7 @@
 
             <article class="roster-card">
               <div class="roster-img-wrap">
-                <img src="/assets/kamipulse/otakemaru_awaken.webp" alt="Otakemaru Awakened" />
+                <img src="/assets/kamipulse/otakemaru_awaken.webp" alt="Otakemaru Awakened" loading="lazy" />
               </div>
               <div class="roster-body">
                 <span class="roster-role">Awakened Ally</span>
@@ -365,7 +386,7 @@
 
             <article class="roster-card">
               <div class="roster-img-wrap">
-                <img src="/assets/kamipulse/kaguya_awaken.webp" alt="Kaguya Awakened" />
+                <img src="/assets/kamipulse/kaguya_awaken.webp" alt="Kaguya Awakened" loading="lazy" />
               </div>
               <div class="roster-body">
                 <span class="roster-role">Awakened Ally</span>
@@ -380,22 +401,22 @@
       <section class="kp-section kp-section-alt">
         <div class="container splash-feature">
           <div class="splash-frame">
-            <img src="/assets/kamipulse/launch_splash_1080x1920.jpg" alt="KamiPulse launch splash illustration" />
+            <img src="/assets/kamipulse/launch_splash_1080x1920.jpg" alt="KamiPulse launch splash illustration" loading="lazy" />
           </div>
           <div>
             <span class="section-kicker">App Store &amp; Player Information</span>
             <h2 style="color: #ffffff; margin: 0 0 12px; font-size: clamp(24px, 3vw, 34px);">
               Zero Trackers. Zero Login Walls.
             </h2>
-            <p style="color: #cbd5e1; margin: 0 0 18px;">
-              KamiPulse is published by <strong>IcestoneTech INC</strong> (Colorado Corporation) with full
+            <p style="color: #c2c6d2; margin: 0 0 18px;">
+              KamiPulse is an independent interactive entertainment project by <strong>IcestoneTech INC</strong> (Colorado Corporation) with full
               offline-first integrity. All progress stays on your device and can be cleared anytime via
-              <span class="code-pill" style="background: #1e293b; color: #f8fafc; border-color: #334155;">Settings -&gt; Reset Save</span>.
+              <span class="code-pill" style="background: #171c24; color: #f8fafc; border-color: #334155;">Settings -&gt; Reset Save</span>.
             </p>
-            <ul class="feature-list" style="color: #cbd5e1; margin-bottom: 22px;">
+            <ul class="feature-list" style="color: #c2c6d2; margin-bottom: 22px;">
               <li>Age Rating: 12+ / Teen (stylized mythic action combat)</li>
               <li>Privacy: Zero third-party analytics or ad SDKs; 100% local highlight/poster generation</li>
-              <li>Direct Support: <a href="mailto:support@icestonetech.com" style="color: #38bdf8;">support@icestonetech.com</a></li>
+              <li>Direct Support: <a href="mailto:support@icestonetech.com" style="color: #93ccff;">support@icestonetech.com</a></li>
             </ul>
             <div class="btn-row">
               <a class="btn btn-primary" href="/kamipulse/support/">KamiPulse Support Page</a>
@@ -406,35 +427,48 @@
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" id="footer">
       <div class="container">
-        <div class="footer-editorial-top">
-          <div class="footer-identity">
-            <a class="footer-brand" href="/">
-              <img class="footer-mark" src="/assets/img/icestone-logo.svg" alt="" width="26" height="26" />
-              <img class="footer-wordmark" src="/assets/img/icestone-wordmark-light.svg" alt="IcestoneTech INC" width="128" height="20" />
-            </a>
+        <div class="footer-grid">
+          <div class="footer-col">
+            <div class="footer-col-title">Company</div>
+            <p class="footer-entity">IcestoneTech INC</p>
             <address class="footer-address">
-              <strong>IcestoneTech INC</strong><br />
-              Colorado Corporation (Incorporated February 22, 2024)<br />
-              1500 N Grant St, Ste R, Denver, CO 80203, United States<br />
-              <a href="mailto:support@icestonetech.com">support@icestonetech.com</a>
+              Colorado Corporation · Incorporated February 22, 2024<br />
+              1500 N Grant St, Ste R, Denver, CO 80203, United States
             </address>
+            <div class="footer-contact-list">
+              <a href="mailto:support@icestonetech.com">support@icestonetech.com</a>
+              <a href="tel:+17347063087">+1 (734) 706-3087</a>
+            </div>
           </div>
-          <nav class="footer-link-cloud" aria-label="Footer navigation">
-            <a href="/legal/">Legal &amp; EU DSA Notice</a>
-            <a href="/privacy/">Privacy Policy</a>
-            <a href="/terms/">Terms of Service</a>
-            <a href="/support/">Support</a>
-            <a href="/kamipulse/support/">KamiPulse Support</a>
-            <a href="/kamipulse/privacy/">KamiPulse Privacy</a>
-            <a class="footer-archive-link" href="/HandyTote/privacyPolicy.html">HandyTote</a>
-            <a class="footer-archive-link" href="/NovmuserAI/privacypolicy.html">NovmuserAI</a>
-          </nav>
-        </div>
 
-        <div class="footer-bottom">
-          <span>&copy; 2024–2026 IcestoneTech INC. Colorado Corporation. 100% AI-Native One-Person Company.</span>
+          <div class="footer-col">
+            <div class="footer-col-title">Legal &amp; Compliance</div>
+            <ul class="footer-links">
+              <li><a href="/legal/">Legal &amp; EU DSA Notice</a></li>
+              <li><a href="/privacy/">Corporate Privacy Notice</a></li>
+              <li><a href="/terms/">Terms of Service</a></li>
+              <li><a href="/support/">Corporate Support</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <div class="footer-col-title">Product Archives</div>
+            <ul class="footer-links">
+              <li><a href="/HandyTote/privacyPolicy.html">HandyTote Privacy Policy</a></li>
+              <li><a href="/NovmuserAI/privacypolicy.html">Novmuser Privacy Policy</a></li>
+              <li><a href="/kamipulse/">KamiPulse Showcase</a></li>
+              <li><a href="/kamipulse/support/">KamiPulse Support</a></li>
+              <li><a href="/kamipulse/privacy/">KamiPulse Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <span>&copy; 2026 IcestoneTech INC. All rights reserved.</span>
         </div>
       </div>
     </footer>

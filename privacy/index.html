@@ -63,33 +63,55 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="/">
-          <img class="brand-mark" src="/assets/img/icestone-logo.svg" alt="" width="30" height="30" />
+          <img class="brand-mark" src="/assets/img/icestone-logo.svg" alt="" width="28" height="28" />
           <img class="brand-wordmark" src="/assets/img/icestone-wordmark-dark.svg" alt="IcestoneTech INC" width="136" height="22" />
         </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="/#chapter-01">Platforms</a>
+          <a href="/#chapter-03">Services</a>
+          <a href="/#footer">Company</a>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <a class="nav-interactive" href="/kamipulse/">Interactive</a>
+        </nav>
 
         <button
           class="nav-toggle"
           type="button"
           data-nav-toggle
           aria-expanded="false"
-          aria-controls="primary-nav"
+          aria-controls="mobile-drawer"
           aria-label="Toggle navigation menu"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6" />
             <line x1="3" y1="12" x2="21" y2="12" />
             <line x1="3" y1="18" x2="21" y2="18" />
           </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
+      </div>
 
-        <nav class="site-nav" id="primary-nav" data-site-nav aria-label="Primary navigation">
-          <a href="/#products">Products</a>
-          <a href="/#services">Services</a>
-          <a href="/kamipulse/">Labs</a>
-          <a href="/support/">Support</a>
-          <a href="/legal/">Legal</a>
-          <a class="nav-cta" href="mailto:support@icestonetech.com">Contact</a>
-        </nav>
+      <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer hidden>
+        <div class="container mobile-drawer-inner">
+          <ul class="mobile-drawer-list">
+            <li><a href="/#chapter-01">Platforms</a></li>
+            <li><a href="/#chapter-03">Services</a></li>
+            <li><a href="/#footer">Company</a></li>
+          </ul>
+          <div class="mobile-drawer-side">
+            <a href="/kamipulse/">
+              <span>Side Venture: KamiPulse</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -156,7 +178,8 @@
             to their technical architecture:
           </p>
           <ul>
-            <li><strong>Novmuser</strong> (<a href="https://novmuser.ai/?utm_source=icestonetech&amp;utm_medium=corporate_site" target="_blank" rel="noopener noreferrer">novmuser.ai</a>): <a href="https://novmuser.ai/privacy" target="_blank" rel="noopener noreferrer">https://novmuser.ai/privacy</a> &amp; Legacy Archive <a href="/NovmuserAI/privacypolicy.html">/NovmuserAI/privacypolicy.html</a></li>
+            <li><strong>LimFx</strong> (<a href="https://limfx.ai" target="_blank" rel="noopener noreferrer">limfx.ai</a> / <a href="https://limfx.cn" target="_blank" rel="noopener noreferrer">limfx.cn</a>): <a href="https://limfx.ai/privacy" target="_blank" rel="noopener noreferrer">https://limfx.ai/privacy</a></li>
+            <li><strong>Novmuser</strong> (<a href="https://novmuser.ai" target="_blank" rel="noopener noreferrer">novmuser.ai</a>): <a href="https://novmuser.ai/privacy" target="_blank" rel="noopener noreferrer">https://novmuser.ai/privacy</a> &amp; Legacy Archive <a href="/NovmuserAI/privacypolicy.html">/NovmuserAI/privacypolicy.html</a></li>
             <li><strong>KamiPulse: Action Breaker RPG</strong> (<span class="code-pill">tech.icestone.kamipulse</span>): <a href="/kamipulse/privacy/">/kamipulse/privacy/</a></li>
             <li><strong>HandyTote</strong> Legacy Notice: <a href="/HandyTote/privacyPolicy.html">/HandyTote/privacyPolicy.html</a></li>
           </ul>
@@ -243,34 +266,48 @@
       </div>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" id="footer">
       <div class="container">
-        <div class="footer-editorial-top">
-          <div class="footer-identity">
-            <a class="footer-brand" href="/">
-              <img class="footer-mark" src="/assets/img/icestone-logo.svg" alt="" width="26" height="26" />
-              <img class="footer-wordmark" src="/assets/img/icestone-wordmark-dark.svg" alt="IcestoneTech INC" width="128" height="20" />
-            </a>
+        <div class="footer-grid">
+          <div class="footer-col">
+            <div class="footer-col-title">Company</div>
+            <p class="footer-entity">IcestoneTech INC</p>
             <address class="footer-address">
-              <strong>IcestoneTech INC</strong><br />
-              Colorado Corporation (Incorporated February 22, 2024)<br />
-              1500 N Grant St, Ste R, Denver, CO 80203, United States<br />
-              <a href="mailto:support@icestonetech.com">support@icestonetech.com</a>
+              Colorado Corporation · Incorporated February 22, 2024<br />
+              1500 N Grant St, Ste R, Denver, CO 80203, United States
             </address>
+            <div class="footer-contact-list">
+              <a href="mailto:support@icestonetech.com">support@icestonetech.com</a>
+              <a href="tel:+17347063087">+1 (734) 706-3087</a>
+            </div>
           </div>
-          <nav class="footer-link-cloud" aria-label="Footer navigation">
-            <a href="/legal/">Legal &amp; EU DSA Notice</a>
-            <a href="/privacy/">Privacy Policy</a>
-            <a href="/terms/">Terms of Service</a>
-            <a href="/support/">Support</a>
-            <a href="/kamipulse/support/">KamiPulse Support</a>
-            <a href="/kamipulse/privacy/">KamiPulse Privacy</a>
-            <a class="footer-archive-link" href="/HandyTote/privacyPolicy.html">HandyTote</a>
-            <a class="footer-archive-link" href="/NovmuserAI/privacypolicy.html">NovmuserAI</a>
-          </nav>
+
+          <div class="footer-col">
+            <div class="footer-col-title">Legal &amp; Compliance</div>
+            <ul class="footer-links">
+              <li><a href="/legal/">Legal &amp; EU DSA Notice</a></li>
+              <li><a href="/privacy/">Corporate Privacy Notice</a></li>
+              <li><a href="/terms/">Terms of Service</a></li>
+              <li><a href="/support/">Corporate Support</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <div class="footer-col-title">Product Archives</div>
+            <ul class="footer-links">
+              <li><a href="/HandyTote/privacyPolicy.html">HandyTote Privacy Policy</a></li>
+              <li><a href="/NovmuserAI/privacypolicy.html">Novmuser Privacy Policy</a></li>
+              <li><a href="/kamipulse/">KamiPulse Showcase</a></li>
+              <li><a href="/kamipulse/support/">KamiPulse Support</a></li>
+              <li><a href="/kamipulse/privacy/">KamiPulse Privacy Policy</a></li>
+            </ul>
+          </div>
         </div>
-        <div class="footer-bottom">
-          <span>&copy; 2024–2026 IcestoneTech INC. Colorado Corporation. 100% AI-Native One-Person Company.</span>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <span>&copy; 2026 IcestoneTech INC. All rights reserved.</span>
         </div>
       </div>
     </footer>

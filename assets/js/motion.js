@@ -32,97 +32,66 @@
     });
   }
 
-  // 2. Whisper-quiet above-the-fold editorial hero reveal
+  // 2. Subtle vertical motion on hero & visual stage (never hides hero or legal text at opacity: 0)
   var heroTargets = document.querySelectorAll(
-    ".editorial-hero .editorial-eyebrow, .editorial-hero h1, .editorial-hero .editorial-mission, .editorial-hero .editorial-sub, " +
-    ".kp-hero .lang-bar, .kp-hero .kp-locale-panel:not([hidden]), .kp-hero .kp-spec-grid, .kp-hero .btn-row, " +
-    ".page-banner .breadcrumb, .page-banner h1, .page-banner p"
+    ".hero-narrative, .hero-index-wrap, .kp-stage"
   );
   if (heroTargets.length) {
     gsap.fromTo(
       heroTargets,
-      { y: 12, opacity: 0 },
+      { y: 8 },
       {
         y: 0,
-        opacity: 1,
-        duration: 0.55,
+        duration: 0.45,
         stagger: 0.05,
         ease: "power2.out",
-        clearProps: "transform,opacity",
+        clearProps: "transform",
       }
     );
   }
 
-  var kpStage = document.querySelector(".kp-stage");
-  if (kpStage) {
-    gsap.fromTo(
-      kpStage,
-      { y: 12, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.6,
-        delay: 0.08,
-        ease: "power2.out",
-        clearProps: "transform,opacity",
-      }
-    );
-  }
-
-  // 3. Hairline divider draw + restrained vertical ScrollTrigger reveals
+  // 3. Restrained ScrollTrigger reveals for below-the-fold architectural modules
   // Using ScrollTrigger.create({ once: true }) ensures sections never revert to opacity: 0 on scroll-back.
   if (ScrollTrigger) {
-    var animateOnce = function (el, fromVars, toVars) {
+    var animateOnce = function (el) {
       var rect = el.getBoundingClientRect();
       if (rect.top <= window.innerHeight * 0.96) {
-        gsap.fromTo(el, fromVars, toVars);
         return;
       }
       var fired = false;
+      var runReveal = function () {
+        if (fired) return;
+        fired = true;
+        gsap.fromTo(
+          el,
+          { y: 12, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+          }
+        );
+      };
       ScrollTrigger.create({
         trigger: el,
         start: "top 95%",
         once: true,
-        onEnter: function () {
-          if (fired) return;
-          fired = true;
-          gsap.fromTo(el, fromVars, toVars);
-        },
-        onEnterBack: function () {
-          if (fired) return;
-          fired = true;
-          gsap.fromTo(el, fromVars, toVars);
-        },
+        onEnter: runReveal,
+        onEnterBack: runReveal,
       });
     };
 
-    document.querySelectorAll(".section-rule").forEach(function (rule) {
-      animateOnce(
-        rule,
-        { scaleX: 0, transformOrigin: "left center" },
-        { scaleX: 1, duration: 0.6, ease: "power2.out", clearProps: "transform" }
-      );
-    });
-
     var revealSelectors = [
-      ".editorial-band-head",
-      ".platform-row",
-      ".services-editorial-intro",
-      ".service-row",
-      ".labs-strip",
+      ".chapter-visuals",
+      ".service-pillar",
+      ".capsule-media-pair",
       ".kp-card",
       ".roster-card",
       ".splash-feature",
-      ".doc-sidebar",
-      ".doc-article",
       ".grid-3 .card",
     ];
-    document.querySelectorAll(revealSelectors.join(", ")).forEach(function (el) {
-      animateOnce(
-        el,
-        { y: 14, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, ease: "power2.out", clearProps: "transform,opacity" }
-      );
-    });
+    document.querySelectorAll(revealSelectors.join(", ")).forEach(animateOnce);
   }
 })();
