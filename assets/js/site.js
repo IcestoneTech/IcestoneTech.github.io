@@ -1,20 +1,30 @@
 (function () {
   "use strict";
 
-  // Progressive mobile navigation toggle
+  // Progressive mobile navigation drawer toggle
   var toggle = document.querySelector("[data-nav-toggle]");
-  var nav = document.querySelector("[data-site-nav]");
-  if (toggle && nav) {
+  var drawer = document.querySelector("[data-mobile-drawer]");
+  if (toggle && drawer) {
+    var setDrawerOpen = function (open) {
+      toggle.setAttribute("aria-expanded", String(open));
+      drawer.hidden = !open;
+      drawer.classList.toggle("is-open", open);
+    };
+
     toggle.addEventListener("click", function () {
       var expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      nav.classList.toggle("is-open", !expanded);
+      setDrawerOpen(!expanded);
+    });
+
+    drawer.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        setDrawerOpen(false);
+      });
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && nav.classList.contains("is-open")) {
-        toggle.setAttribute("aria-expanded", "false");
-        nav.classList.remove("is-open");
+      if (event.key === "Escape" && drawer.classList.contains("is-open")) {
+        setDrawerOpen(false);
         toggle.focus();
       }
     });

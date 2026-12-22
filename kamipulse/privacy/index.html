@@ -18,7 +18,7 @@
       content="Official App Store & Google Play Privacy Policy for KamiPulse: Action Breaker RPG (tech.icestone.kamipulse) by IcestoneTech INC. 100% offline-first single-player, zero tracking SDKs, zero server uploads."
     />
     <meta property="og:url" content="https://icestonetech.com/kamipulse/privacy/" />
-    <meta property="og:image" content="https://icestonetech.com/assets/img/icestone-og.png" />
+    <meta property="og:image" content="https://icestonetech.com/assets/img/kamipulse-og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <link rel="stylesheet" href="/assets/css/site.css" />
@@ -69,34 +69,59 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="/">
-          <img class="brand-mark" src="/assets/img/icestone-logo.svg" alt="" width="30" height="30" />
+          <img class="brand-mark" src="/assets/img/icestone-logo.svg" alt="" width="28" height="28" />
           <img class="brand-wordmark" src="/assets/img/icestone-wordmark-dark.svg" alt="IcestoneTech INC" width="136" height="22" />
         </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="/#appliances">Appliances</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/#production-proof">Production Proof</a>
+          <a href="/support/">Support</a>
+          <a href="/#corporate">Company</a>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <a class="nav-interactive" href="/kamipulse/">Interactive</a>
+        </nav>
 
         <button
           class="nav-toggle"
           type="button"
           data-nav-toggle
           aria-expanded="false"
-          aria-controls="primary-nav"
+          aria-controls="mobile-drawer"
           aria-label="Toggle navigation menu"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6" />
             <line x1="3" y1="12" x2="21" y2="12" />
             <line x1="3" y1="18" x2="21" y2="18" />
           </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
+      </div>
 
-        <nav class="site-nav" id="primary-nav" data-site-nav aria-label="Primary navigation">
-          <a href="/#products">Products</a>
-          <a href="/#services">Services</a>
-          <a href="/kamipulse/">KamiPulse</a>
-          <a href="/kamipulse/support/">Game Support</a>
-          <a href="/kamipulse/privacy/" aria-current="page">Game Privacy</a>
-          <a href="/legal/">Legal</a>
-          <a class="nav-cta" href="mailto:support@icestonetech.com">Contact</a>
-        </nav>
+      <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer hidden>
+        <div class="container mobile-drawer-inner">
+          <ul class="mobile-drawer-list">
+            <li><a href="/#appliances">Appliances</a></li>
+            <li><a href="/#architecture">Architecture</a></li>
+            <li><a href="/#production-proof">Production Proof</a></li>
+            <li><a href="/support/">Support</a></li>
+            <li><a href="/#corporate">Company</a></li>
+          </ul>
+          <div class="mobile-drawer-side">
+            <a href="/kamipulse/">
+              <span>Side Venture: KamiPulse</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -186,7 +211,7 @@
               </tr>
               <tr>
                 <th>User-Controlled Deletion</th>
-                <td>In-game 1-click deletion via <span class="code-pill">Settings -&gt; Reset Save</span></td>
+                <td>In-game 1-click deletion via <span class="code-pill">Settings &rarr; Reset Save</span></td>
               </tr>
             </tbody>
           </table>
@@ -222,7 +247,7 @@
           </p>
           <p>
             You can permanently erase all local game data in one action at any time by opening
-            <strong>Settings -&gt; Reset Save</strong> inside KamiPulse, or by uninstalling the app from your device.
+            <strong>Settings &rarr; Reset Save</strong> inside KamiPulse, or by uninstalling the app from your device.
           </p>
 
           <h2 id="age">6. Age Rating &amp; Children's Privacy</h2>
@@ -258,34 +283,48 @@
       </div>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" id="footer">
       <div class="container">
-        <div class="footer-editorial-top">
-          <div class="footer-identity">
-            <a class="footer-brand" href="/">
-              <img class="footer-mark" src="/assets/img/icestone-logo.svg" alt="" width="26" height="26" />
-              <img class="footer-wordmark" src="/assets/img/icestone-wordmark-dark.svg" alt="IcestoneTech INC" width="128" height="20" />
-            </a>
+        <div class="footer-grid">
+          <div class="footer-col">
+            <div class="footer-col-title">Company</div>
+            <p class="footer-entity">IcestoneTech INC</p>
             <address class="footer-address">
-              <strong>IcestoneTech INC</strong><br />
-              Colorado Corporation (Incorporated February 22, 2024)<br />
-              1500 N Grant St, Ste R, Denver, CO 80203, United States<br />
-              <a href="mailto:support@icestonetech.com">support@icestonetech.com</a>
+              Colorado Corporation · Incorporated February 22, 2024<br />
+              1500 N Grant St, Ste R, Denver, CO 80203, United States
             </address>
+            <div class="footer-contact-list">
+              <a href="mailto:support@icestonetech.com">support@icestonetech.com</a>
+              <a href="tel:+17347063087">+1 (734) 706-3087</a>
+            </div>
           </div>
-          <nav class="footer-link-cloud" aria-label="Footer navigation">
-            <a href="/legal/">Legal &amp; EU DSA Notice</a>
-            <a href="/privacy/">Privacy Policy</a>
-            <a href="/terms/">Terms of Service</a>
-            <a href="/support/">Support</a>
-            <a href="/kamipulse/">KamiPulse Showcase</a>
-            <a href="/kamipulse/support/">KamiPulse Support</a>
-            <a class="footer-archive-link" href="/HandyTote/privacyPolicy.html">HandyTote</a>
-            <a class="footer-archive-link" href="/NovmuserAI/privacypolicy.html">NovmuserAI</a>
-          </nav>
+
+          <div class="footer-col">
+            <div class="footer-col-title">Legal &amp; Compliance</div>
+            <ul class="footer-links">
+              <li><a href="/legal/">Legal &amp; EU DSA Notice</a></li>
+              <li><a href="/privacy/">Corporate Privacy Notice</a></li>
+              <li><a href="/terms/">Terms of Service</a></li>
+              <li><a href="/support/">Corporate Support</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <div class="footer-col-title">Product Archives</div>
+            <ul class="footer-links">
+              <li><a href="/HandyTote/privacyPolicy.html">HandyTote Privacy Policy</a></li>
+              <li><a href="/NovmuserAI/privacypolicy.html">Novmuser Privacy Policy</a></li>
+              <li><a href="/kamipulse/">KamiPulse Showcase</a></li>
+              <li><a href="/kamipulse/support/">KamiPulse Support</a></li>
+              <li><a href="/kamipulse/privacy/">KamiPulse Privacy Policy</a></li>
+            </ul>
+          </div>
         </div>
-        <div class="footer-bottom">
-          <span>&copy; 2024–2026 IcestoneTech INC. Colorado Corporation. 100% AI-Native One-Person Company.</span>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <span>&copy; 2026 IcestoneTech INC. All rights reserved.</span>
         </div>
       </div>
     </footer>
