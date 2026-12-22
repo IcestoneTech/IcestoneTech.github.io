@@ -13,28 +13,9 @@
     gsap.registerPlugin(ScrollTrigger);
   }
 
-  // 1. Subtle top reading-progress hairline
-  var progressBar = document.createElement("div");
-  progressBar.className = "scroll-progress-bar";
-  progressBar.setAttribute("aria-hidden", "true");
-  document.body.appendChild(progressBar);
-
-  if (ScrollTrigger) {
-    gsap.to(progressBar, {
-      scaleX: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: document.documentElement,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.15,
-      },
-    });
-  }
-
-  // 2. Subtle vertical motion on hero & visual stage (never hides hero or legal text at opacity: 0)
+  // Subtle vertical settle on above-the-fold hero & stage (never hides at opacity: 0)
   var heroTargets = document.querySelectorAll(
-    ".hero-narrative, .hero-index-wrap, .kp-stage"
+    ".hero-narrative, .hero-showcase-wrap, .kp-stage"
   );
   if (heroTargets.length) {
     gsap.fromTo(
@@ -43,19 +24,19 @@
       {
         y: 0,
         duration: 0.45,
-        stagger: 0.05,
+        stagger: 0.06,
         ease: "power2.out",
         clearProps: "transform",
       }
     );
   }
 
-  // 3. Restrained ScrollTrigger reveals for below-the-fold architectural modules
-  // Using ScrollTrigger.create({ once: true }) ensures sections never revert to opacity: 0 on scroll-back.
+  // Dignified one-shot entrance motion for below-the-fold modules (always settles to opacity: 1)
   if (ScrollTrigger) {
     var animateOnce = function (el) {
       var rect = el.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.96) {
+      if (rect.top <= window.innerHeight * 0.98) {
+        el.style.opacity = "";
         return;
       }
       var fired = false;
@@ -64,11 +45,11 @@
         fired = true;
         gsap.fromTo(
           el,
-          { y: 12, opacity: 0 },
+          { y: 10, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.45,
+            duration: 0.32,
             ease: "power2.out",
             clearProps: "transform,opacity",
           }
@@ -76,23 +57,22 @@
       };
       ScrollTrigger.create({
         trigger: el,
-        start: "top 95%",
+        start: "top 98%",
         once: true,
         onEnter: runReveal,
         onEnterBack: runReveal,
+        onLeave: runReveal,
       });
     };
 
     var revealSelectors = [
-      ".appliance-card",
-      ".onboarding-track-card",
-      ".vpc-diagram-frame",
+      ".offering-tier",
+      ".vibe-aws-band",
+      ".flow-steps",
       ".comparison-wrap",
-      ".trajectory-band",
-      ".chapter-visuals",
-      ".service-pillar",
-      ".corporate-mission-card",
-      ".capsule-media-pair",
+      ".product-spread",
+      ".pillar-item",
+      ".side-venture-inner",
       ".kp-card",
       ".roster-card",
       ".splash-feature",
