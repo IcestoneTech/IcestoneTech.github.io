@@ -604,6 +604,16 @@ h3[id] {
   color: #FFFFFF;
 }
 
+.vpc-showcase-caption {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
 /* ==========================================================================
    Core Offerings (#offerings)
    ========================================================================== */
@@ -888,6 +898,40 @@ h3[id] {
   padding: var(--section-py-desktop) 0;
 }
 
+.products-header {
+  padding-bottom: 40px;
+  margin-bottom: 64px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.products-heading {
+  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.products-bridge {
+  margin: 0;
+  font-size: 17px;
+  line-height: 28px;
+  font-weight: 400;
+  color: var(--ink-body);
+  max-width: 780px;
+}
+
+.product-ownership {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--accent-primary);
+}
+
 .product-spread {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -964,11 +1008,26 @@ h3[id] {
 }
 
 .product-desc {
-  margin: 0 0 24px;
+  margin: 0;
   font-size: 16px;
   line-height: 26px;
   font-weight: 400;
   color: var(--ink-body);
+}
+
+.product-track-note {
+  margin: 20px 0 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: var(--ink-body);
+}
+
+.product-track-lead {
+  font-weight: 500;
+  color: var(--ink-primary);
 }
 
 .product-links-primary {
@@ -2092,6 +2151,7 @@ body.theme-kamipulse .footer-nav a:hover {
   }
 
   .section-heading,
+  .products-heading,
   .mission-quote,
   .kp-band-title,
   .page-banner h1,
@@ -2423,6 +2483,28 @@ body.theme-kamipulse .footer-nav a:hover {
 
   .kp-section {
     padding: 48px 0;
+  }
+
+  .products-header {
+    padding-bottom: 28px;
+    margin-bottom: 40px;
+  }
+
+  .products-bridge {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}
+
+@media (max-width: 420px) {
+  .lang-bar {
+    gap: 2px;
+  }
+
+  .lang-btn {
+    padding: 6px 8px;
+    font-size: 12.5px;
+    white-space: nowrap;
   }
 }
 
