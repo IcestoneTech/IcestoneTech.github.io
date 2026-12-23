@@ -3,12 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KamiPulse: Action Breaker RPG — Official Showcase | IcestoneTech INC</title>
+    <title data-title-map='{"en":"KamiPulse: Action Breaker RPG — Official Showcase | IcestoneTech INC","ja":"神脈破界 カミパルス — 公式ショーケース | IcestoneTech INC","ko":"카미펄스: 신맥파계 — 공식 쇼케이스 | IcestoneTech INC","zh-Hans":"神脉破界 KamiPulse — 官方展示 | IcestoneTech INC","zh-Hant":"神脈破界 KamiPulse — 官方展示 | IcestoneTech INC"}'>KamiPulse: Action Breaker RPG — Official Showcase | IcestoneTech INC</title>
     <meta
       name="description"
       content="KamiPulse: Action Breaker RPG (tech.icestone.kamipulse) by IcestoneTech INC — 1:1 direct-feel action brick-breaker RPG with 16 Japanese deities & bosses, 7 chapters (43 stages), and 18-ball Catharsis Fever mode."
     />
     <link rel="canonical" href="https://icestonetech.com/kamipulse/" />
+    <link rel="alternate" hreflang="x-default" href="https://icestonetech.com/kamipulse/" />
+    <link rel="alternate" hreflang="en" href="https://icestonetech.com/kamipulse/" />
+    <link rel="alternate" hreflang="ja" href="https://icestonetech.com/kamipulse/?lang=ja" />
+    <link rel="alternate" hreflang="ko" href="https://icestonetech.com/kamipulse/?lang=ko" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://icestonetech.com/kamipulse/?lang=zh-Hans" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://icestonetech.com/kamipulse/?lang=zh-Hant" />
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/assets/img/favicon-32x32.png" type="image/png" sizes="32x32" />
@@ -19,12 +25,19 @@
     <meta property="og:title" content="KamiPulse: Action Breaker RPG — 1:1 Direct-Feel Mythic Arcade" />
     <meta
       property="og:description"
-      content="Zero-lag paddle tracking, 6+ active ball arts, Battle Awakenings, 16 Japanese deities & bosses, and 100% offline-first gameplay."
+      content="Zero-lag paddle tracking, 6+ active ball arts, Battle Awakenings, 16 Japanese deities &amp; bosses, and 100% offline-first gameplay."
     />
     <meta property="og:url" content="https://icestonetech.com/kamipulse/" />
     <meta property="og:image" content="https://icestonetech.com/assets/img/kamipulse-og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KamiPulse: Action Breaker RPG — 1:1 Direct-Feel Mythic Arcade" />
+    <meta
+      name="twitter:description"
+      content="Zero-lag paddle tracking, 6+ active ball arts, Battle Awakenings, 16 Japanese deities &amp; bosses, and 100% offline-first gameplay."
+    />
+    <meta name="twitter:image" content="https://icestonetech.com/assets/img/kamipulse-og.png" />
     <link rel="stylesheet" href="/assets/css/site.css" />
     <script type="application/ld+json">
       {
@@ -134,7 +147,7 @@
       <section class="kp-hero">
         <div class="container kp-hero-grid">
           <div>
-            <div class="lang-bar" role="group" aria-label="Language selector">
+            <div class="lang-bar" role="group" aria-label="Language selector" data-i18n-aria="lang.aria">
               <button class="lang-btn" type="button" data-lang-btn="en" aria-pressed="true">English</button>
               <button class="lang-btn" type="button" data-lang-btn="ja" aria-pressed="false">日本語</button>
               <button class="lang-btn" type="button" data-lang-btn="ko" aria-pressed="false">한국어</button>
@@ -142,104 +155,52 @@
               <button class="lang-btn" type="button" data-lang-btn="zh-Hant" aria-pressed="false">繁體中文</button>
             </div>
 
-            <div class="kp-locale-panel" data-lang-panel="en" lang="en">
+            <div class="kp-locale-panel">
               <div class="kp-title-row">
-                <img class="kp-app-icon" src="/assets/kamipulse/app_icon_512.webp" alt="KamiPulse app icon" width="70" height="70" />
+                <img class="kp-app-icon" src="/assets/kamipulse/app_icon_512.webp" alt="KamiPulse app icon" data-i18n-alt="hero.iconAlt" width="70" height="70" />
                 <div>
-                  <h1 class="kp-title">KamiPulse: Action Breaker RPG</h1>
-                  <p class="kp-tagline">1:1 Direct-Feel Mythic Arcade</p>
+                  <h1 class="kp-title" data-i18n="hero.title">KamiPulse: Action Breaker RPG</h1>
+                  <p class="kp-tagline" data-i18n="hero.tagline">1:1 Direct-Feel Mythic Arcade</p>
                 </div>
               </div>
-              <p class="kp-summary">
+              <p class="kp-summary" data-i18n="hero.summary">
                 1:1 direct-feel action brick-breaker RPG rooted in cyber-ukiyo-e Japanese mythology, featuring 16 playable deities and subjugated demon allies across 7 chapters (43 stages)! Features zero-lag paddle tracking, 6+ active ball arts (Air-Pulse mid-air redirects, Snap-Recall, Brush Spin Slashes, Charged Smashes, Counter Parries), non-generic Battle Awakenings, 0-stamina 18-ball Catharsis Fever mode, and 100% local highlight/poster sharing.
-              </p>
-            </div>
-
-            <div class="kp-locale-panel" data-lang-panel="ja" lang="ja" hidden>
-              <div class="kp-title-row">
-                <img class="kp-app-icon" src="/assets/kamipulse/app_icon_512.webp" alt="神脈破界 カミパルス アイコン" width="70" height="70" />
-                <div>
-                  <h2 class="kp-title">神脈破界 カミパルス</h2>
-                  <p class="kp-tagline">1:1直感アクション×和風神魔RPG</p>
-                </div>
-              </div>
-              <p class="kp-summary">
-                遅延ゼロの1:1直感操作！16柱の和風神魔と固有「神脈覚醒」必殺で弾け飛ぶ、サイバー浮世絵×和風神話アクションブロック崩しRPG（全7章43ステージ＋18球解放モード搭載）。
-              </p>
-            </div>
-
-            <div class="kp-locale-panel" data-lang-panel="ko" lang="ko" hidden>
-              <div class="kp-title-row">
-                <img class="kp-app-icon" src="/assets/kamipulse/app_icon_512.webp" alt="카미펄스: 신맥파계 앱 아이콘" width="70" height="70" />
-                <div>
-                  <h2 class="kp-title">카미펄스: 신맥파계</h2>
-                  <p class="kp-tagline">1:1 직감 액션 브레이커 RPG</p>
-                </div>
-              </div>
-              <p class="kp-summary">
-                지연 없는 1:1 직감 조작! 16명의 일본 신화와 귀순 마신 동료, 캐릭터별 전용 각성 폼과 43스테이지 거대 보스전을 즐길 수 있는 사이버 우키요에 액션 브레이커 RPG.
-              </p>
-            </div>
-
-            <div class="kp-locale-panel" data-lang-panel="zh-Hans" lang="zh-Hans" hidden>
-              <div class="kp-title-row">
-                <img class="kp-app-icon" src="/assets/kamipulse/app_icon_512.webp" alt="神脉破界 KamiPulse 应用图标" width="70" height="70" />
-                <div>
-                  <h2 class="kp-title">神脉破界 KamiPulse</h2>
-                  <p class="kp-tagline">1:1直跟和风动作破界弹珠RPG</p>
-                </div>
-              </div>
-              <p class="kp-summary">
-                零延迟1:1手操动作弹珠RPG！16位纯和风神魔专属觉醒形态、7章43关巨兽部位破坏讨伐与0体力18球一直爽解压模式。
-              </p>
-            </div>
-
-            <div class="kp-locale-panel" data-lang-panel="zh-Hant" lang="zh-Hant" hidden>
-              <div class="kp-title-row">
-                <img class="kp-app-icon" src="/assets/kamipulse/app_icon_512.webp" alt="神脈破界 KamiPulse 應用圖示" width="70" height="70" />
-                <div>
-                  <h2 class="kp-title">神脈破界 KamiPulse</h2>
-                  <p class="kp-tagline">1:1直跟和風動作破界彈珠RPG</p>
-                </div>
-              </div>
-              <p class="kp-summary">
-                零延遲1:1手操動作彈珠RPG！16位純和風神魔專屬覺醒形態、7章43關巨獸部位破壞討伐與0體力18球一直爽解壓模式。
               </p>
             </div>
 
             <div class="kp-spec-grid">
               <div class="kp-spec">
-                <span class="kp-spec-label">Bundle ID &amp; Status</span>
-                <span class="kp-spec-val">tech.icestone.kamipulse · Pre-release</span>
+                <span class="kp-spec-label" data-i18n="spec.bundleLabel">Bundle ID &amp; Status</span>
+                <span class="kp-spec-val" data-i18n="spec.bundleVal">tech.icestone.kamipulse · Pre-release</span>
               </div>
               <div class="kp-spec">
-                <span class="kp-spec-label">Target Platforms</span>
-                <span class="kp-spec-val">iOS, Android &amp; WebGL2</span>
+                <span class="kp-spec-label" data-i18n="spec.platformsLabel">Target Platforms</span>
+                <span class="kp-spec-val" data-i18n="spec.platformsVal">iOS 15.0+, Android 10+ &amp; WebGL2</span>
               </div>
               <div class="kp-spec">
-                <span class="kp-spec-label">Wave 1 Launch Regions</span>
-                <span class="kp-spec-val">US, EU, Japan, South Korea &amp; Global</span>
+                <span class="kp-spec-label" data-i18n="spec.regionsLabel">Wave 1 Launch Regions</span>
+                <span class="kp-spec-val" data-i18n="spec.regionsVal">US, EU, Japan, South Korea &amp; Global</span>
               </div>
               <div class="kp-spec">
-                <span class="kp-spec-label">UI &amp; Voice Languages</span>
-                <span class="kp-spec-val">5 UI (EN/JA/KO/ZH-S/ZH-T) · 4 VO (JA/ZH/EN/KO)</span>
+                <span class="kp-spec-label" data-i18n="spec.langLabel">UI &amp; Voice Languages</span>
+                <span class="kp-spec-val" data-i18n="spec.langVal">5 UI (EN/JA/KO/ZH-S/ZH-T) · 4 VO (JA/ZH/EN/KO)</span>
               </div>
             </div>
 
             <div class="btn-row">
-              <a class="btn btn-kp-vermilion" href="/kamipulse/support/">Support &amp; FAQ</a>
-              <a class="btn btn-kp-secondary" href="/kamipulse/privacy/">Privacy Policy (Offline-First)</a>
-              <a class="btn btn-kp-secondary" href="/legal/">Publisher Legal Info</a>
+              <a class="btn btn-kp-vermilion" href="/kamipulse/support/" data-i18n="cta.support">Support &amp; FAQ</a>
+              <a class="btn btn-kp-secondary" href="/kamipulse/privacy/" data-i18n="cta.privacy">Privacy Policy (Offline-First)</a>
+              <a class="btn btn-kp-secondary" href="/legal/" data-i18n="cta.legal">Publisher Legal Info</a>
             </div>
           </div>
 
-          <div class="kp-stage" aria-label="KamiPulse layered key visual">
+          <div class="kp-stage" aria-label="KamiPulse layered key visual" data-i18n-aria="stage.aria">
             <img src="/assets/kamipulse/kv_far_sky.webp" alt="" />
             <img src="/assets/kamipulse/kv_mid_torii.webp" alt="" />
-            <img src="/assets/kamipulse/kv_fg_quartet.webp" alt="KamiPulse quartet key visual over torii skyline" />
+            <img src="/assets/kamipulse/kv_fg_quartet.webp" alt="KamiPulse quartet key visual over torii skyline" data-i18n-alt="stage.fgAlt" />
             <div class="kp-stage-caption">
-              <span>Key Visual · Cyber-Ukiyo-e Action Breaker</span>
-              <span class="badge-dark">12+ / Teen</span>
+              <span data-i18n="stage.caption">Key Visual · Cyber-Ukiyo-e Action Breaker</span>
+              <span class="badge-dark" data-i18n="stage.rating">12+ / Teen</span>
             </div>
           </div>
         </div>
@@ -248,9 +209,9 @@
       <section class="kp-section kp-section-alt">
         <div class="container">
           <div class="section-header">
-            <p class="kicker">Core Combat Mechanics</p>
-            <h2>6+ Active Ball Arts &amp; Zero-Lag 1:1 Control</h2>
-            <p>
+            <p class="kicker" data-i18n="mech.kicker">Core Combat Mechanics</p>
+            <h2 data-i18n="mech.heading">6+ Active Ball Arts &amp; Zero-Lag 1:1 Control</h2>
+            <p data-i18n="mech.lead">
               Built for pure tactile skill rather than passive auto-battlers—every deflection, recall, and
               awakening responds directly to player timing.
             </p>
@@ -258,45 +219,45 @@
 
           <div class="grid-3">
             <div class="kp-card">
-              <h3>1:1 Direct-Feel Paddle Tracking</h3>
-              <p>
+              <h3 data-i18n="mech.c1Title">1:1 Direct-Feel Paddle Tracking</h3>
+              <p data-i18n="mech.c1Desc">
                 Zero-lag finger and pointer tracking locks the spirit barrier directly to your input so high-speed
                 volleys and precision edge angles are always in your control.
               </p>
             </div>
             <div class="kp-card">
-              <h3>Air-Pulse &amp; Snap-Recall</h3>
-              <p>
+              <h3 data-i18n="mech.c2Title">Air-Pulse &amp; Snap-Recall</h3>
+              <p data-i18n="mech.c2Desc">
                 Trigger mid-air Air-Pulse redirects to curve trajectories behind boss shields, or Snap-Recall your
                 spirit orb instantly to reset tempo and chain combos.
               </p>
             </div>
             <div class="kp-card">
-              <h3>Brush Spin, Smashes &amp; Parries</h3>
-              <p>
+              <h3 data-i18n="mech.c3Title">Brush Spin, Smashes &amp; Parries</h3>
+              <p data-i18n="mech.c3Desc">
                 Execute Brush Spin Slashes, Charged Smashes, and frame-timed Counter Parries against incoming boss
                 projectiles to shatter multi-part defenses.
               </p>
             </div>
             <div class="kp-card">
-              <h3>Non-Generic Battle Awakenings</h3>
-              <p>
+              <h3 data-i18n="mech.c4Title">Non-Generic Battle Awakenings</h3>
+              <p data-i18n="mech.c4Desc">
                 Each of the 16 Japanese deities &amp; converted bosses commands a bespoke Battle Awakening form and
                 signature mythic art rather than stat-swap clones.
               </p>
             </div>
             <div class="kp-card">
-              <h3>7 Chapters (43 Stages) + 18-Ball Fever</h3>
-              <p>
+              <h3 data-i18n="mech.c5Title">7 Chapters (43 Stages) + 18-Ball Fever</h3>
+              <p data-i18n="mech.c5Desc">
                 Conquer 43 handcrafted stages across 7 chapters, then unwind in zero-stamina 18-ball Catharsis Fever
                 mode built for pure chain-destruction satisfaction.
               </p>
             </div>
             <div class="kp-card">
-              <h3>100% Offline-First &amp; Local Highlights</h3>
-              <p>
+              <h3 data-i18n="mech.c6Title">100% Offline-First &amp; Local Highlights</h3>
+              <p data-i18n="mech.c6Desc">
                 No account login, no stamina paywalls, and no server uploads. Export battle highlight posters locally
-                on your device and reset saves anytime in Settings.
+                on your device and erase saves anytime via Settings or Privacy controls.
               </p>
             </div>
           </div>
@@ -306,9 +267,9 @@
       <section class="kp-section" id="kp-roster">
         <div class="container">
           <div class="section-header">
-            <p class="kicker">Mythic Roster</p>
-            <h2>Japanese Deities &amp; Awakened Allies</h2>
-            <p>
+            <p class="kicker" data-i18n="roster.kicker">Mythic Roster</p>
+            <h2 data-i18n="roster.heading">Japanese Deities &amp; Awakened Allies</h2>
+            <p data-i18n="roster.lead">
               Preview eight featured characters from the 16-character roster—combining Takamagahara deities and
               awakened legendary yokai/oni allies.
             </p>
@@ -317,89 +278,89 @@
           <div class="roster-grid">
             <article class="roster-card">
               <div class="roster-img-wrap">
-                <img src="/assets/kamipulse/amaterasu_body.webp" alt="Amaterasu" loading="lazy" />
+                <img src="/assets/kamipulse/amaterasu_body.webp" alt="Amaterasu" data-i18n-alt="roster.r1Alt" loading="lazy" />
               </div>
               <div class="roster-body">
-                <span class="roster-role">Solar Deity</span>
-                <h3>Amaterasu</h3>
-                <p>Radiant solar arcs and sacred mirror resonance across wide stage formations.</p>
+                <span class="roster-role" data-i18n="roster.r1Role">Solar Deity</span>
+                <h3 data-i18n="roster.r1Name">Amaterasu</h3>
+                <p data-i18n="roster.r1Desc">Radiant solar arcs and sacred mirror resonance across wide stage formations.</p>
               </div>
             </article>
 
             <article class="roster-card">
               <div class="roster-img-wrap">
-                <img src="/assets/kamipulse/tsukuyomi_body.webp" alt="Tsukuyomi" loading="lazy" />
+                <img src="/assets/kamipulse/tsukuyomi_body.webp" alt="Tsukuyomi" data-i18n-alt="roster.r2Alt" loading="lazy" />
               </div>
               <div class="roster-body">
-                <span class="roster-role">Lunar Deity</span>
-                <h3>Tsukuyomi</h3>
-                <p>Crescent trajectory control, lunar stasis windows, and precision parry amplification.</p>
+                <span class="roster-role" data-i18n="roster.r2Role">Lunar Deity</span>
+                <h3 data-i18n="roster.r2Name">Tsukuyomi</h3>
+                <p data-i18n="roster.r2Desc">Crescent trajectory control, lunar stasis windows, and precision parry amplification.</p>
               </div>
             </article>
 
             <article class="roster-card">
               <div class="roster-img-wrap">
-                <img src="/assets/kamipulse/susanoo_body.webp" alt="Susanoo" loading="lazy" />
+                <img src="/assets/kamipulse/susanoo_body.webp" alt="Susanoo" data-i18n-alt="roster.r3Alt" loading="lazy" />
               </div>
               <div class="roster-body">
-                <span class="roster-role">Storm Deity</span>
-                <h3>Susanoo</h3>
-                <p>Tempestuous heavy smashes and high-velocity storm strikes that crack boss armor.</p>
+                <span class="roster-role" data-i18n="roster.r3Role">Storm Deity</span>
+                <h3 data-i18n="roster.r3Name">Susanoo</h3>
+                <p data-i18n="roster.r3Desc">Tempestuous heavy smashes and high-velocity storm strikes that crack boss armor.</p>
               </div>
             </article>
 
             <article class="roster-card">
               <div class="roster-img-wrap">
-                <img src="/assets/kamipulse/kagutsuchi_body.webp" alt="Kagutsuchi" loading="lazy" />
+                <img src="/assets/kamipulse/kagutsuchi_body.webp" alt="Kagutsuchi" data-i18n-alt="roster.r4Alt" loading="lazy" />
               </div>
               <div class="roster-body">
-                <span class="roster-role">Flame Deity</span>
-                <h3>Kagutsuchi</h3>
-                <p>Searing ember trails and multi-hit ignition bursts for dense brick clusters.</p>
+                <span class="roster-role" data-i18n="roster.r4Role">Flame Deity</span>
+                <h3 data-i18n="roster.r4Name">Kagutsuchi</h3>
+                <p data-i18n="roster.r4Desc">Searing ember trails and multi-hit ignition bursts for dense brick clusters.</p>
               </div>
             </article>
 
             <article class="roster-card">
               <div class="roster-img-wrap">
-                <img src="/assets/kamipulse/shuten_awaken.webp" alt="Shuten Awakened" loading="lazy" />
+                <img src="/assets/kamipulse/shuten_awaken.webp" alt="Shuten Awakened" data-i18n-alt="roster.r5Alt" loading="lazy" />
               </div>
               <div class="roster-body">
-                <span class="roster-role">Awakened Ally</span>
-                <h3>Shuten-doji</h3>
-                <p>Crimson oni awakening unleashing heavy impact shockwaves on rebound.</p>
+                <span class="roster-role" data-i18n="roster.r5Role">Awakened Ally</span>
+                <h3 data-i18n="roster.r5Name">Shuten-doji</h3>
+                <p data-i18n="roster.r5Desc">Crimson oni awakening unleashing heavy impact shockwaves on rebound.</p>
               </div>
             </article>
 
             <article class="roster-card">
               <div class="roster-img-wrap">
-                <img src="/assets/kamipulse/tamamo_awaken.webp" alt="Tamamo Awakened" loading="lazy" />
+                <img src="/assets/kamipulse/tamamo_awaken.webp" alt="Tamamo Awakened" data-i18n-alt="roster.r6Alt" loading="lazy" />
               </div>
               <div class="roster-body">
-                <span class="roster-role">Awakened Ally</span>
-                <h3>Tamamo-no-Mae</h3>
-                <p>Nine-tailed spirit sigils multiplying mid-air pulse chains and ricochets.</p>
+                <span class="roster-role" data-i18n="roster.r6Role">Awakened Ally</span>
+                <h3 data-i18n="roster.r6Name">Tamamo-no-Mae</h3>
+                <p data-i18n="roster.r6Desc">Nine-tailed spirit sigils multiplying mid-air pulse chains and ricochets.</p>
               </div>
             </article>
 
             <article class="roster-card">
               <div class="roster-img-wrap">
-                <img src="/assets/kamipulse/otakemaru_awaken.webp" alt="Otakemaru Awakened" loading="lazy" />
+                <img src="/assets/kamipulse/otakemaru_awaken.webp" alt="Otakemaru Awakened" data-i18n-alt="roster.r7Alt" loading="lazy" />
               </div>
               <div class="roster-body">
-                <span class="roster-role">Awakened Ally</span>
-                <h3>Otakemaru</h3>
-                <p>Tri-blade thunder awakening engineered for rapid boss part destruction.</p>
+                <span class="roster-role" data-i18n="roster.r7Role">Awakened Ally</span>
+                <h3 data-i18n="roster.r7Name">Otakemaru</h3>
+                <p data-i18n="roster.r7Desc">Tri-blade thunder awakening engineered for rapid boss part destruction.</p>
               </div>
             </article>
 
             <article class="roster-card">
               <div class="roster-img-wrap">
-                <img src="/assets/kamipulse/kaguya_awaken.webp" alt="Kaguya Awakened" loading="lazy" />
+                <img src="/assets/kamipulse/kaguya_awaken.webp" alt="Kaguya Awakened" data-i18n-alt="roster.r8Alt" loading="lazy" />
               </div>
               <div class="roster-body">
-                <span class="roster-role">Awakened Ally</span>
-                <h3>Kaguya</h3>
-                <p>Celestial bamboo barrier and orbital starlight volleys during Awakening.</p>
+                <span class="roster-role" data-i18n="roster.r8Role">Awakened Ally</span>
+                <h3 data-i18n="roster.r8Name">Kaguya</h3>
+                <p data-i18n="roster.r8Desc">Celestial bamboo barrier and orbital starlight volleys during Awakening.</p>
               </div>
             </article>
           </div>
@@ -409,26 +370,27 @@
       <section class="kp-section kp-section-alt">
         <div class="container splash-feature">
           <div class="splash-frame">
-            <img src="/assets/kamipulse/launch_splash_1080x1920.jpg" alt="KamiPulse launch splash illustration" loading="lazy" />
+            <img src="/assets/kamipulse/launch_splash_1080x1920.jpg" alt="KamiPulse launch splash illustration" data-i18n-alt="info.splashAlt" loading="lazy" />
           </div>
           <div>
-            <p class="kicker">App Store &amp; Player Information</p>
-            <h2 class="splash-heading">
+            <p class="kicker" data-i18n="info.kicker">App Store &amp; Player Information</p>
+            <h2 class="splash-heading" data-i18n="info.heading">
               Zero Trackers. Zero Login Walls.
             </h2>
-            <p class="splash-copy">
+            <p class="splash-copy" data-i18n-html="info.copy">
               KamiPulse is an independent interactive entertainment project by <strong>IcestoneTech INC</strong> (Colorado Corporation) with full
               offline-first integrity. All progress stays on your device and can be cleared anytime via
-              <span class="code-pill">Settings &rarr; Reset Save</span>.
+              <span class="code-pill">Settings &rarr; Clear Save &amp; Restart</span> or
+              <span class="code-pill">Open Source Credits &amp; Privacy &rarr; 1-Tap GDPR/CCPA Erase All Data</span>.
             </p>
             <ul class="feature-list" style="color: #CAC6C0; margin-bottom: 24px;">
-              <li>Age Rating: 12+ / Teen (stylized mythic action combat)</li>
-              <li>Privacy: Zero third-party analytics or ad SDKs; 100% local highlight/poster generation</li>
-              <li>Direct Support: <a href="mailto:support@icestonetech.com" style="color: #8ECDFF;">support@icestonetech.com</a></li>
+              <li data-i18n="info.li1">Age Rating: 12+ / Teen (stylized mythic action combat)</li>
+              <li data-i18n="info.li2">Privacy: Zero third-party analytics or ad SDKs; 100% local highlight/poster generation</li>
+              <li data-i18n-html="info.li3">Direct Support: <a href="mailto:support@icestonetech.com" style="color: #8ECDFF;">support@icestonetech.com</a></li>
             </ul>
             <div class="btn-row">
-              <a class="btn btn-kp-light" href="/kamipulse/support/">KamiPulse Support Page</a>
-              <a class="btn btn-kp-secondary" href="/kamipulse/privacy/">KamiPulse Privacy Policy</a>
+              <a class="btn btn-kp-light" href="/kamipulse/support/" data-i18n="info.btnSupport">KamiPulse Support Page</a>
+              <a class="btn btn-kp-secondary" href="/kamipulse/privacy/" data-i18n="info.btnPrivacy">KamiPulse Privacy Policy</a>
             </div>
           </div>
         </div>
@@ -463,6 +425,335 @@
         </nav>
       </div>
     </footer>
+
+    <script id="kp-i18n" type="application/json">
+      {
+        "ja": {
+          "lang.aria": "言語選択",
+          "hero.iconAlt": "神脈破界 カミパルス アプリアイコン",
+          "hero.title": "神脈破界 カミパルス",
+          "hero.tagline": "1:1直感アクション×和風神魔RPG",
+          "hero.summary": "遅延ゼロの1:1直感操作！16柱の和風神魔と固有「神脈覚醒」必殺で弾け飛ぶ、サイバー浮世絵×和風神話アクションブロック崩しRPG（全7章43ステージ＋18球カタルシス解放モード搭載）。エアーパルス空中軌道変更、スナップ・リコール、筆閃スラッシュ、チャージスマッシュ、カウンターパリィなど6種以上のアクティブボール技と100%ローカルのハイライト・勝利ポスター生成に対応。",
+          "spec.bundleLabel": "バンドルID・ステータス",
+          "spec.bundleVal": "tech.icestone.kamipulse · リリース前",
+          "spec.platformsLabel": "対応プラットフォーム",
+          "spec.platformsVal": "iOS 15.0+・Android 10+・WebGL2",
+          "spec.regionsLabel": "第1弾配信予定地域",
+          "spec.regionsVal": "米国・欧州・日本・韓国・グローバル",
+          "spec.langLabel": "UI・ボイス対応言語",
+          "spec.langVal": "UI 5言語（EN/JA/KO/ZH-S/ZH-T）・ボイス 4言語（JA/ZH/EN/KO）",
+          "cta.support": "サポート・FAQ",
+          "cta.privacy": "プライバシーポリシー（完全オフライン）",
+          "cta.legal": "パブリッシャー法的情報",
+          "stage.aria": "神脈破界 カミパルス キービジュアル",
+          "stage.fgAlt": "鳥居の空を背景にした神脈破界 カミパルス 4柱キービジュアル",
+          "stage.caption": "キービジュアル · サイバー浮世絵アクションブレイカー",
+          "stage.rating": "12+ / Teen",
+          "mech.kicker": "コア戦闘システム",
+          "mech.heading": "6種以上のアクティブボール技＆遅延ゼロ1:1操作",
+          "mech.lead": "放置オート戦闘ではなく、純粋な手触りとタイミングを追求。反射、回収、覚醒のすべてがプレイヤー操作に即応します。",
+          "mech.c1Title": "1:1ダイレクトパドル追従",
+          "mech.c1Desc": "遅延ゼロの指・ポインター追従で霊壁（パドル）が入力に直結。高速ラリーや精密なエッジ角反射も思いのままに操れます。",
+          "mech.c2Title": "エアーパルス＆スナップ・リコール",
+          "mech.c2Desc": "空中で「エアーパルス」を発動してボスの盾の裏へ軌道を曲げ、「スナップ・リコール」で霊珠を即座に回収してテンポとコンボを再構築。",
+          "mech.c3Title": "筆閃スラッシュ・スマッシュ・パリィ",
+          "mech.c3Desc": "筆閃スラッシュ、チャージスマッシュ、フレーム判定のカウンターパリィでボスの弾幕を弾き返し、多部位装甲を粉砕。",
+          "mech.c4Title": "固有「神脈覚醒」バトルフォーム",
+          "mech.c4Desc": "16柱の和風神々＆帰順神魔すべてに専用の神脈覚醒フォームと固有奥義を実装。単なる数値違いのクローンは存在しません。",
+          "mech.c5Title": "全7章43ステージ＋18球解放モード",
+          "mech.c5Desc": "7章・全43の手作りステージを攻略した後は、スタミナ消費ゼロの「18球カタルシスフィーバー」で爽快な連鎖破壊を満喫。",
+          "mech.c6Title": "100%オフライン設計＆ローカル保存",
+          "mech.c6Desc": "ログイン不要・スタミナ課金壁なし・サーバー送信なし。勝利ポスターやハイライトは端末内で完結し、設定やプライバシー画面からいつでも消去可能です。",
+          "roster.kicker": "神話キャラクター紹介",
+          "roster.heading": "和風神々＆覚醒した神魔の仲間たち",
+          "roster.lead": "高天原の神々と覚醒した伝説の妖怪・鬼たち——全16体のプレイアブル編成から注目の8柱を紹介します。",
+          "roster.r1Alt": "アマテラス（天照大御神）",
+          "roster.r1Role": "太陽神",
+          "roster.r1Name": "アマテラス (天照大御神)",
+          "roster.r1Desc": "広範囲のステージ陣形を貫く陽光の軌跡と八咫鏡の共鳴攻撃。",
+          "roster.r2Alt": "ツクヨミ（月読命）",
+          "roster.r2Role": "月の神",
+          "roster.r2Name": "ツクヨミ (月読命)",
+          "roster.r2Desc": "三日月軌道制御、月蝕スタシス展開、精密パリィ威力増幅。",
+          "roster.r3Alt": "スサノオ（須佐之男命）",
+          "roster.r3Role": "嵐の神",
+          "roster.r3Name": "スサノオ (須佐之男命)",
+          "roster.r3Desc": "ボスの重装甲を叩き割る烈風スマッシュと超高速の雷嵐連撃。",
+          "roster.r4Alt": "カグツチ（火之迦具土神）",
+          "roster.r4Role": "炎の神",
+          "roster.r4Name": "カグツチ (火之迦具土神)",
+          "roster.r4Desc": "密集ブロック群を焼き払う業火の残像と多段爆炎バースト。",
+          "roster.r5Alt": "酒呑童子（覚醒）",
+          "roster.r5Role": "覚醒神魔",
+          "roster.r5Name": "酒呑童子",
+          "roster.r5Desc": "バウンドのたびに重撃衝撃波を放つ紅蓮の大鬼覚醒フォーム。",
+          "roster.r6Alt": "玉藻前（覚醒）",
+          "roster.r6Role": "覚醒神魔",
+          "roster.r6Name": "玉藻前",
+          "roster.r6Desc": "空中パルス連鎖と跳弾を多重化する九尾の妖狐霊符。",
+          "roster.r7Alt": "大嶽丸（覚醒）",
+          "roster.r7Role": "覚醒神魔",
+          "roster.r7Name": "大嶽丸",
+          "roster.r7Desc": "ボスの部位破壊に特化した三明剣の迅雷覚醒連撃。",
+          "roster.r8Alt": "かぐや姫（覚醒）",
+          "roster.r8Role": "覚醒神魔",
+          "roster.r8Name": "かぐや姫",
+          "roster.r8Desc": "覚醒中に展開する天竹結界と周回星光の集中弾幕。",
+          "info.splashAlt": "神脈破界 カミパルス ローンチスプラッシュイラスト",
+          "info.kicker": "ストア・プレイヤー案内",
+          "info.heading": "トラッカーゼロ。ログイン壁ゼロ。",
+          "info.copy": "『神脈破界 カミパルス』は、<strong>IcestoneTech INC</strong>（米国コロラド州法人）による完全オフライン設計のインディー・インタラクティブ作品です。すべてのセーブデータは端末内にのみ保存され、<span class=\"code-pill\">設定 &rarr; セーブ消去して再起動（Settings &rarr; Clear Save &amp; Restart）</span> または <span class=\"code-pill\">OSSクレジット＆プライバシー &rarr; ワンタップGDPR/CCPA全データ消去（Open Source Credits &amp; Privacy &rarr; 1-Tap GDPR/CCPA Erase All Data）</span> からいつでも即座に削除できます。",
+          "info.li1": "年齢区分：12+ / Teen（スタイライズされた神話アクション戦闘表現）",
+          "info.li2": "プライバシー：サードパーティ製解析・広告SDKゼロ／ハイライト・ポスター生成は100%端末内処理",
+          "info.li3": "直接サポート：<a href=\"mailto:support@icestonetech.com\" style=\"color: #8ECDFF;\">support@icestonetech.com</a>",
+          "info.btnSupport": "KamiPulse サポートページ",
+          "info.btnPrivacy": "KamiPulse プライバシーポリシー"
+        },
+        "ko": {
+          "lang.aria": "언어 선택",
+          "hero.iconAlt": "카미펄스: 신맥파계 앱 아이콘",
+          "hero.title": "카미펄스: 신맥파계",
+          "hero.tagline": "1:1 직감 액션 브레이커 RPG",
+          "hero.summary": "지연 없는 1:1 직감 조작! 16명의 일본 신화와 귀순 마신 동료, 캐릭터별 전용 '신맥 각성' 폼과 전 7장 43스테이지 거대 보스전을 즐길 수 있는 사이버 우키요에 액션 브레이커 RPG입니다. 공중 궤도 굴절(에어 펄스), 스냅 리콜, 붓 베기 회전, 차지 스매시, 카운터 패링 등 6종 이상의 액티브 볼 기술과 스태미나 없는 18구 카타르시스 피버 모드, 100% 로컬 하이라이트/포스터 공유를 지원합니다.",
+          "spec.bundleLabel": "번들 ID 및 상태",
+          "spec.bundleVal": "tech.icestone.kamipulse · 출시 예정",
+          "spec.platformsLabel": "지원 플랫폼",
+          "spec.platformsVal": "iOS 15.0+, Android 10+ 및 WebGL2",
+          "spec.regionsLabel": "1차 출시 예정 지역",
+          "spec.regionsVal": "미국, 유럽, 일본, 한국 및 글로벌",
+          "spec.langLabel": "UI 및 음성 지원 언어",
+          "spec.langVal": "UI 5개국어 (EN/JA/KO/ZH-S/ZH-T) · 음성 4개국어 (JA/ZH/EN/KO)",
+          "cta.support": "고객지원 및 FAQ",
+          "cta.privacy": "개인정보 처리방침 (오프라인 우선)",
+          "cta.legal": "퍼블리셔 법적 고지",
+          "stage.aria": "카미펄스: 신맥파계 키 비주얼",
+          "stage.fgAlt": "도리이 스카이라인 위의 카미펄스 4인 키 비주얼",
+          "stage.caption": "키 비주얼 · 사이버 우키요에 액션 브레이커",
+          "stage.rating": "12+ / Teen",
+          "mech.kicker": "핵심 전투 메커니즘",
+          "mech.heading": "6종 이상의 액티브 볼 기술 & 무지연 1:1 컨트롤",
+          "mech.lead": "수동적인 자동 전투가 아닌 순수 손맛 중심 액션 — 모든 반사, 회수, 각성이 플레이어의 타이밍에 즉각 반응합니다.",
+          "mech.c1Title": "1:1 다이렉트 패들 트래킹",
+          "mech.c1Desc": "무지연 터치 및 포인터 추적 기술로 영혼 결계(패들)가 손끝 움직임에 직결되어 고속 랠리와 정밀 각도 조절을 완벽히 제어합니다.",
+          "mech.c2Title": "에어 펄스 & 스냅 리콜",
+          "mech.c2Desc": "공중에서 에어 펄스를 발동해 보스 방패 뒤쪽으로 궤도를 꺾거나, 스냅 리콜로 영혼 구슬을 즉시 회수해 템포와 콤보를 이어가세요.",
+          "mech.c3Title": "붓 베기, 차지 스매시 & 패링",
+          "mech.c3Desc": "붓 회전 베기, 차지 스매시, 프레임 타이밍 카운터 패링으로 보스의 투사체를 튕겨내고 다부위 방어선을 격파합니다.",
+          "mech.c4Title": "캐릭터 전용 신맥 각성",
+          "mech.c4Desc": "16명의 일본 신화와 귀순 보스마다 단순 수치 변경이 아닌 전용 각성 폼과 고유 신화 오의를 보유합니다.",
+          "mech.c5Title": "7장 43스테이지 + 18구 피버 모드",
+          "mech.c5Desc": "7개 챕터 43개 핸드크래프트 스테이지를 정복한 뒤, 스태미나 제한 없는 18구 카타르시스 피버 모드에서 연쇄 파괴의 쾌감을 느껴보세요.",
+          "mech.c6Title": "100% 오프라인 우선 & 로컬 저장",
+          "mech.c6Desc": "계정 로그인, 스태미나 과금 장벽, 서버 업로드가 전혀 없습니다. 승리 포스터는 기기 내부에서 생성되며 설정 및 개인정보 메뉴에서 언제든 초기화할 수 있습니다.",
+          "roster.kicker": "신화 로스터",
+          "roster.heading": "일본 신화 신격 & 각성 동료",
+          "roster.lead": "다카마가하라의 신들과 각성한 전설의 요괴·오니 동료 — 총 16명의 플레이어블 로스터 중 대표 8인을 미리 만나보세요.",
+          "roster.r1Alt": "아마테라스",
+          "roster.r1Role": "태양신",
+          "roster.r1Name": "아마테라스",
+          "roster.r1Desc": "넓은 스테이지 진형을 꿰뚫는 태양광 궤적과 신성한 거울 공명.",
+          "roster.r2Alt": "쓰쿠요미",
+          "roster.r2Role": "달의 신",
+          "roster.r2Name": "쓰쿠요미",
+          "roster.r2Desc": "초승달 궤도 제어, 월식 정지 구간 및 정밀 패링 증폭.",
+          "roster.r3Alt": "스사노오",
+          "roster.r3Role": "폭풍신",
+          "roster.r3Name": "스사노오",
+          "roster.r3Desc": "보스 장갑을 부수는 강렬한 스매시와 초고속 뇌폭 일격.",
+          "roster.r4Alt": "카구쓰치",
+          "roster.r4Role": "화염신",
+          "roster.r4Name": "카구쓰치",
+          "roster.r4Desc": "밀집 블록 군집을 태우는 작열 잔상과 다단 점화 폭발.",
+          "roster.r5Alt": "슈텐도지 각성",
+          "roster.r5Role": "각성 동료",
+          "roster.r5Name": "슈텐도지",
+          "roster.r5Desc": "바운드마다 강력한 충격파를 방출하는 붉은 오니 각성 폼.",
+          "roster.r6Alt": "타마모노마에 각성",
+          "roster.r6Role": "각성 동료",
+          "roster.r6Name": "타마모노마에",
+          "roster.r6Desc": "공중 펄스 연쇄와 도탄 횟수를 증폭시키는 구미호 영혼 부적.",
+          "roster.r7Alt": "오타케마루 각성",
+          "roster.r7Role": "각성 동료",
+          "roster.r7Name": "오타케마루",
+          "roster.r7Desc": "신속한 보스 부위 파괴에 특화된 삼명검 뇌전 각성.",
+          "roster.r8Alt": "카구야 각성",
+          "roster.r8Role": "각성 동료",
+          "roster.r8Name": "카구야",
+          "roster.r8Desc": "각성 중 펼쳐지는 천계 대나무 결계와 궤도 별빛 일제 사격.",
+          "info.splashAlt": "카미펄스 런칭 스플래시 일러스트",
+          "info.kicker": "앱 스토어 및 플레이어 안내",
+          "info.heading": "추적기 제로. 로그인 장벽 제로.",
+          "info.copy": "카미펄스는 <strong>IcestoneTech INC</strong>(미국 콜로라도 주 법인)가 선보이는 완전 오프라인 우선 독립 인터랙티브 엔터테인먼트 프로젝트입니다. 모든 진행 데이터는 기기에만 저장되며 <span class=\"code-pill\">설정 &rarr; 세이브 초기화 및 재시작 (Settings &rarr; Clear Save &amp; Restart)</span> 또는 <span class=\"code-pill\">오픈소스 라이선스 및 개인정보 &rarr; 원탭 GDPR/CCPA 전체 데이터 삭제 (Open Source Credits &amp; Privacy &rarr; 1-Tap GDPR/CCPA Erase All Data)</span> 메뉴에서 언제든 즉시 삭제할 수 있습니다.",
+          "info.li1": "연령 등급: 12+ / Teen (스타일라이즈드 신화 액션 전투)",
+          "info.li2": "개인정보 보호: 제3자 분석·광고 SDK 없음 / 100% 로컬 하이라이트·포스터 생성",
+          "info.li3": "공식 지원 이메일: <a href=\"mailto:support@icestonetech.com\" style=\"color: #8ECDFF;\">support@icestonetech.com</a>",
+          "info.btnSupport": "KamiPulse 고객지원 페이지",
+          "info.btnPrivacy": "KamiPulse 개인정보 처리방침"
+        },
+        "zh-Hans": {
+          "lang.aria": "语言切换",
+          "hero.iconAlt": "神脉破界 KamiPulse 应用图标",
+          "hero.title": "神脉破界 KamiPulse",
+          "hero.tagline": "1:1直跟和风动作破界弹珠RPG",
+          "hero.summary": "零延迟1:1手操动作弹珠RPG！立足赛博浮世绘与纯正日本神话，集结16位高天原神明与归顺神魔同伴，挑战7章43关巨兽部位破坏讨伐，并搭载0体力18球一直爽解压模式。内置空中脉冲变向、瞬时拉回、绘笔旋斩、蓄力重击与精准弹反等6种以上主动球技，以及100%本地战绩海报生成。",
+          "spec.bundleLabel": "应用标识与状态",
+          "spec.bundleVal": "tech.icestone.kamipulse · 预发布阶段",
+          "spec.platformsLabel": "目标平台",
+          "spec.platformsVal": "iOS 15.0+、Android 10+ 与 WebGL2",
+          "spec.regionsLabel": "首批发行地区",
+          "spec.regionsVal": "美国、欧盟、日本、韩国及全球",
+          "spec.langLabel": "界面与配音语言",
+          "spec.langVal": "5种界面（EN/JA/KO/简/繁）· 4语配音（JA/ZH/EN/KO）",
+          "cta.support": "支持与常见问题",
+          "cta.privacy": "隐私政策（纯离线优先）",
+          "cta.legal": "发行商法律声明",
+          "stage.aria": "神脉破界 KamiPulse 主视觉",
+          "stage.fgAlt": "鸟居夜空背景下的神脉破界 KamiPulse 四人主视觉",
+          "stage.caption": "主视觉 · 赛博浮世绘动作破界弹珠",
+          "stage.rating": "12+ / 青少年级",
+          "mech.kicker": "核心战斗机制",
+          "mech.heading": "6+主动球技与零延迟1:1直跟手操",
+          "mech.lead": "拒绝挂机自动战斗，专为纯正手操手感打造——每一次弹射、召回与觉醒，都精准响应你的指尖时机。",
+          "mech.c1Title": "1:1零延迟挡板追踪",
+          "mech.c1Desc": "零延迟触控与指针直跟将灵壁直接锁定在你的指尖，高速对攻与极限边缘切角尽在掌控。",
+          "mech.c2Title": "空中脉冲变向与瞬时召回",
+          "mech.c2Desc": "在半空触发脉冲变向绕过Boss护盾死角，或瞬间召回灵珠重置节奏、续接高连击。",
+          "mech.c3Title": "绘笔旋斩、蓄力重击与弹反",
+          "mech.c3Desc": "施展绘笔旋斩、蓄力重击与判定帧精准弹反，迎击Boss弹幕并击碎多部位防御装甲。",
+          "mech.c4Title": "全员独立「神脉觉醒」形态",
+          "mech.c4Desc": "16位日本神明与归顺妖魔均拥有独立绘制的战斗觉醒姿态与专属神话奥义，拒绝换皮复制。",
+          "mech.c5Title": "7章43关主线 + 18球解压狂热",
+          "mech.c5Desc": "征服7大章节43个手工关卡后，随时进入零体力消耗的18球“宣泄狂热”模式，畅享满屏连锁爆破。",
+          "mech.c6Title": "100%离线优先与本地战绩分享",
+          "mech.c6Desc": "无需登录账号、无体力付费墙、无服务器数据上传。战绩高光与胜利海报完全在本地生成，也可在设置或隐私菜单中一键清除存档。",
+          "roster.kicker": "神话角色阵容",
+          "roster.heading": "日本神明与觉醒神魔同伴",
+          "roster.lead": "抢先预览16位可玩阵容中的8位代表角色——融合高天原诸神与觉醒的传说妖怪、鬼族强援。",
+          "roster.r1Alt": "天照大神",
+          "roster.r1Role": "太阳神",
+          "roster.r1Name": "天照大神",
+          "roster.r1Desc": "穿透广域阵型的炽烈日曜弧光与八咫镜共鸣波。",
+          "roster.r2Alt": "月读命",
+          "roster.r2Role": "月神",
+          "roster.r2Name": "月读命",
+          "roster.r2Desc": "新月弹道操控、月蚀凝滞力场与精准弹反增幅。",
+          "roster.r3Alt": "须佐之男",
+          "roster.r3Role": "风暴神",
+          "roster.r3Name": "须佐之男",
+          "roster.r3Desc": "足以震碎Boss重甲的狂暴重击与高速雷岚突袭。",
+          "roster.r4Alt": "迦具土",
+          "roster.r4Role": "炎神",
+          "roster.r4Name": "迦具土",
+          "roster.r4Desc": "横扫密集砖块的灼热余烬轨迹与多段引燃爆裂。",
+          "roster.r5Alt": "酒吞童子（觉醒）",
+          "roster.r5Role": "觉醒同伴",
+          "roster.r5Name": "酒吞童子",
+          "roster.r5Desc": "每次反弹均释放重击冲击波的绯红鬼王觉醒形态。",
+          "roster.r6Alt": "玉藻前（觉醒）",
+          "roster.r6Role": "觉醒同伴",
+          "roster.r6Name": "玉藻前",
+          "roster.r6Desc": "倍增空中脉冲连段与多重折射的九尾灵狐符印。",
+          "roster.r7Alt": "大岳丸（觉醒）",
+          "roster.r7Role": "觉醒同伴",
+          "roster.r7Name": "大岳丸",
+          "roster.r7Desc": "专为快速破坏Boss部位而生的三明剑雷霆觉醒。",
+          "roster.r8Alt": "辉夜姬（觉醒）",
+          "roster.r8Role": "觉醒同伴",
+          "roster.r8Name": "辉夜姬",
+          "roster.r8Desc": "觉醒期间展开天竹结界并召唤环绕星辉齐射。",
+          "info.splashAlt": "神脉破界 KamiPulse 启动主视觉插画",
+          "info.kicker": "应用商店与玩家信息",
+          "info.heading": "零追踪器，零登录门槛。",
+          "info.copy": "《神脉破界 KamiPulse》是由 <strong>IcestoneTech INC</strong>（美国科罗拉多州公司）独立开发的纯离线优先互动娱乐作品。所有游戏进度仅保存在您的设备本地，您可随时通过 <span class=\"code-pill\">设置 &rarr; 清除存档并重启（Settings &rarr; Clear Save &amp; Restart）</span> 或 <span class=\"code-pill\">开源许可与隐私 &rarr; 一键 GDPR/CCPA 清除全部数据（Open Source Credits &amp; Privacy &rarr; 1-Tap GDPR/CCPA Erase All Data）</span> 立即抹除数据。",
+          "info.li1": "年龄分级：12+ / 青少年级（风格化神话动作战斗）",
+          "info.li2": "隐私承诺：零第三方分析或广告 SDK；高光片段与海报 100% 设备本地生成",
+          "info.li3": "官方支持邮箱：<a href=\"mailto:support@icestonetech.com\" style=\"color: #8ECDFF;\">support@icestonetech.com</a>",
+          "info.btnSupport": "KamiPulse 支持页面",
+          "info.btnPrivacy": "KamiPulse 隐私政策"
+        },
+        "zh-Hant": {
+          "lang.aria": "語言切換",
+          "hero.iconAlt": "神脈破界 KamiPulse 應用圖示",
+          "hero.title": "神脈破界 KamiPulse",
+          "hero.tagline": "1:1直跟和風動作破界彈珠RPG",
+          "hero.summary": "零延遲1:1手操動作彈珠RPG！立足賽博浮世繪與純正日本神話，集結16位高天原神明與歸順神魔同伴，挑戰7章43關巨獸部位破壞討伐，並搭載0體力18球一直爽解壓模式。內建空中脈衝變向、瞬時拉回、繪筆旋斬、蓄力重擊與精準彈反等6種以上主動球技，以及100%本地戰績海報生成。",
+          "spec.bundleLabel": "應用識別碼與狀態",
+          "spec.bundleVal": "tech.icestone.kamipulse · 預發布階段",
+          "spec.platformsLabel": "目標平台",
+          "spec.platformsVal": "iOS 15.0+、Android 10+ 與 WebGL2",
+          "spec.regionsLabel": "首批發行地區",
+          "spec.regionsVal": "美國、歐盟、日本、韓國及全球",
+          "spec.langLabel": "介面與配音語言",
+          "spec.langVal": "5種介面（EN/JA/KO/簡/繁）· 4語配音（JA/ZH/EN/KO）",
+          "cta.support": "支援與常見問題",
+          "cta.privacy": "隱私權政策（純離線優先）",
+          "cta.legal": "發行商法律聲明",
+          "stage.aria": "神脈破界 KamiPulse 主視覺",
+          "stage.fgAlt": "鳥居夜空背景下的神脈破界 KamiPulse 四人主視覺",
+          "stage.caption": "主視覺 · 賽博浮世繪動作破界彈珠",
+          "stage.rating": "12+ / 輔導級",
+          "mech.kicker": "核心戰鬥機制",
+          "mech.heading": "6+主動球技與零延遲1:1直跟手操",
+          "mech.lead": "拒絕掛機自動戰鬥，專為純正手操手感打造——每一次彈射、召回與覺醒，都精準回應你的指尖時機。",
+          "mech.c1Title": "1:1零延遲擋板追蹤",
+          "mech.c1Desc": "零延遲觸控與指標直跟將靈壁直接鎖定在你的指尖，高速對攻與極限邊緣切角盡在掌控。",
+          "mech.c2Title": "空中脈衝變向與瞬時召回",
+          "mech.c2Desc": "在半空觸發脈衝變向繞過Boss護盾死角，或瞬間召回靈珠重置節奏、續接高連擊。",
+          "mech.c3Title": "繪筆旋斬、蓄力重擊與彈反",
+          "mech.c3Desc": "施展繪筆旋斬、蓄力重擊與判定幀精準彈反，迎擊Boss彈幕並擊碎多部位防禦裝甲。",
+          "mech.c4Title": "全員獨立「神脈覺醒」形態",
+          "mech.c4Desc": "16位日本神明與歸順妖魔均擁有獨立繪製的戰鬥覺醒姿態與專屬神話奧義，拒絕換皮複製。",
+          "mech.c5Title": "7章43關主線 + 18球解壓狂熱",
+          "mech.c5Desc": "征服7大章節43個手工關卡後，隨時進入零體力消耗的18球「宣洩狂熱」模式，暢享滿屏連鎖爆破。",
+          "mech.c6Title": "100%離線優先與本地戰績分享",
+          "mech.c6Desc": "無需登入帳號、無體力付費牆、無伺服器資料上傳。戰績高光與勝利海報完全在本地生成，也可在設定或隱私選單中一鍵清除存檔。",
+          "roster.kicker": "神話角色陣容",
+          "roster.heading": "日本神明與覺醒神魔同伴",
+          "roster.lead": "搶先預覽16位可玩陣容中的8位代表角色——融合高天原諸神與覺醒的傳說妖怪、鬼族強援。",
+          "roster.r1Alt": "天照大神",
+          "roster.r1Role": "太陽神",
+          "roster.r1Name": "天照大神",
+          "roster.r1Desc": "穿透廣域陣型的熾烈日曜弧光與八咫鏡共鳴波。",
+          "roster.r2Alt": "月讀命",
+          "roster.r2Role": "月神",
+          "roster.r2Name": "月讀命",
+          "roster.r2Desc": "新月彈道操控、月蝕凝滯力場與精準彈反增幅。",
+          "roster.r3Alt": "須佐之男",
+          "roster.r3Role": "風暴神",
+          "roster.r3Name": "須佐之男",
+          "roster.r3Desc": "足以震碎Boss重甲的狂暴重擊與高速雷嵐突襲。",
+          "roster.r4Alt": "迦具土",
+          "roster.r4Role": "炎神",
+          "roster.r4Name": "迦具土",
+          "roster.r4Desc": "橫掃密集磚塊的灼熱餘燼軌跡與多段引燃爆裂。",
+          "roster.r5Alt": "酒吞童子（覺醒）",
+          "roster.r5Role": "覺醒同伴",
+          "roster.r5Name": "酒吞童子",
+          "roster.r5Desc": "每次反彈均釋放重擊衝擊波的緋紅鬼王覺醒形態。",
+          "roster.r6Alt": "玉藻前（覺醒）",
+          "roster.r6Role": "覺醒同伴",
+          "roster.r6Name": "玉藻前",
+          "roster.r6Desc": "倍增空中脈衝連段與多重折射的九尾靈狐符印。",
+          "roster.r7Alt": "大嶽丸（覺醒）",
+          "roster.r7Role": "覺醒同伴",
+          "roster.r7Name": "大嶽丸",
+          "roster.r7Desc": "專為快速破壞Boss部位而生的三明劍雷霆覺醒。",
+          "roster.r8Alt": "輝夜姬（覺醒）",
+          "roster.r8Role": "覺醒同伴",
+          "roster.r8Name": "輝夜姬",
+          "roster.r8Desc": "覺醒期間展開天竹結界並召喚環繞星輝齊射。",
+          "info.splashAlt": "神脈破界 KamiPulse 啟動主視覺插畫",
+          "info.kicker": "應用商店與玩家資訊",
+          "info.heading": "零追蹤器，零登入門檻。",
+          "info.copy": "《神脈破界 KamiPulse》是由 <strong>IcestoneTech INC</strong>（美國科羅拉多州公司）獨立開發的純離線優先互動娛樂作品。所有遊戲進度僅儲存在您的裝置本地，您可隨時透過 <span class=\"code-pill\">設定 &rarr; 清除存檔並重啟（Settings &rarr; Clear Save &amp; Restart）</span> 或 <span class=\"code-pill\">開源授權與隱私 &rarr; 一鍵 GDPR/CCPA 清除全部資料（Open Source Credits &amp; Privacy &rarr; 1-Tap GDPR/CCPA Erase All Data）</span> 立即抹除資料。",
+          "info.li1": "年齡分級：12+ / 輔導級（風格化神話動作戰鬥）",
+          "info.li2": "隱私承諾：零第三方分析或廣告 SDK；高光片段與海報 100% 裝置本地生成",
+          "info.li3": "官方支援信箱：<a href=\"mailto:support@icestonetech.com\" style=\"color: #8ECDFF;\">support@icestonetech.com</a>",
+          "info.btnSupport": "KamiPulse 支援頁面",
+          "info.btnPrivacy": "KamiPulse 隱私權政策"
+        }
+      }
+    </script>
 
     <script src="/assets/vendor/gsap/gsap.min.js" defer></script>
     <script src="/assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
