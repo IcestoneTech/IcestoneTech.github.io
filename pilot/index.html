@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3-Minute Shadow Pilot &amp; AWS BYOC Quickstart — IcestoneTech INC</title>
+    <meta
+      name="description"
+      content="Run a 3-minute zero-install Shadow Pilot with a 24-line icestone-guard.yaml config, Vercel and AWS Amplify preview bypass headers, and deploy Day-15 single-tenant AWS BYOC VPC infrastructure."
+    />
+    <link rel="canonical" href="https://icestonetech.com/pilot/" />
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/assets/img/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="IcestoneTech INC" />
+    <meta property="og:title" content="3-Minute Shadow Pilot &amp; AWS BYOC Quickstart — IcestoneTech INC" />
+    <meta
+      property="og:description"
+      content="Copyable 24-line icestone-guard.yaml template, Vercel &amp; AWS Amplify preview bypass instructions, deterministic CLI exit codes, and single-tenant AWS BYOC VPC quickstart."
+    />
+    <meta property="og:url" content="https://icestonetech.com/pilot/" />
+    <meta property="og:image" content="https://icestonetech.com/assets/img/icestone-og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://icestonetech.com/pilot/#webpage",
+            "url": "https://icestonetech.com/pilot/",
+            "name": "3-Minute Shadow Pilot & AWS BYOC Quickstart — IcestoneTech INC",
+            "description": "Evaluate Icestone PR & QA Guard via a 3-minute zero-install Shadow Pilot and deploy single-tenant AWS BYOC VPC verification via npx @icestonetech/byoc-deploy.",
+            "publisher": {
+              "@type": "Organization",
+              "name": "IcestoneTech INC",
+              "url": "https://icestonetech.com/",
+              "email": "support@icestonetech.com",
+              "telephone": "+1-734-706-3087"
+            }
+          },
+          {
+            "@type": "HowTo",
+            "name": "Run the 3-Minute Zero-Install Shadow Pilot and Deploy AWS BYOC VPC",
+            "description": "Configure icestone-guard.yaml (24 lines), authenticate Vercel or AWS Amplify preview deployments, inspect deterministic exit codes, and deploy single-tenant AWS BYOC ECS Fargate infrastructure.",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Configure 24-line icestone-guard.yaml",
+                "text": "Create a declarative icestone-guard.yaml contract (24 lines, <= 40 line cap) specifying viewports, locales, routes, and preview bypass header."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Run read-only Shadow Pilot with 60s ephemeral teardown",
+                "text": "Pass PREVIEW_BYPASS_TOKEN via x-vercel-protection-bypass or AWS Amplify preview headers and check deterministic exit codes (0, 2, 3, 4, 5)."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Deploy single-tenant AWS BYOC VPC on Day 15",
+                "text": "Run npx @icestonetech/byoc-deploy to provision ECS Fargate inside your AWS VPC with 0 inbound ports, 0 bytes egress, <= 512B license heartbeat, and 72-hour Ed25519 fail-open grace token."
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://icestonetech.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "3-Minute Shadow Pilot",
+                "item": "https://icestonetech.com/pilot/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-billing-api="https://billing.icestonetech.com" data-billing-mode="sandbox">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/img/icestone-logo.svg" alt="" width="28" height="28" />
+          <img class="brand-wordmark" src="/assets/img/icestone-wordmark-dark.svg" alt="IcestoneTech INC" width="136" height="22" />
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="/#offerings">Offerings</a>
+          <a href="/pilot/" aria-current="page">Pilot</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/#products">Live Proof</a>
+          <a href="/#company">Company</a>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <a class="nav-side-venture" href="/kamipulse/">Side Venture</a>
+          <a class="btn btn-primary btn-nav" href="/support/#byoc-pilot">Request Pilot</a>
+        </nav>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer hidden>
+        <div class="container mobile-drawer-inner">
+          <ul class="mobile-drawer-list">
+            <li><a href="/#offerings">Offerings</a></li>
+            <li><a href="/pilot/" aria-current="page">Pilot</a></li>
+            <li><a href="/#architecture">Architecture</a></li>
+            <li><a href="/#products">Live Proof</a></li>
+            <li><a href="/#company">Company</a></li>
+          </ul>
+          <div class="mobile-drawer-side">
+            <a href="/kamipulse/">
+              <span>Side Venture: KamiPulse</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a class="btn btn-primary" href="/support/#byoc-pilot">Request Pilot</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>3-Minute Shadow Pilot</span>
+          </nav>
+          <h1>3-Minute Zero-Install Shadow Pilot &amp; AWS BYOC Quickstart</h1>
+          <p>
+            Verify regressions against protected preview URLs in under three minutes using a 24-line declarative contract, then graduate to single-tenant AWS BYOC VPC execution with zero source code or staging data egress.
+          </p>
+
+          <div class="founding-banner" style="margin-top: 24px;">
+            <div class="founding-banner-copy">
+              <span class="founding-counter-pill" data-founding-counter>5 of 5 Founding Design Partner Seats Available · $1,100/mo Lifetime Lock</span>
+              <p class="founding-banner-sub">
+                Start self-serve BYOC onboarding or reserve one of the first 5 Founding Design Partner seats before moving to standard $2,200/mo pricing.
+              </p>
+            </div>
+            <div class="founding-banner-actions">
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-checkout-sku="founding_guard"
+                data-founding-cta
+                data-founding-default-label="Claim Founding Seat — $1,100/mo"
+              >
+                Claim Founding Seat — $1,100/mo
+              </button>
+              <a class="btn btn-outline" href="#self-serve-skus">View All 4 SKUs</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container doc-layout">
+        <aside class="doc-sidebar">
+          <h2>Pilot Quickstart</h2>
+          <ul class="doc-toc">
+            <li><a href="#shadow-pilot">1. 3-Minute Shadow Pilot</a></li>
+            <li><a href="#preview-bypass">2. Vercel &amp; Amplify Bypass</a></li>
+            <li><a href="#exit-codes">3. Deterministic Exit Codes</a></li>
+            <li><a href="#byoc-quickstart">4. AWS BYOC VPC Quickstart</a></li>
+            <li><a href="#self-serve-skus">5. Self-Serve Checkout SKUs</a></li>
+          </ul>
+          <div class="doc-meta-box">
+            <strong>Support &amp; EU DSA Contact</strong>
+            <a href="mailto:support@icestonetech.com">support@icestonetech.com</a>
+            <strong style="margin-top: 10px;">EU DSA Telephone</strong>
+            <a href="tel:+17347063087">+1 (734) 706-3087</a>
+            <strong style="margin-top: 10px;">Corporate Entity</strong>
+            IcestoneTech INC<br />
+            1500 N Grant St, Ste R, Denver, CO 80203, United States
+          </div>
+        </aside>
+
+        <article class="doc-article">
+          <h2 id="shadow-pilot">1. 3-Minute Zero-Install Shadow Pilot</h2>
+          <p>
+            The Shadow Pilot verifies your staging or preview deployment in read-only mode before you provision any infrastructure in your AWS VPC. Save the 24-line declarative <span class="code-pill">icestone-guard.yaml</span> template below (strictly capped at &le; 40 lines to enforce clean configuration boundaries).
+          </p>
+
+          <div class="code-block-shell">
+            <div class="code-block-bar">
+              <span class="code-block-label">icestone-guard.yaml · 24 lines (&le; 40 line cap)</span>
+              <button type="button" class="copy-btn" data-copy-target="shadow-pilot-yaml">Copy YAML</button>
+            </div>
+            <pre class="code-block-pre" id="shadow-pilot-yaml">version: "1.0"
+project: "example-b2b-saas"
+base_url_env: "ICESTONE_TARGET_URL"
+preview_bypass_header:
+  name: "x-vercel-protection-bypass"
+  secret_arn_or_env: "PREVIEW_BYPASS_TOKEN"
+viewports:
+  desktop: { width: 1440, height: 900 }
+  mobile:  { width: 390, height: 844 }
+sticky_header_offset_px: 84
+locales: ["en", "ja", "ko", "zh-Hans", "zh-Hant"]
+routes:
+  public: ["/", "/pricing", "/support", "/privacy"]
+  authenticated: ["/app/dashboard", "/app/billing"]
+  admin_guarded: ["/admin/support-inbox"]
+auth_seed:
+  mode: "cookie_or_storage_json"
+  secret_arn_or_env: "ICESTONE_READONLY_SESSION_JSON"
+oauth_probes:
+  - provider: "google"
+    trigger_selector: "[data-testid='google-login-btn'], a[href*='oauth'], button:has-text('Google')"
+cors_probe:
+  origin: "https://www.example.com"
+  api_url: "https://api.example.com/health"</pre>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">Read-Only Guarantee &amp; Ephemeral 60-Second Memory Teardown</p>
+            <p>
+              Shadow Pilot runners execute strictly read-only HTTP and headless browser checks against your specified routes. All transient session tokens, DOM snapshots, and memory buffers undergo deterministic <strong>60s ephemeral memory teardown</strong> immediately after the verification pass completes.
+            </p>
+          </div>
+
+          <h2 id="preview-bypass">2. Vercel &amp; AWS Amplify Preview Bypass Headers</h2>
+          <p>
+            To scan protected preview branches without disabling deployment authentication or exposing staging publicly, inject your read-only bypass token through <span class="code-pill">preview_bypass_header</span>:
+          </p>
+          <ul>
+            <li>
+              <strong>Vercel Deployment Protection:</strong> Set <span class="code-pill">preview_bypass_header.name</span> to <span class="code-pill">x-vercel-protection-bypass</span> and supply your Vercel Protection Bypass for Automation secret in <span class="code-pill">PREVIEW_BYPASS_TOKEN</span>.
+            </li>
+            <li>
+              <strong>AWS Amplify Preview Protection:</strong> Configure an Amplify custom access header or CloudFront viewer header (for example <span class="code-pill">x-amplify-protection-bypass</span>) mapped to your branch secret in <span class="code-pill">PREVIEW_BYPASS_TOKEN</span>, or pass a read-only storage JSON via <span class="code-pill">ICESTONE_READONLY_SESSION_JSON</span> for password-gated Amplify previews.
+            </li>
+          </ul>
+
+          <h2 id="exit-codes">3. Deterministic CLI Exit Codes</h2>
+          <p>
+            Every Shadow Pilot and in-VPC PR run exits with a deterministic status code so GitHub branch protection rules never guess:
+          </p>
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th>Exit Code</th>
+                <th>Symbolic Constant</th>
+                <th>Meaning &amp; CI Gate Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Exit Code"><span class="code-pill">0</span></td>
+                <td data-label="Symbolic Constant"><span class="badge-state-green">PASS</span></td>
+                <td data-label="Meaning &amp; CI Gate Action">All configured viewports, locales, OAuth/CORS probes, and browser routes passed with zero regressions.</td>
+              </tr>
+              <tr>
+                <td data-label="Exit Code"><span class="code-pill">2</span></td>
+                <td data-label="Symbolic Constant"><span class="badge-state-red">BLOCKED_REGRESSION_FOUND</span></td>
+                <td data-label="Meaning &amp; CI Gate Action">Reproducible regression detected; PR merge check blocked and root-cause localization / &le; 30-LOC fix patch generated.</td>
+              </tr>
+              <tr>
+                <td data-label="Exit Code"><span class="code-pill">3</span></td>
+                <td data-label="Symbolic Constant"><span class="badge-state-amber">CONFIG_VALIDATION_ERROR</span></td>
+                <td data-label="Meaning &amp; CI Gate Action"><span class="code-pill">icestone-guard.yaml</span> failed schema validation or exceeded the 40-line cap.</td>
+              </tr>
+              <tr>
+                <td data-label="Exit Code"><span class="code-pill">4</span></td>
+                <td data-label="Symbolic Constant"><span class="badge-state-amber">TARGET_UNREACHABLE</span></td>
+                <td data-label="Meaning &amp; CI Gate Action">Preview URL timed out, returned DNS/TLS failure, or rejected the preview bypass header.</td>
+              </tr>
+              <tr>
+                <td data-label="Exit Code"><span class="code-pill">5</span></td>
+                <td data-label="Symbolic Constant"><span class="badge-state-amber">DEGRADED_SKIPPED_ANTIBOT</span></td>
+                <td data-label="Meaning &amp; CI Gate Action">Target triggered an anti-bot/challenge gate; runner halted cleanly without attempting any bypass.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 id="byoc-quickstart">4. Day-15 Single-Tenant AWS BYOC VPC Quickstart</h2>
+          <p>
+            When your team is ready for continuous PR verification inside your own AWS account (or after Day-14 Vibe-to-AWS hardening), deploy the single-tenant AWS CDK / CloudFormation appliance directly inside your VPC:
+          </p>
+
+          <div class="cli-command-box">
+            <code class="cli-command-text" id="pilot-byoc-deploy-cmd">npx @icestonetech/byoc-deploy</code>
+            <button type="button" class="copy-btn" data-copy-target="pilot-byoc-deploy-cmd">Copy command</button>
+          </div>
+
+          <div class="byoc-diagram" role="region" aria-label="Single-Tenant AWS BYOC VPC Boundary Architecture">
+            <div class="byoc-plane byoc-plane--vpc">
+              <h3 class="byoc-plane-title">Customer AWS VPC Data Plane</h3>
+              <p class="byoc-plane-sub">100% Customer-Owned · 0 Bytes Source / Credential / Screenshot Egress</p>
+              <ul class="byoc-plane-list">
+                <li><strong>Compute:</strong> Single-tenant <span class="code-pill">ECS Fargate</span> verification &amp; media containers</li>
+                <li><strong>Network Perimeter:</strong> <strong>0 inbound ports</strong> exposed to the public internet</li>
+                <li><strong>Credentials:</strong> Stored exclusively in <span class="code-pill">AWS Secrets Manager</span></li>
+                <li><strong>Inference:</strong> Optional customer <span class="code-pill">Amazon Bedrock</span> inside your AWS account</li>
+                <li><strong>Artifacts:</strong> Source code, staging DB rows, and screenshots stay 100% inside your VPC</li>
+              </ul>
+            </div>
+
+            <div class="byoc-boundary-bridge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+              <span>&le; 512B Heartbeat Only</span>
+            </div>
+
+            <div class="byoc-plane">
+              <h3 class="byoc-plane-title">Icestone Control Plane</h3>
+              <p class="byoc-plane-sub">Minimal Entitlement Plane · Fail-Open Resilience</p>
+              <ul class="byoc-plane-list">
+                <li><strong>Telemetry Cap:</strong> <span class="code-pill">&le; 512B</span> integer license heartbeat only (no code, URLs, or payloads)</li>
+                <li><strong>Offline Continuity:</strong> Signed <strong>72-hour Ed25519 Fail-Open Grace Token</strong> keeps your CI/CD gates running uninterrupted during control-plane maintenance</li>
+                <li><strong>Zero Lock-In:</strong> Standard AWS CDK / CloudFormation stack you control and tear down anytime</li>
+              </ul>
+            </div>
+          </div>
+
+          <h2 id="self-serve-skus">5. Self-Serve Onboarding &amp; V1.5 Inquiries</h2>
+          <p>
+            Select any V1.0 plan below to launch the zero-cookie self-serve Checkout Drawer right from this page.
+          </p>
+
+          <div class="pilot-checkout-grid">
+            <div class="pilot-sku-card">
+              <div>
+                <h3>Founding Design Partner</h3>
+                <div class="pilot-sku-price">$1,100/mo · Lifetime Lock (First 5 Seats)</div>
+                <p data-founding-card-badge>5 of 5 seats remaining · Lifetime lock</p>
+              </div>
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-checkout-sku="founding_guard"
+                data-founding-cta
+                data-founding-default-label="Claim Founding Seat — $1,100/mo"
+              >
+                Claim Founding Seat — $1,100/mo
+              </button>
+            </div>
+
+            <div class="pilot-sku-card">
+              <div>
+                <h3>Icestone PR &amp; QA Guard</h3>
+                <div class="pilot-sku-price">$2,200/mo · Single-Tenant AWS BYOC</div>
+                <p>Adversarial PR review, headless browser E2E, root-cause localization, and &le; 30-LOC fix patches.</p>
+              </div>
+              <button type="button" class="btn btn-outline" data-checkout-sku="guard_monthly">
+                Start Guard Checkout — $2,200/mo
+              </button>
+            </div>
+
+            <div class="pilot-sku-card">
+              <div>
+                <h3>Icestone Release-to-Launch Bundle</h3>
+                <div class="pilot-sku-price">$3,800/mo · Guard + Launch Media</div>
+                <p>Full PR &amp; QA Guard plus 10-min 16:9 / 9:16 1080p (-16 LUFS) launch videos &amp; compiled help docs.</p>
+              </div>
+              <button type="button" class="btn btn-outline" data-checkout-sku="release_bundle">
+                Deploy Release Bundle — $3,800/mo
+              </button>
+            </div>
+
+            <div class="pilot-sku-card">
+              <div>
+                <h3>Vibe-to-AWS Production Hardening</h3>
+                <div class="pilot-sku-price">$10,000 one-time · Day-15 $2,200/mo</div>
+                <p>14-day fixed-scope RBAC/VPC migration gated by <span class="code-pill">npx @icestonetech/vibe-preflight</span> Ed25519 token.</p>
+              </div>
+              <button type="button" class="btn btn-outline" data-checkout-sku="vibe_to_aws">
+                Unlock Vibe-to-AWS Checkout — $10,000
+              </button>
+            </div>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">V1.5 Structured Architecture Inquiry Modules (Non-Card Onboarding)</p>
+            <p>
+              <span class="badge-v15">V1.5 Structured Architecture Inquiry</span>
+              <strong>Enterprise Knowledge &amp; Ops Pod (+$2,000/mo)</strong> and <strong>Mobile &amp; Canvas QA Add-on</strong> are scoped via direct architecture review:
+              <a href="mailto:support@icestonetech.com?subject=V1.5%20Structured%20Architecture%20Inquiry">support@icestonetech.com</a>.
+            </p>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand-block">
+          <a class="brand footer-brand" href="/">
+            <img class="brand-mark" src="/assets/img/icestone-logo.svg" alt="" width="28" height="28" />
+            <img class="brand-wordmark" src="/assets/img/icestone-wordmark-dark.svg" alt="IcestoneTech INC" width="136" height="22" />
+          </a>
+
+          <div class="footer-disclosures">
+            <span>IcestoneTech INC (Colorado Corporation, incorporated February 22, 2024)</span>
+            <address class="wrap-anywhere">1500 N Grant St, Ste R, Denver, CO 80203, United States</address>
+            <a class="wrap-anywhere" href="mailto:support@icestonetech.com">support@icestonetech.com</a>
+            <a href="tel:+17347063087">+1 (734) 706-3087</a>
+            <span class="footer-copyright">&copy; 2026 IcestoneTech INC. All rights reserved.</span>
+          </div>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="/pilot/">3-Min Shadow Pilot</a>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Service</a>
+          <a href="/legal/">Legal &amp; EU DSA Notice</a>
+          <a href="/HandyTote/privacyPolicy.html">HandyTote Privacy Policy</a>
+          <a href="/NovmuserAI/privacypolicy.html">Novmuser Privacy Policy</a>
+          <a href="/kamipulse/">KamiPulse</a>
+        </nav>
+      </div>
+    </footer>
+
+    <div class="checkout-backdrop" id="checkout-backdrop" hidden></div>
+    <aside
+      class="checkout-drawer"
+      id="checkout-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="checkout-drawer-title"
+      aria-describedby="checkout-drawer-desc"
+      hidden
+    >
+      <div class="checkout-drawer-header">
+        <div>
+          <p class="checkout-drawer-kicker">Zero-Cookie Self-Serve Onboarding</p>
+          <h2 class="checkout-drawer-title" id="checkout-drawer-title">Provision Icestone BYOC</h2>
+          <p class="checkout-drawer-desc" id="checkout-drawer-desc">
+            Select your SKU and verify your GitHub organization to start Stripe Hosted Checkout.
+          </p>
+        </div>
+        <button type="button" class="checkout-close-btn" id="checkout-close-btn" aria-label="Close checkout drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="checkout-drawer-body">
+        <form id="checkout-form" novalidate>
+          <fieldset class="checkout-sku-fieldset">
+            <legend class="checkout-sku-legend">1. Select V1.0 Self-Serve SKU</legend>
+
+            <label class="checkout-sku-option" data-sku-option="founding_guard">
+              <input type="radio" name="sku" value="founding_guard" checked />
+              <span class="checkout-sku-option-main">
+                <span class="checkout-sku-option-top">
+                  <span class="checkout-sku-option-name">Founding Design Partner</span>
+                  <span class="checkout-sku-option-price">$1,100/mo</span>
+                </span>
+                <span class="checkout-sku-option-note" id="drawer-founding-seat-note">5/5 seats left · Lifetime rate lock</span>
+              </span>
+            </label>
+
+            <label class="checkout-sku-option" data-sku-option="guard_monthly">
+              <input type="radio" name="sku" value="guard_monthly" />
+              <span class="checkout-sku-option-main">
+                <span class="checkout-sku-option-top">
+                  <span class="checkout-sku-option-name">Icestone PR &amp; QA Guard</span>
+                  <span class="checkout-sku-option-price">$2,200/mo</span>
+                </span>
+                <span class="checkout-sku-option-note">Single-tenant AWS BYOC VPC · Month-to-month</span>
+              </span>
+            </label>
+
+            <label class="checkout-sku-option" data-sku-option="release_bundle">
+              <input type="radio" name="sku" value="release_bundle" />
+              <span class="checkout-sku-option-main">
+                <span class="checkout-sku-option-top">
+                  <span class="checkout-sku-option-name">Icestone Release-to-Launch Bundle</span>
+                  <span class="checkout-sku-option-price">$3,800/mo</span>
+                </span>
+                <span class="checkout-sku-option-note">PR &amp; QA Guard + 10-min 16:9/9:16 1080p (-16 LUFS) video &amp; docs</span>
+              </span>
+            </label>
+
+            <label class="checkout-sku-option" data-sku-option="vibe_to_aws">
+              <input type="radio" name="sku" value="vibe_to_aws" />
+              <span class="checkout-sku-option-main">
+                <span class="checkout-sku-option-top">
+                  <span class="checkout-sku-option-name">Vibe-to-AWS Production Hardening</span>
+                  <span class="checkout-sku-option-price">$10,000</span>
+                </span>
+                <span class="checkout-sku-option-note">14-day turnkey -> Day-15 $2,200/mo SubscriptionSchedule · Preflight gated</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <div class="checkout-summary-box" style="margin-top: 14px;">
+            <div class="checkout-summary-top">
+              <span class="checkout-summary-name" id="checkout-sku-name">Founding Design Partner</span>
+              <span class="checkout-summary-price" id="checkout-sku-price">$1,100/mo</span>
+            </div>
+            <p class="checkout-summary-cadence" id="checkout-sku-cadence">Lifetime rate lock · First 5 seats ($2,200/mo standard)</p>
+            <p class="checkout-summary-desc" id="checkout-sku-desc">
+              Full single-tenant AWS BYOC Icestone PR &amp; QA Guard locked at $1,100/mo for life for the first 5 design partner teams.
+            </p>
+          </div>
+
+          <div class="preflight-panel" id="checkout-preflight-panel" hidden style="margin-top: 14px;">
+            <div class="preflight-panel-head">
+              <h3 class="preflight-panel-title">Step 1: Read-Only Preflight Gate</h3>
+              <span class="badge-state-amber" id="checkout-preflight-badge">Preflight Token Required</span>
+            </div>
+            <div class="cli-command-box" style="margin: 0;">
+              <code class="cli-command-text" id="drawer-preflight-cmd">npx @icestonetech/vibe-preflight</code>
+              <button type="button" class="copy-btn" data-copy-target="drawer-preflight-cmd">Copy</button>
+            </div>
+            <ul class="preflight-checklist">
+              <li>&le; 25,000 LOC repository cap (no greenfield agency rewrites)</li>
+              <li>Whitelisted mainstream stack (Next.js / React / TypeScript / Node / Python / Go / Postgres)</li>
+              <li>Automated Supabase RLS &amp; exposed-secret pre-audit</li>
+            </ul>
+            <div class="preflight-gates-box">
+              <strong>4 Code-Locked Anti-Outsourcing System Gates</strong>
+              &le; 40-line declarative YAML · &le; 25k LOC + Ed25519 preflight token · &le; 30-LOC <span class="code-pill">git apply</span> regression-only patcher + feature-request refusal · Zero-egress single-tenant AWS BYOC + Day-15 <span class="code-pill">SubscriptionSchedule</span>.
+            </div>
+            <div class="checkout-field">
+              <label for="checkout-preflight-token">Ed25519 Preflight Token</label>
+              <input
+                type="text"
+                id="checkout-preflight-token"
+                name="preflight_token"
+                class="is-mono"
+                placeholder="icp_v1.<payload>.<ed25519-signature>"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <span class="checkout-field-hint">Generated locally by npx @icestonetech/vibe-preflight (zero code uploaded).</span>
+            </div>
+          </div>
+
+          <div class="checkout-field" style="margin-top: 14px;">
+            <label for="checkout-email">Work Email</label>
+            <input
+              type="email"
+              id="checkout-email"
+              name="customer_email"
+              placeholder="engineering@company.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="checkout-field" style="margin-top: 12px;">
+            <label for="checkout-github-org">GitHub Organization Login</label>
+            <input
+              type="text"
+              id="checkout-github-org"
+              name="github_org_login"
+              placeholder="acme-engineering"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+            <span class="checkout-field-hint">Used to bind your single-tenant AWS BYOC license and GitHub App installation.</span>
+          </div>
+
+          <div class="checkout-schedule-notice" id="checkout-vibe-schedule-notice" hidden style="margin-top: 12px;">
+            <strong>Day-15 Billing Disclosure:</strong> Authorizes $10,000 today for the 14-day fixed-scope turnkey hardening and transitions automatically on Day 15 into a $2,200/mo Stripe <span class="code-pill">SubscriptionSchedule</span> (<span class="code-pill">setup_future_usage: "off_session"</span>). Cancel anytime before Day 15.
+          </div>
+
+          <div class="checkout-alert" id="checkout-alert" role="alert" aria-live="assertive" hidden style="margin-top: 12px;"></div>
+          <div class="checkout-receipt" id="checkout-receipt" aria-live="polite" hidden style="margin-top: 12px;"></div>
+
+          <button type="submit" class="btn btn-primary checkout-submit-btn" id="checkout-submit-btn" style="margin-top: 16px;">
+            Claim Founding Seat — $1,100/mo
+          </button>
+        </form>
+      </div>
+
+      <div class="checkout-drawer-footer">
+        <div class="checkout-mode-row">
+          <span id="checkout-mode-indicator">Sandbox Dry-Run Mode ($0.00 · Zero External Requests)</span>
+          <button
+            type="button"
+            class="sandbox-qa-toggle"
+            id="sandbox-qa-toggle"
+            aria-expanded="false"
+            aria-controls="sandbox-qa-bar"
+          >
+            Sandbox QA Controls
+          </button>
+        </div>
+
+        <div class="sandbox-qa-bar" id="sandbox-qa-bar" hidden>
+          <span class="sandbox-qa-label">Sandbox QA Simulator ($0.00 Dry-Run)</span>
+          <div class="sandbox-qa-buttons">
+            <button type="button" class="sandbox-sim-btn" data-sim-seats="5" aria-pressed="true">5/5 Open</button>
+            <button type="button" class="sandbox-sim-btn" data-sim-seats="2" aria-pressed="false">2/5 Low</button>
+            <button type="button" class="sandbox-sim-btn" data-sim-seats="0" aria-pressed="false">0/5 Sold Out (409 FOUNDING_QUOTA_FULL)</button>
+            <button type="button" class="sandbox-sim-btn" id="sandbox-insert-token-btn" hidden>Insert Demo Ed25519 Token</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <script src="/assets/vendor/gsap/gsap.min.js" defer></script>
+    <script src="/assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="/assets/js/motion.js" defer></script>
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/checkout.js" defer></script>
+  </body>
+</html>
