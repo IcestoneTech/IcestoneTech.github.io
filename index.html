@@ -756,7 +756,7 @@
                 <tr>
                   <th scope="row">Pricing &amp; Commitment</th>
                   <td class="col-byoc" data-label="Icestone AWS BYOC">
-                    $2,200/mo &amp; $3,800/mo month-to-month, zero lock-in (14-day free pilot).
+                    $1,100/mo Founding Seat (first 5) · $2,200/mo &amp; $3,800/mo month-to-month, zero lock-in (3-Minute Zero-Install Shadow Pilot).
                   </td>
                   <td data-label="Legacy Outsourced QA ($80k+/yr)">
                     $80k+/yr agency retainers with multi-quarter lock-in contracts.
@@ -998,6 +998,7 @@
         </div>
 
         <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="/pilot/">3-Min Shadow Pilot</a>
           <a href="/support/">Support</a>
           <a href="/privacy/">Privacy Policy</a>
           <a href="/terms/">Terms of Service</a>
@@ -1035,8 +1036,8 @@
         </button>
       </div>
 
-      <div class="checkout-drawer-body">
-        <form id="checkout-form" novalidate>
+      <form id="checkout-form" class="checkout-drawer-form" novalidate>
+        <div class="checkout-drawer-body">
           <fieldset class="checkout-sku-fieldset">
             <legend class="checkout-sku-legend">1. Select V1.0 Self-Serve SKU</legend>
 
@@ -1085,7 +1086,7 @@
             </label>
           </fieldset>
 
-          <div class="checkout-summary-box" style="margin-top: 14px;">
+          <div class="checkout-summary-box">
             <div class="checkout-summary-top">
               <span class="checkout-summary-name" id="checkout-sku-name">Founding Design Partner</span>
               <span class="checkout-summary-price" id="checkout-sku-price">$1,100/mo</span>
@@ -1096,7 +1097,7 @@
             </p>
           </div>
 
-          <div class="preflight-panel" id="checkout-preflight-panel" hidden style="margin-top: 14px;">
+          <div class="preflight-panel" id="checkout-preflight-panel" hidden>
             <div class="preflight-panel-head">
               <h3 class="preflight-panel-title">Step 1: Read-Only Preflight Gate</h3>
               <span class="badge-state-amber" id="checkout-preflight-badge">Preflight Token Required</span>
@@ -1129,7 +1130,7 @@
             </div>
           </div>
 
-          <div class="checkout-field" style="margin-top: 14px;">
+          <div class="checkout-field">
             <label for="checkout-email">Work Email</label>
             <input
               type="email"
@@ -1141,7 +1142,7 @@
             />
           </div>
 
-          <div class="checkout-field" style="margin-top: 12px;">
+          <div class="checkout-field">
             <label for="checkout-github-org">GitHub Organization Login</label>
             <input
               type="text"
@@ -1155,43 +1156,36 @@
             <span class="checkout-field-hint">Used to bind your single-tenant AWS BYOC license and GitHub App installation.</span>
           </div>
 
-          <div class="checkout-schedule-notice" id="checkout-vibe-schedule-notice" hidden style="margin-top: 12px;">
+          <div class="checkout-schedule-notice" id="checkout-vibe-schedule-notice" hidden>
             <strong>Day-15 Billing Disclosure:</strong> Authorizes $10,000 today for the 14-day fixed-scope turnkey hardening and transitions automatically on Day 15 into a $2,200/mo Stripe <span class="code-pill">SubscriptionSchedule</span> (<span class="code-pill">setup_future_usage: "off_session"</span>). Cancel anytime before Day 15.
           </div>
 
-          <div class="checkout-alert" id="checkout-alert" role="alert" aria-live="assertive" hidden style="margin-top: 12px;"></div>
-          <div class="checkout-receipt" id="checkout-receipt" aria-live="polite" hidden style="margin-top: 12px;"></div>
+          <div class="checkout-alert" id="checkout-alert" role="alert" aria-live="assertive" hidden></div>
+          <div class="checkout-receipt" id="checkout-receipt" aria-live="polite" hidden></div>
 
-          <button type="submit" class="btn btn-primary checkout-submit-btn" id="checkout-submit-btn" style="margin-top: 16px;">
+          <details class="sandbox-qa-details" id="sandbox-qa-details">
+            <summary class="sandbox-qa-summary">Sandbox QA Controls</summary>
+            <div class="sandbox-qa-bar" id="sandbox-qa-bar">
+              <span class="sandbox-qa-label">Sandbox QA Simulator ($0.00 Dry-Run)</span>
+              <div class="sandbox-qa-buttons">
+                <button type="button" class="sandbox-sim-btn" data-sim-seats="5" aria-pressed="true">5/5 Open</button>
+                <button type="button" class="sandbox-sim-btn" data-sim-seats="2" aria-pressed="false">2/5 Low</button>
+                <button type="button" class="sandbox-sim-btn" data-sim-seats="0" aria-pressed="false">0/5 Sold Out (409 FOUNDING_QUOTA_FULL)</button>
+                <button type="button" class="sandbox-sim-btn" id="sandbox-insert-token-btn" hidden>Insert Demo Ed25519 Token</button>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="checkout-drawer-footer">
+          <button type="submit" class="btn btn-primary checkout-submit-btn" id="checkout-submit-btn">
             Claim Founding Seat — $1,100/mo
           </button>
-        </form>
-      </div>
-
-      <div class="checkout-drawer-footer">
-        <div class="checkout-mode-row">
-          <span id="checkout-mode-indicator">Sandbox Dry-Run Mode ($0.00 · Zero External Requests)</span>
-          <button
-            type="button"
-            class="sandbox-qa-toggle"
-            id="sandbox-qa-toggle"
-            aria-expanded="false"
-            aria-controls="sandbox-qa-bar"
-          >
-            Sandbox QA Controls
-          </button>
-        </div>
-
-        <div class="sandbox-qa-bar" id="sandbox-qa-bar" hidden>
-          <span class="sandbox-qa-label">Sandbox QA Simulator ($0.00 Dry-Run)</span>
-          <div class="sandbox-qa-buttons">
-            <button type="button" class="sandbox-sim-btn" data-sim-seats="5" aria-pressed="true">5/5 Open</button>
-            <button type="button" class="sandbox-sim-btn" data-sim-seats="2" aria-pressed="false">2/5 Low</button>
-            <button type="button" class="sandbox-sim-btn" data-sim-seats="0" aria-pressed="false">0/5 Sold Out (409 FOUNDING_QUOTA_FULL)</button>
-            <button type="button" class="sandbox-sim-btn" id="sandbox-insert-token-btn" hidden>Insert Demo Ed25519 Token</button>
+          <div class="checkout-mode-row">
+            <span id="checkout-mode-indicator">Sandbox $0.00 · Zero Cookies · Zero External Requests</span>
           </div>
         </div>
-      </div>
+      </form>
     </aside>
 
     <script src="/assets/vendor/gsap/gsap.min.js" defer></script>

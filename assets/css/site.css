@@ -3124,14 +3124,23 @@ body.drawer-open {
   border-color: var(--accent-primary);
 }
 
+.checkout-drawer-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
 .checkout-drawer-body {
-  padding: 22px 24px 28px;
+  padding: 20px 24px 24px;
   overflow-y: auto;
   overflow-x: hidden;
   flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
 }
 
 .checkout-sku-fieldset {
@@ -3460,6 +3469,7 @@ body.drawer-open {
 
 .checkout-submit-btn {
   width: 100%;
+  padding: 11px 20px;
 }
 
 .checkout-submit-btn[disabled] {
@@ -3467,57 +3477,81 @@ body.drawer-open {
   cursor: wait;
 }
 
-/* Sandbox QA Simulator Bar */
+/* Sticky Drawer Footer (Submit CTA + Compact Mode Caption) */
 .checkout-drawer-footer {
-  padding: 12px 24px;
+  padding: 10px 24px 12px;
   background: var(--bg-linen);
   border-top: 1px solid var(--border-hairline);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
 .checkout-mode-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-  font-size: 12px;
-  line-height: 17px;
-  color: var(--ink-muted);
-}
-
-.sandbox-qa-toggle {
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-elevated);
-  color: var(--ink-body);
-  border-radius: 6px;
-  padding: 4px 10px;
+  justify-content: center;
   font-size: 12px;
   line-height: 16px;
-  font-weight: 500;
-  cursor: pointer;
+  color: var(--ink-muted);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.sandbox-qa-toggle:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
+.sandbox-qa-details {
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-btn);
+  background: var(--bg-canvas);
+  padding: 8px 12px;
+}
+
+.sandbox-qa-details[hidden] {
+  display: none;
+}
+
+.sandbox-qa-summary {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--ink-body);
+  cursor: pointer;
+  user-select: none;
+}
+
+.sandbox-qa-details[open] .sandbox-qa-summary {
+  margin-bottom: 8px;
 }
 
 .sandbox-qa-bar {
-  padding: 10px 12px;
+  padding: 8px 10px;
   background: var(--bg-elevated);
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-btn);
+  border-radius: 6px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.sandbox-qa-bar[hidden] {
-  display: none;
+@media (min-width: 768px) {
+  .exit-codes-table td:nth-child(1) {
+    width: 84px;
+    white-space: nowrap;
+  }
+
+  .exit-codes-table td:nth-child(2) {
+    width: 245px;
+  }
+
+  .info-table .badge-state-amber,
+  .info-table .badge-state-green,
+  .info-table .badge-state-red {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
 }
 
 .sandbox-qa-label {

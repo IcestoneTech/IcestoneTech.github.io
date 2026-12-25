@@ -37,21 +37,31 @@
       name: "Vibe-to-AWS Production Hardening",
       price: "$10,000 one-time",
       cadence: "14-day fixed-scope turnkey -> Day-15 $2,200/mo SubscriptionSchedule",
-      ctaLabel: "Continue to Turnkey Checkout — $10,000",
+      ctaLabel: "Turnkey Checkout — $10,000",
       summary: "14-day fixed-scope RBAC/security hardening and zero-downtime AWS VPC migration, transitioning on Day 15 to a $2,200/mo SubscriptionSchedule (setup_future_usage: \"off_session\")."
     }
   };
 
-  function isValidApiOrigin(raw) {
+  function isLoopbackHost(hostname) {
+    return (
+      hostname === "127.0.0.1" ||
+      hostname === "localhost" ||
+      hostname === "[::1]" ||
+      hostname === "::1"
+    );
+  }
+
+  function isValidBillingOverride(raw) {
     if (!raw || typeof raw !== "string") return "";
     try {
       var parsed = new URL(raw.trim());
-      if (parsed.protocol === "https:") {
+      if (parsed.protocol === "https:" && parsed.hostname === "billing.icestonetech.com") {
         return parsed.origin;
       }
       if (
         parsed.protocol === "http:" &&
-        (parsed.hostname === "127.0.0.1" || parsed.hostname === "localhost")
+        isLoopbackHost(parsed.hostname) &&
+        isLoopbackHost(window.location.hostname)
       ) {
         return parsed.origin;
       }
@@ -62,7 +72,23 @@
   }
 
   function isValidRedirectUrl(raw) {
-    return Boolean(isValidApiOrigin(raw));
+    if (!raw || typeof raw !== "string") return false;
+    try {
+      var parsed = new URL(raw.trim());
+      if (parsed.protocol === "https:" && parsed.hostname === "checkout.stripe.com") {
+        return true;
+      }
+      if (
+        parsed.protocol === "http:" &&
+        isLoopbackHost(parsed.hostname) &&
+        isLoopbackHost(window.location.hostname)
+      ) {
+        return true;
+      }
+    } catch (_) {
+      return false;
+    }
+    return false;
   }
 
   function generateUuidV4() {
@@ -164,10 +190,10 @@
 
   var sandboxParam = params.get("sandbox") === "1";
   var billingModeParam = params.get("billing_mode");
-  var billingApiParam = isValidApiOrigin(params.get("billing_api"));
+  var billingApiParam = isValidBillingOverride(params.get("billing_api"));
   var seatsParamRaw = params.get("seats");
 
-  var apiBase = billingApiParam || isValidApiOrigin(attrApi) || DEFAULT_API_BASE;
+  var apiBase = billingApiParam || isValidBillingOverride(attrApi) || DEFAULT_API_BASE;
   var mode = attrMode === "live" ? "live" : "sandbox";
   if (billingApiParam || billingModeParam === "live") {
     mode = "live";
@@ -213,10 +239,11 @@
   var alertBox = document.getElementById("checkout-alert");
   var receiptBox = document.getElementById("checkout-receipt");
   var submitBtn = document.getElementById("checkout-submit-btn");
+  var simulatorDetails = document.getElementById("sandbox-qa-details");
   var simulatorBar = document.getElementById("sandbox-qa-bar");
-  var simulatorToggleBtn = document.getElementById("sandbox-qa-toggle");
   var demoTokenBtn = document.getElementById("sandbox-insert-token-btn");
   var modeIndicator = document.getElementById("checkout-mode-indicator");
+  var savedLandmarkStates = [];
 
   function renderSeatState(opts) {
     var skipAutoSwitch = opts && opts.skipAutoSwitch;
@@ -353,7 +380,7 @@
     if (summaryCadenceEl) summaryCadenceEl.textContent = meta.cadence;
     if (summaryDescEl) summaryDescEl.textContent = meta.summary;
     if (submitBtn && !state.inFlight) {
-      submitBtn.textContent = state.mode === "sandbox" ? meta.ctaLabel + " (Sandbox $0.00)" : meta.ctaLabel;
+      submitBtn.textContent = meta.ctaLabel;
     }
 
     skuRadios.forEach(function (radio) {
@@ -384,6 +411,41 @@
     });
   }
 
+  function setBackgroundLandmarksInert(isInert) {
+    if (isInert) {
+      savedLandmarkStates = [];
+      var children = Array.prototype.slice.call(document.body.children);
+      children.forEach(function (el) {
+        if (
+          el === drawer ||
+          el === backdrop ||
+          el.tagName === "SCRIPT" ||
+          el.tagName === "STYLE"
+        ) {
+          return;
+        }
+        savedLandmarkStates.push({
+          el: el,
+          prevInert: Boolean(el.inert),
+          prevAriaHidden: el.getAttribute("aria-hidden")
+        });
+        el.inert = true;
+        el.setAttribute("aria-hidden", "true");
+      });
+      return;
+    }
+
+    savedLandmarkStates.forEach(function (entry) {
+      entry.el.inert = entry.prevInert;
+      if (entry.prevAriaHidden === null) {
+        entry.el.removeAttribute("aria-hidden");
+      } else {
+        entry.el.setAttribute("aria-hidden", entry.prevAriaHidden);
+      }
+    });
+    savedLandmarkStates = [];
+  }
+
   function openDrawer(skuId, triggerEl) {
     if (!drawer || !backdrop) return;
     state.lastFocusedEl = triggerEl || document.activeElement;
@@ -396,6 +458,7 @@
     backdrop.hidden = false;
     drawer.hidden = false;
     document.body.classList.add("drawer-open");
+    setBackgroundLandmarksInert(true);
 
     window.requestAnimationFrame(function () {
       backdrop.classList.add("is-open");
@@ -413,6 +476,7 @@
     drawer.hidden = true;
     backdrop.hidden = true;
     document.body.classList.remove("drawer-open");
+    setBackgroundLandmarksInert(false);
 
     if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
       state.lastFocusedEl.focus();
@@ -527,11 +591,14 @@
       receiptBox.scrollIntoView({ block: "nearest" });
     }
 
-    var isLocalOrigin =
-      window.location.hostname === "127.0.0.1" ||
-      window.location.hostname === "localhost" ||
-      /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//.test(data.checkout_url);
-    if (!data.dry_run && !isLocalOrigin) {
+    var isLocalRedirect = false;
+    try {
+      var redirectParsed = new URL(data.checkout_url);
+      isLocalRedirect = redirectParsed.protocol === "http:" && isLoopbackHost(redirectParsed.hostname);
+    } catch (_) {
+      isLocalRedirect = false;
+    }
+    if (!data.dry_run && !isLocalRedirect && !isLoopbackHost(window.location.hostname) && isValidRedirectUrl(data.checkout_url)) {
       window.location.assign(data.checkout_url);
     }
   }
@@ -545,7 +612,7 @@
     if (submitting) {
       submitBtn.textContent = "Validating & Creating Session…";
     } else {
-      submitBtn.textContent = state.mode === "sandbox" ? meta.ctaLabel + " (Sandbox $0.00)" : meta.ctaLabel;
+      submitBtn.textContent = meta.ctaLabel;
     }
   }
 
@@ -801,30 +868,16 @@
     if (modeIndicator) {
       modeIndicator.textContent =
         state.mode === "sandbox"
-          ? "Sandbox Dry-Run Mode ($0.00 · Zero External Requests)"
-          : "Live Billing Mode (" + state.apiBase + ")";
+          ? "Sandbox $0.00 · Zero Cookies · Zero External Requests"
+          : "Live Billing (" + state.apiBase + ") · Zero Cookies";
+    }
+
+    if (simulatorDetails) {
+      simulatorDetails.hidden = state.mode !== "sandbox";
+      simulatorDetails.open = false;
     }
 
     if (simulatorBar) {
-      if (state.mode === "sandbox" && state.sandboxQuery) {
-        simulatorBar.hidden = false;
-        if (simulatorToggleBtn) simulatorToggleBtn.hidden = true;
-      } else if (state.mode === "sandbox") {
-        simulatorBar.hidden = true;
-        if (simulatorToggleBtn) simulatorToggleBtn.hidden = false;
-      } else {
-        simulatorBar.hidden = true;
-        if (simulatorToggleBtn) simulatorToggleBtn.hidden = true;
-      }
-
-      if (simulatorToggleBtn) {
-        simulatorToggleBtn.addEventListener("click", function () {
-          var nextHidden = !simulatorBar.hidden;
-          simulatorBar.hidden = nextHidden;
-          simulatorToggleBtn.setAttribute("aria-expanded", String(!nextHidden));
-        });
-      }
-
       simulatorBar.querySelectorAll("[data-sim-seats]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var seats = parseInt(btn.getAttribute("data-sim-seats"), 10);
