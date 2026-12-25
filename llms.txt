@@ -12,24 +12,35 @@
 - **GitHub Organization:** https://github.com/IcestoneTech
 
 ## Core Commercial Offerings — US/EU B2B SaaS AWS BYOC Autonomous Cloud QA & Release Appliances
-Deployed as single-tenant AWS CDK / CloudFormation stacks 100% inside the customer's AWS VPC with zero staging data, source code, or telemetry egress. Month-to-month pricing with no annual lock-in; 14-Day Free BYOC PR Pilot available via `support@icestonetech.com` (`https://icestonetech.com/support/#byoc-pilot`).
+Deployed as single-tenant AWS CDK / CloudFormation stacks 100% inside the customer's AWS VPC with zero staging data, source code, or telemetry egress (`0` cookies, `0` external tracking SDKs). Self-serve onboarding available at `https://icestonetech.com/#offerings` and `https://icestonetech.com/pilot/` (`npx @icestonetech/byoc-deploy`).
 
-1. **Icestone PR & QA Guard** — `$2,200 / month` (`Core BYOC Appliance`)
-   - Deployed inside customer's own AWS VPC with direct access to private staging services and test databases (zero public internet exposure).
-   - Every GitHub Pull Request triggers cross-model adversarial code review, real headless-browser zero-flake E2E verification, and code-level root-cause localization with automated fix patch generation upon regression.
+1. **Founding Design Partner (`founding_guard`)** — `$1,100 / month` (`Lifetime Rate Lock · First 5 Seats`, standard `$2,200/mo`)
+   - First 5 US/EU B2B SaaS engineering teams lock in full single-tenant AWS BYOC `Icestone PR & QA Guard` at `$1,100/mo` for life; automatically transitions new signups to `$2,200/mo` (`guard_monthly`) once all 5 seats are claimed.
+2. **Icestone PR & QA Guard (`guard_monthly`)** — `$2,200 / month` (`Core BYOC Appliance`)
+   - Deployed inside customer's own AWS VPC (`ECS Fargate`, `0` inbound ports, `AWS Secrets Manager`, `0 Bytes` source/credential/screenshot egress, `<= 512B` integer license heartbeat only, `72-hour` Ed25519 Fail-Open Grace Token).
+   - Every GitHub Pull Request triggers cross-model adversarial code review, real headless-browser zero-flake E2E verification, and code-level root-cause localization with `<= 30`-LOC `git apply` regression-only fix patches.
    - Saves ~70% vs legacy outsourced QA ($80k+/yr with staging exposure); eliminates 100% of engineer test-script writing and flaky-test maintenance vs DIY cloud test tools.
-2. **Icestone Release-to-Launch Bundle** — `$3,800 / month` (`Guard + Automated Release Video & Docs`)
+3. **Icestone Release-to-Launch Bundle (`release_bundle`)** — `$3,800 / month` (`Guard + Automated Release Video & Docs`)
    - Includes all `Icestone PR & QA Guard` capabilities.
-   - After every major release PR passes QA and merges, captures real verified product UI and synthesizes zero-UI-hallucination HD product launch videos (`16:9` web/YouTube + `9:16` social) plus synchronized compiled help documentation within 10 minutes — routed to team Slack for one-click human publish approval.
-3. **Icestone Enterprise Knowledge & Ops Pod** — `+$2,000 / month` Add-on (`or Custom Enterprise BYOC`)
-   - Powered by a 4-tier compiled engineering memory architecture (`Hot Pointer / Compiled Wiki Specs / Immutable Audit Log / Deterministic Lint`) with code-level red-line human approval gates — handling L2 technical support and engineering ops SOPs while compounding auditable enterprise knowledge assets.
+   - After every major release PR passes QA and merges, captures real verified product UI and synthesizes zero-UI-hallucination HD product launch videos (`10-min` `16:9` web/YouTube + `9:16` social, `1080p`, `-16 LUFS`) plus synchronized compiled help documentation — routed to team Slack for one-click human publish approval.
 
 ## Onboarding Track — Turnkey Migration into Your AWS VPC
-- **Vibe-to-AWS Production Hardening** — `$10,000 one-time · 14-Day Fixed-Scope Turnkey`
+- **Vibe-to-AWS Production Hardening (`vibe_to_aws`)** — `$10,000 one-time · 14-Day Fixed-Scope Turnkey -> Day-15 $2,200/mo SubscriptionSchedule`
   - **Audience:** Funded or revenue-generating founders outgrowing fragile prototypes (Lovable / Bolt / Replit / Cursor) who hit the 5,000-line production, security, and compliance wall.
-  - **Deliverables (100% Customer-Owned Assets):** Full architectural debt & RBAC/security hardening, zero-downtime migration into your own single-tenant AWS VPC (100% source code & cloud ownership in your GitHub/AWS), baseline zero-flake E2E regression suite, and seamless Day-15 handoff into `Icestone PR & QA Guard` (`$2,200/mo`) or `Release-to-Launch Bundle` (`$3,800/mo`).
-  - **Qualification Gate:** Strictly for live products with active users, revenue, or seed backing — not an idea-stage custom dev agency.
-  - **Inquiry:** `support@icestonetech.com` (`https://icestonetech.com/support/#vibe-to-aws`)
+  - **Preflight Gate:** Requires running `npx @icestonetech/vibe-preflight` locally (`<= 25,000 LOC` cap, whitelisted mainstream stack, Supabase RLS & secret pre-audit) to obtain a signed Ed25519 Preflight Token before self-serve checkout unlocks.
+  - **Deliverables (100% Customer-Owned Assets):** Full architectural debt & RBAC/security hardening, zero-downtime migration into your own single-tenant AWS VPC (`100%` source code & cloud ownership in your GitHub/AWS), baseline zero-flake E2E regression suite, and automatic Day-15 handoff into `Icestone PR & QA Guard` (`$2,200/mo` `SubscriptionSchedule`, `setup_future_usage: "off_session"`).
+  - **4 Code-Locked Anti-Outsourcing System Gates:** `<= 40`-line declarative `icestone-guard.yaml`, `<= 25k LOC` + Ed25519 preflight token gate, `<= 30`-LOC `git apply` regression-only patcher + feature-request refusal, and zero-egress single-tenant AWS BYOC + Day-15 `SubscriptionSchedule`.
+
+## V1.5 Structured Architecture Inquiry Modules (Non-Card Onboarding)
+- **Icestone Enterprise Knowledge & Ops Pod** — `+$2,000 / month` (`V1.5 Structured Architecture Inquiry`)
+  - Powered by a 4-tier compiled engineering memory architecture (`Hot Pointer / Compiled Wiki Specs / Immutable Audit Log / Deterministic Lint`) with code-level red-line human approval gates — handling L2 technical support and engineering ops SOPs inside your VPC.
+- **Mobile & Canvas QA Add-on** — `Custom BYOC Add-on` (`V1.5 Structured Architecture Inquiry`)
+  - Extends in-VPC headless verification to mobile viewports and WebGL2 / HTML5 Canvas application surfaces.
+- **Inquiry:** `support@icestonetech.com`
+
+## 3-Minute Zero-Install Shadow Pilot
+- **Quickstart Endpoint:** https://icestonetech.com/pilot/
+- **Capabilities:** Copyable `24`-line (`<= 40` lines) `icestone-guard.yaml` starter template, Vercel (`x-vercel-protection-bypass`) and AWS Amplify (`PREVIEW_BYPASS_TOKEN`) preview bypass header instructions, ephemeral `60s` memory teardown after scan, and deterministic CLI exit codes (`0 PASS`, `2 BLOCKED_REGRESSION_FOUND`, `3 CONFIG_VALIDATION_ERROR`, `4 TARGET_UNREACHABLE`, `5 DEGRADED_SKIPPED_ANTIBOT`).
 
 ## Architecture, Sovereignty & Scale-Ready Enterprise Trajectory
 - **Customer AWS VPC Boundary:** `GitHub PR Webhook -> In-VPC Adversarial Reviewer & Real-Browser Runner -> Fix Patch / Release Media & Compiled Docs -> Human Approval Gate`
@@ -65,6 +76,7 @@ Production platforms engineered, verified, and operated 24/7 on Icestone autonom
 
 ## Public Support, Privacy & Legal Endpoints
 - **Corporate Home:** https://icestonetech.com/
+- **3-Minute Shadow Pilot & AWS BYOC Quickstart:** https://icestonetech.com/pilot/
 - **Corporate Support & BYOC Pilot Hub:** https://icestonetech.com/support/
 - **Corporate Privacy Policy (GDPR / CCPA / CPA):** https://icestonetech.com/privacy/
 - **Terms of Service:** https://icestonetech.com/terms/
