@@ -57,6 +57,7 @@
       var parsed = new URL(raw.trim());
       if (
         parsed.protocol === "https:" &&
+        parsed.port === "" &&
         (
           parsed.hostname === "billing.icestonetech.com" ||
           parsed.hostname === "billing-sandbox.icestonetech.com" ||
@@ -880,15 +881,29 @@
 
     // Configure sandbox simulator bar & mode indicator
     if (modeIndicator) {
+      var modeRow = modeIndicator.parentElement;
+      var isSandboxApi =
+        state.mode !== "sandbox" &&
+        (state.apiBase.indexOf("billing-sandbox.") !== -1 ||
+          state.apiBase.indexOf("billing-staging.") !== -1);
+
       if (state.mode === "sandbox") {
         modeIndicator.textContent = "Sandbox $0.00 · Zero Cookies · Zero External Requests";
-      } else if (
-        state.apiBase.indexOf("billing-sandbox.") !== -1 ||
-        state.apiBase.indexOf("billing-staging.") !== -1
-      ) {
+      } else if (isSandboxApi) {
         modeIndicator.textContent = "Stripe Sandbox Test API (" + state.apiBase + ") · Zero Cookies";
       } else {
         modeIndicator.textContent = "Live Billing (" + state.apiBase + ") · Zero Cookies";
+      }
+
+      modeIndicator.style.whiteSpace = isSandboxApi ? "normal" : "";
+      modeIndicator.style.overflowWrap = isSandboxApi ? "anywhere" : "";
+      modeIndicator.style.minWidth = isSandboxApi ? "0" : "";
+      modeIndicator.style.maxWidth = isSandboxApi ? "100%" : "";
+      if (modeRow) {
+        modeRow.style.whiteSpace = isSandboxApi ? "normal" : "";
+        modeRow.style.maxWidth = isSandboxApi ? "100%" : "";
+        modeRow.style.overflow = isSandboxApi ? "visible" : "";
+        modeRow.style.textAlign = isSandboxApi ? "center" : "";
       }
     }
 
