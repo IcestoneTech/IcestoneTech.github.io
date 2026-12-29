@@ -671,7 +671,7 @@
         showAlert(
           "red",
           "422 PREFLIGHT_TOKEN_REQUIRED",
-          "Run npx @icestonetech/vibe-preflight in your repository and paste the signed Ed25519 Preflight Token above before proceeding to Vibe-to-AWS checkout."
+          "Run npx https://billing.icestonetech.com/v1/downloads/vibe-preflight.tgz in your repository and paste the signed Ed25519 Preflight Token above before proceeding to Vibe-to-AWS checkout."
         );
         if (preflightInput) preflightInput.focus();
         return;
@@ -751,7 +751,7 @@
             "red",
             "422 " + code,
             (result.body.message || "Preflight verification failed.") +
-              " Run npx @icestonetech/vibe-preflight to generate a valid Ed25519 token."
+              " Run npx https://billing.icestonetech.com/v1/downloads/vibe-preflight.tgz to generate a valid Ed25519 token."
           );
           if (preflightInput && !preflightPanel.hidden) preflightInput.focus();
           return;
@@ -778,8 +778,9 @@
       });
   }
 
-  function fetchLiveFoundingSeats() {
+  function fetchLiveFoundingSeats(overrideApiBase) {
     if (state.mode !== "live") return;
+    var seatsApiBase = overrideApiBase || state.apiBase;
     var controller = typeof AbortController === "function" ? new AbortController() : null;
     var timer = controller
       ? window.setTimeout(function () {
@@ -787,7 +788,7 @@
         }, 2500)
       : null;
 
-    fetch(state.apiBase + "/v1/billing/founding-seats", {
+    fetch(seatsApiBase + "/v1/billing/founding-seats", {
       method: "GET",
       mode: "cors",
       credentials: "omit",
@@ -941,6 +942,417 @@
     }
   }
 
+  var PRODUCTION_HEARTBEAT_URL = "https://billing.icestonetech.com/v1/license-heartbeat";
+  var BYOC_DEPLOY_COMMAND = "npx https://billing.icestonetech.com/v1/downloads/byoc-deploy.tgz";
+  var MAX_CLAIM_POLLS = 6;
+  var CLAIM_POLL_INTERVAL_MS = 2500;
+
+  function clearElement(el) {
+    while (el.firstChild) {
+      el.removeChild(el.firstChild);
+    }
+  }
+
+  function createClaimField(opts) {
+    var item = document.createElement("div");
+    item.className = "pilot-claim-item" + (opts.fullWidth ? " pilot-claim-item--full" : "");
+
+    var label = document.createElement("span");
+    label.className = "pilot-claim-label";
+    label.textContent = opts.label;
+    item.appendChild(label);
+
+    var row = document.createElement("div");
+    row.className = "pilot-claim-value-row";
+
+    var code = document.createElement("code");
+    code.className = "pilot-claim-code";
+    code.id = opts.codeId;
+    code.textContent = opts.value;
+    row.appendChild(code);
+
+    if (opts.copyable) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.setAttribute("data-copy-target", opts.codeId);
+      btn.textContent = opts.copyLabel || "Copy";
+      row.appendChild(btn);
+    }
+
+    item.appendChild(row);
+
+    if (opts.hint) {
+      var hint = document.createElement("p");
+      hint.className = "pilot-claim-meta";
+      hint.textContent = opts.hint;
+      item.appendChild(hint);
+    }
+
+    return item;
+  }
+
+  function initPostCheckoutClaimCard() {
+    var claimSection = document.getElementById("pilot-onboarding-claim-card");
+    var claimBody = document.getElementById("pilot-claim-card-body");
+    var checkoutParam = params.get("checkout");
+    var sessionIdParam = (params.get("session_id") || "").trim();
+
+    if (!claimSection || !claimBody || checkoutParam !== "success" || sessionIdParam.length === 0) {
+      if (claimSection) claimSection.hidden = true;
+      return "";
+    }
+
+    var hasExplicitEnvParam =
+      Boolean((params.get("env") || "").trim()) ||
+      Boolean((params.get("billing_env") || "").trim());
+    var claimApiBase = state.apiBase;
+    if (
+      sessionIdParam.indexOf("cs_test_") === 0 &&
+      !hasExplicitEnvParam &&
+      !billingApiParam
+    ) {
+      claimApiBase = "https://billing-sandbox.icestonetech.com";
+    }
+
+    claimSection.hidden = false;
+
+    if (state.mode === "sandbox") {
+      clearElement(claimBody);
+
+      var dryHeader = document.createElement("div");
+      dryHeader.className = "pilot-claim-header";
+      var dryLeft = document.createElement("div");
+      var dryBadge = document.createElement("span");
+      dryBadge.className = "status-pill badge-state-amber";
+      dryBadge.textContent = "Sandbox $0.00 Dry-Run · Zero External Requests";
+      dryLeft.appendChild(dryBadge);
+
+      var dryTitle = document.createElement("h2");
+      dryTitle.className = "pilot-claim-title";
+      dryTitle.textContent = "Local Sandbox Post-Checkout Preview";
+      dryLeft.appendChild(dryTitle);
+
+      var drySub = document.createElement("p");
+      drySub.className = "pilot-claim-subtitle";
+      drySub.textContent =
+        "Zero external network requests were made because ?sandbox=1 dry-run mode is active. Live and Stripe Sandbox checkouts retrieve your one-time ICESTONE_LICENSE_ID and ICESTONE_GRACE_TOKEN here.";
+      dryLeft.appendChild(drySub);
+      dryHeader.appendChild(dryLeft);
+      claimBody.appendChild(dryHeader);
+
+      var dryGrid = document.createElement("div");
+      dryGrid.className = "pilot-claim-grid";
+      dryGrid.appendChild(
+        createClaimField({
+          label: "Detected Checkout Session ID",
+          codeId: "claim-sandbox-session-id",
+          value: sessionIdParam,
+          copyable: true,
+          copyLabel: "Copy session ID",
+          fullWidth: true
+        })
+      );
+      dryGrid.appendChild(
+        createClaimField({
+          label: "AWS BYOC Deploy CLI",
+          codeId: "claim-sandbox-byoc-cmd",
+          value: BYOC_DEPLOY_COMMAND,
+          copyable: true,
+          copyLabel: "Copy command",
+          fullWidth: true
+        })
+      );
+      claimBody.appendChild(dryGrid);
+      return "";
+    }
+
+    var pollTimer = null;
+
+    function clearPollTimer() {
+      if (pollTimer !== null) {
+        window.clearTimeout(pollTimer);
+        pollTimer = null;
+      }
+    }
+
+    function renderPending(attempt, exhausted) {
+      clearElement(claimBody);
+
+      var header = document.createElement("div");
+      header.className = "pilot-claim-header";
+      var left = document.createElement("div");
+
+      var badge = document.createElement("span");
+      badge.className = "status-pill badge-state-amber";
+      badge.textContent = exhausted
+        ? "Activation Pending · Manual Check Ready"
+        : "Pending Activation · Attempt " + attempt + " of " + MAX_CLAIM_POLLS;
+      left.appendChild(badge);
+
+      var title = document.createElement("h2");
+      title.className = "pilot-claim-title";
+      title.textContent = "Activating your license via Stripe Event Relay…";
+      left.appendChild(title);
+
+      var subtitle = document.createElement("p");
+      subtitle.className = "pilot-claim-subtitle";
+      subtitle.textContent = exhausted
+        ? "Stripe Event Relay is still finalizing your license for session " + sessionIdParam + ". Select Retry activation check below to poll again."
+        : "Waiting for webhook activation for session " + sessionIdParam + ". Checking automatically every 2.5 seconds.";
+      left.appendChild(subtitle);
+
+      header.appendChild(left);
+      claimBody.appendChild(header);
+
+      if (exhausted) {
+        var actions = document.createElement("div");
+        actions.className = "pilot-claim-actions";
+        var retryBtn = document.createElement("button");
+        retryBtn.type = "button";
+        retryBtn.className = "btn btn-primary";
+        retryBtn.textContent = "Retry activation check";
+        retryBtn.addEventListener("click", function () {
+          pollOnboardingStatus(1);
+        });
+        actions.appendChild(retryBtn);
+        claimBody.appendChild(actions);
+      }
+    }
+
+    function renderReady(data) {
+      clearElement(claimBody);
+
+      var header = document.createElement("div");
+      header.className = "pilot-claim-header";
+      var left = document.createElement("div");
+
+      var badge = document.createElement("span");
+      badge.className = "status-pill badge-state-green";
+      badge.textContent = "License Active · One-Time Onboarding Claim";
+      left.appendChild(badge);
+
+      var title = document.createElement("h2");
+      title.className = "pilot-claim-title";
+      title.textContent = "Your Icestone BYOC License Credentials";
+      left.appendChild(title);
+
+      var subtitle = document.createElement("p");
+      subtitle.className = "pilot-claim-subtitle";
+      subtitle.textContent =
+        "Store these credentials in AWS Secrets Manager or your CI runner secrets, then deploy your single-tenant AWS BYOC stack.";
+      left.appendChild(subtitle);
+
+      header.appendChild(left);
+      claimBody.appendChild(header);
+
+      var warning = document.createElement("div");
+      warning.className = "pilot-claim-warning";
+      warning.textContent = "One-time display — copy and save in your CI/AWS Secrets Manager now";
+      claimBody.appendChild(warning);
+
+      var grid = document.createElement("div");
+      grid.className = "pilot-claim-grid";
+
+      grid.appendChild(
+        createClaimField({
+          label: "Plan ID",
+          codeId: "claim-plan-id",
+          value: String(data.plan_id || ""),
+          copyable: false
+        })
+      );
+
+      grid.appendChild(
+        createClaimField({
+          label: "ICESTONE_LICENSE_ID",
+          codeId: "claim-license-id",
+          value: String(data.license_id || ""),
+          copyable: true,
+          copyLabel: "Copy license_id"
+        })
+      );
+
+      grid.appendChild(
+        createClaimField({
+          label: "ICESTONE_GRACE_TOKEN (72h Ed25519 Fail-Open)",
+          codeId: "claim-grace-token",
+          value: String(data.grace_token || ""),
+          copyable: true,
+          copyLabel: "Copy grace_token",
+          fullWidth: true,
+          hint:
+            (data.kid ? "Key ID: " + String(data.kid) : "Signed Ed25519") +
+            (data.expires_at ? " · Expires: " + String(data.expires_at) : "")
+        })
+      );
+
+      grid.appendChild(
+        createClaimField({
+          label: "License Heartbeat Endpoint (<= 512B)",
+          codeId: "claim-heartbeat-url",
+          value: PRODUCTION_HEARTBEAT_URL,
+          copyable: true,
+          copyLabel: "Copy endpoint",
+          fullWidth: true
+        })
+      );
+
+      var apiHeartbeat = typeof data.heartbeat_url === "string" ? data.heartbeat_url.trim() : "";
+      if (apiHeartbeat && apiHeartbeat !== PRODUCTION_HEARTBEAT_URL) {
+        grid.appendChild(
+          createClaimField({
+            label: "Active Environment Heartbeat Endpoint",
+            codeId: "claim-env-heartbeat-url",
+            value: apiHeartbeat,
+            copyable: true,
+            copyLabel: "Copy sandbox endpoint",
+            fullWidth: true
+          })
+        );
+      }
+
+      grid.appendChild(
+        createClaimField({
+          label: "Single-Tenant AWS BYOC Deploy Command",
+          codeId: "claim-byoc-deploy-cmd",
+          value: BYOC_DEPLOY_COMMAND,
+          copyable: true,
+          copyLabel: "Copy command",
+          fullWidth: true
+        })
+      );
+
+      claimBody.appendChild(grid);
+
+      var metaParts = [];
+      if (typeof data.grace_ttl_seconds === "number") {
+        metaParts.push("Grace TTL: " + data.grace_ttl_seconds + "s");
+      }
+      if (data.onboarding_claimed_at) {
+        metaParts.push("Claimed at: " + String(data.onboarding_claimed_at));
+      }
+      if (data.shadow_pilot_webhook_url) {
+        metaParts.push("Shadow Pilot Webhook: " + String(data.shadow_pilot_webhook_url));
+      }
+      if (metaParts.length > 0) {
+        var metaLine = document.createElement("p");
+        metaLine.className = "pilot-claim-meta";
+        metaLine.textContent = metaParts.join(" · ");
+        claimBody.appendChild(metaLine);
+      }
+    }
+
+    function renderFailClosed() {
+      clearElement(claimBody);
+
+      var header = document.createElement("div");
+      header.className = "pilot-claim-header";
+      var left = document.createElement("div");
+
+      var badge = document.createElement("span");
+      badge.className = "status-pill badge-state-red";
+      badge.textContent = "One-Time Token Unavailable";
+      left.appendChild(badge);
+
+      var title = document.createElement("h2");
+      title.className = "pilot-claim-title";
+      title.textContent = "Onboarding Token Claim Blocked";
+      left.appendChild(title);
+
+      header.appendChild(left);
+      claimBody.appendChild(header);
+
+      var errBox = document.createElement("div");
+      errBox.className = "pilot-claim-error";
+
+      var errPara = document.createElement("p");
+      errPara.appendChild(
+        document.createTextNode(
+          "This one-time onboarding token has already been claimed (or session expired). Contact "
+        )
+      );
+      var mailLink = document.createElement("a");
+      mailLink.href = "mailto:support@icestonetech.com";
+      mailLink.textContent = "support@icestonetech.com";
+      errPara.appendChild(mailLink);
+      errPara.appendChild(document.createTextNode(" if you need a key rotation."));
+
+      errBox.appendChild(errPara);
+      claimBody.appendChild(errBox);
+    }
+
+    function pollOnboardingStatus(attempt) {
+      clearPollTimer();
+      renderPending(attempt, false);
+
+      var controller = typeof AbortController === "function" ? new AbortController() : null;
+      var timeoutId = controller
+        ? window.setTimeout(function () {
+            controller.abort();
+          }, 8000)
+        : null;
+
+      var statusUrl =
+        claimApiBase +
+        "/v1/billing/onboarding-status?session_id=" +
+        encodeURIComponent(sessionIdParam);
+
+      fetch(statusUrl, {
+        method: "GET",
+        mode: "cors",
+        credentials: "omit",
+        cache: "no-store",
+        signal: controller ? controller.signal : undefined
+      })
+        .then(function (res) {
+          return res
+            .json()
+            .catch(function () {
+              return {};
+            })
+            .then(function (body) {
+              return { status: res.status, body: body || {} };
+            });
+        })
+        .then(function (result) {
+          if (
+            result.status === 200 &&
+            result.body &&
+            result.body.status === "ready" &&
+            result.body.license_id &&
+            result.body.grace_token
+          ) {
+            renderReady(result.body);
+            return;
+          }
+
+          if (result.status === 202) {
+            if (attempt < MAX_CLAIM_POLLS) {
+              pollTimer = window.setTimeout(function () {
+                pollOnboardingStatus(attempt + 1);
+              }, CLAIM_POLL_INTERVAL_MS);
+            } else {
+              renderPending(attempt, true);
+            }
+            return;
+          }
+
+          renderFailClosed();
+        })
+        .catch(function () {
+          renderFailClosed();
+        })
+        .finally(function () {
+          if (timeoutId !== null) window.clearTimeout(timeoutId);
+        });
+    }
+
+    pollOnboardingStatus(1);
+    return claimApiBase;
+  }
+
+  var activeClaimApiBase = initPostCheckoutClaimCard();
   renderSeatState();
-  fetchLiveFoundingSeats();
+  fetchLiveFoundingSeats(activeClaimApiBase || state.apiBase);
 })();

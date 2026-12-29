@@ -12,7 +12,7 @@
 - **GitHub Organization:** https://github.com/IcestoneTech
 
 ## Core Commercial Offerings — US/EU B2B SaaS AWS BYOC Autonomous Cloud QA & Release Appliances
-Deployed as single-tenant AWS CDK / CloudFormation stacks 100% inside the customer's AWS VPC with zero staging data, source code, or telemetry egress (`0` cookies, `0` external tracking SDKs). Self-serve onboarding available at `https://icestonetech.com/#offerings` and `https://icestonetech.com/pilot/` (`npx @icestonetech/byoc-deploy`).
+Deployed as single-tenant AWS CDK / CloudFormation stacks 100% inside the customer's AWS VPC with zero staging data, source code, or telemetry egress (`0` cookies, `0` external tracking SDKs). Self-serve onboarding available at `https://icestonetech.com/#offerings` and `https://icestonetech.com/pilot/` (`npx https://billing.icestonetech.com/v1/downloads/byoc-deploy.tgz`).
 
 1. **Founding Design Partner (`founding_guard`)** — `$1,100 / month` (`Lifetime Rate Lock · First 5 Seats`, standard `$2,200/mo`)
    - First 5 US/EU B2B SaaS engineering teams lock in full single-tenant AWS BYOC `Icestone PR & QA Guard` at `$1,100/mo` for life; automatically transitions new signups to `$2,200/mo` (`guard_monthly`) once all 5 seats are claimed.
@@ -27,7 +27,7 @@ Deployed as single-tenant AWS CDK / CloudFormation stacks 100% inside the custom
 ## Onboarding Track — Turnkey Migration into Your AWS VPC
 - **Vibe-to-AWS Production Hardening (`vibe_to_aws`)** — `$10,000 one-time · 14-Day Fixed-Scope Turnkey -> Day-15 $2,200/mo SubscriptionSchedule`
   - **Audience:** Funded or revenue-generating founders outgrowing fragile prototypes (Lovable / Bolt / Replit / Cursor) who hit the 5,000-line production, security, and compliance wall.
-  - **Preflight Gate:** Requires running `npx @icestonetech/vibe-preflight` locally (`<= 25,000 LOC` cap, whitelisted mainstream stack, Supabase RLS & secret pre-audit) to obtain a signed Ed25519 Preflight Token before self-serve checkout unlocks.
+  - **Preflight Gate:** Requires running `npx https://billing.icestonetech.com/v1/downloads/vibe-preflight.tgz` locally (`<= 25,000 LOC` cap, whitelisted mainstream stack, Supabase RLS & secret pre-audit) to obtain a signed Ed25519 Preflight Token before self-serve checkout unlocks.
   - **Deliverables (100% Customer-Owned Assets):** Full architectural debt & RBAC/security hardening, zero-downtime migration into your own single-tenant AWS VPC (`100%` source code & cloud ownership in your GitHub/AWS), baseline zero-flake E2E regression suite, and automatic Day-15 handoff into `Icestone PR & QA Guard` (`$2,200/mo` `SubscriptionSchedule`, `setup_future_usage: "off_session"`).
   - **4 Code-Locked Anti-Outsourcing System Gates:** `<= 40`-line declarative `icestone-guard.yaml`, `<= 25k LOC` + Ed25519 preflight token gate, `<= 30`-LOC `git apply` regression-only patcher + feature-request refusal, and zero-egress single-tenant AWS BYOC + Day-15 `SubscriptionSchedule`.
 

@@ -1,0 +1,25 @@
+version: "1.0"
+project: "icestonetech-web"
+base_url_env: "ICESTONE_TARGET_URL"
+auto_discover_routes: false
+viewports:
+  desktop:
+    width: 1440
+    height: 900
+  mobile:
+    width: 390
+    height: 844
+sticky_header_offset_px: 84
+locales:
+  - "en"
+  - "ja"
+  - "ko"
+  - "zh-Hans"
+  - "zh-Hant"
+routes:
+  public:
+    - "/"
+    - "/pilot/"
+    - "/kamipulse/"
+    - "/kamipulse/support/"
+    - "/kamipulse/privacy/"

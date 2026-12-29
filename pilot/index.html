@@ -35,7 +35,7 @@
             "@id": "https://icestonetech.com/pilot/#webpage",
             "url": "https://icestonetech.com/pilot/",
             "name": "3-Minute Shadow Pilot & AWS BYOC Quickstart — IcestoneTech INC",
-            "description": "Evaluate Icestone PR & QA Guard via a 3-minute zero-install Shadow Pilot and deploy single-tenant AWS BYOC VPC verification via npx @icestonetech/byoc-deploy.",
+            "description": "Evaluate Icestone PR & QA Guard via a 3-minute zero-install Shadow Pilot and deploy single-tenant AWS BYOC VPC verification via npx https://billing.icestonetech.com/v1/downloads/byoc-deploy.tgz.",
             "publisher": {
               "@type": "Organization",
               "name": "IcestoneTech INC",
@@ -65,7 +65,7 @@
                 "@type": "HowToStep",
                 "position": 3,
                 "name": "Deploy single-tenant AWS BYOC VPC on Day 15",
-                "text": "Run npx @icestonetech/byoc-deploy to provision ECS Fargate inside your AWS VPC with 0 inbound ports, 0 bytes egress, <= 512B license heartbeat, and 72-hour Ed25519 fail-open grace token."
+                "text": "Run npx https://billing.icestonetech.com/v1/downloads/byoc-deploy.tgz to provision ECS Fargate inside your AWS VPC with 0 inbound ports, 0 bytes egress, <= 512B license heartbeat, and 72-hour Ed25519 fail-open grace token."
               }
             ]
           },
@@ -153,6 +153,17 @@
     </header>
 
     <main>
+      <section
+        id="pilot-onboarding-claim-card"
+        class="pilot-claim-section"
+        aria-live="polite"
+        hidden
+      >
+        <div class="container">
+          <div class="pilot-claim-card" id="pilot-claim-card-body"></div>
+        </div>
+      </section>
+
       <section class="page-banner">
         <div class="container">
           <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -313,7 +324,7 @@ cors_probe:
           </p>
 
           <div class="cli-command-box">
-            <code class="cli-command-text" id="pilot-byoc-deploy-cmd">npx @icestonetech/byoc-deploy</code>
+            <code class="cli-command-text" id="pilot-byoc-deploy-cmd">npx https://billing.icestonetech.com/v1/downloads/byoc-deploy.tgz</code>
             <button type="button" class="copy-btn" data-copy-target="pilot-byoc-deploy-cmd">Copy command</button>
           </div>
 
@@ -398,7 +409,7 @@ cors_probe:
               <div>
                 <h3>Vibe-to-AWS Production Hardening</h3>
                 <div class="pilot-sku-price">$10,000 one-time · Day-15 $2,200/mo</div>
-                <p>14-day fixed-scope RBAC/VPC migration gated by <span class="code-pill">npx @icestonetech/vibe-preflight</span> Ed25519 token.</p>
+                <p>14-day fixed-scope RBAC/VPC migration gated by <span class="code-pill">npx https://billing.icestonetech.com/v1/downloads/vibe-preflight.tgz</span> Ed25519 token.</p>
               </div>
               <button type="button" class="btn btn-outline" data-checkout-sku="vibe_to_aws">
                 Unlock Vibe-to-AWS Checkout — $10,000
@@ -541,7 +552,7 @@ cors_probe:
               <span class="badge-state-amber" id="checkout-preflight-badge">Preflight Token Required</span>
             </div>
             <div class="cli-command-box" style="margin: 0;">
-              <code class="cli-command-text" id="drawer-preflight-cmd">npx @icestonetech/vibe-preflight</code>
+              <code class="cli-command-text" id="drawer-preflight-cmd">npx https://billing.icestonetech.com/v1/downloads/vibe-preflight.tgz</code>
               <button type="button" class="copy-btn" data-copy-target="drawer-preflight-cmd">Copy</button>
             </div>
             <ul class="preflight-checklist">
@@ -564,7 +575,7 @@ cors_probe:
                 autocomplete="off"
                 spellcheck="false"
               />
-              <span class="checkout-field-hint">Generated locally by npx @icestonetech/vibe-preflight (zero code uploaded).</span>
+              <span class="checkout-field-hint">Generated locally by npx https://billing.icestonetech.com/v1/downloads/vibe-preflight.tgz (zero code uploaded).</span>
             </div>
           </div>
 
