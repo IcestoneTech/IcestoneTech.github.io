@@ -1,0 +1,169 @@
+# IcestoneTech INC — Complete Technical & Commercial Reference (llms-full.txt)
+
+> IcestoneTech INC provides AI-powered SaaS solutions and general software development services to global clients. We focus on delivering intelligent, scalable, and user-friendly platforms that help businesses enhance efficiency and innovation.
+
+- **Last Updated:** 2026-12-29
+- **Summary Index:** https://icestonetech.com/llms.txt
+- **Canonical Domain:** https://icestonetech.com/
+- **Sitemap:** https://icestonetech.com/sitemap.xml
+
+---
+
+## 1. Corporate Profile & EU DSA Legal Disclosure
+- **Legal Entity:** IcestoneTech INC (Colorado Corporation, incorporated February 22, 2024)
+- **Principal Office / Postal Address:** 1500 N Grant St, Ste R, Denver, CO 80203, United States
+- **Official Support & EU DSA Point of Contact Email:** support@icestonetech.com
+- **EU DSA Contact Telephone:** +1 (734) 706-3087
+- **GitHub Organization:** https://github.com/IcestoneTech
+- **Privacy & Tracking Posture:** Zero cookies, zero third-party analytics/ad SDKs, and zero persistent browser web storage tracking on `icestonetech.com`. Strict static Content Security Policy (`default-src 'self'`) and `strict-origin-when-cross-origin` referrer policy across all modern site pages.
+
+---
+
+## 2. Core Commercial Offerings (US/EU B2B SaaS AWS BYOC Appliances)
+
+IcestoneTech INC ships single-tenant AWS CDK and CloudFormation autonomous cloud QA and release appliances that run 100% inside the customer's own AWS VPC. All V1.0 plans support zero-cookie self-serve onboarding via Stripe Hosted Checkout at https://icestonetech.com/#offerings and https://icestonetech.com/pilot/.
+
+### 2.1 Founding Design Partner (`founding_guard`) — $1,100 / month
+- **Positioning:** Best for early-adopter US/EU SaaS teams (5–30 engineers).
+- **Commercial Terms:** 50% lifetime rate lock ($1,100/mo vs $2,200/mo standard — save $13,200/yr) limited strictly to the first 5 design partner seats. Automatically transitions new signups to standard `$2,200/mo` (`guard_monthly`) once all 5 seats are claimed. Month-to-month, cancel anytime.
+- **Included Capabilities:** Identical full-stack single-tenant AWS BYOC `Icestone PR & QA Guard` inside your AWS VPC: cross-model adversarial PR diff review, zero-flake headless browser E2E checks, root-cause localization, and `<= 30`-LOC `git apply` regression-only patches.
+
+### 2.2 Icestone PR & QA Guard (`guard_monthly`) — $2,200 / month
+- **Positioning:** Core In-VPC Appliance. Best for growth-stage teams replacing `$80k+/yr` outsourced QA (~70% savings vs legacy outsourced QA).
+- **Commercial Terms:** Month-to-month, cancel anytime, zero lock-in, zero-cookie Stripe Checkout.
+- **Included Capabilities:**
+  - Single-tenant `ECS Fargate` execution inside your AWS VPC (`0` inbound ports, `0B` source/credential/screenshot egress).
+  - Cross-model adversarial PR diff review on every GitHub Pull Request.
+  - Zero-flake headless browser E2E checks directly against private staging services and test databases.
+  - Code-level root-cause localization with `<= 30`-LOC `git apply` regression-only fix patches and 72-hour Ed25519 Fail-Open Grace Token resilience.
+
+### 2.3 Icestone Release-to-Launch Bundle (`release_bundle`) — $3,800 / month
+- **Positioning:** Recommended for shipping teams. Best for product-led teams automating QA + launch media.
+- **Commercial Terms:** Month-to-month, cancel anytime, zero lock-in, zero-cookie Stripe Checkout.
+- **Included Capabilities:** Everything in `Icestone PR & QA Guard`, plus:
+  - Automated post-merge capture of real verified product UI into zero-UI-hallucination `10-min` `16:9` (web/YouTube) and `9:16` (social) `1080p` (`-16 LUFS`) product launch videos.
+  - Synchronized compiled help documentation generated on every release.
+  - One-click Slack human publish approval workflow.
+  - Priority multi-flow release media pipeline.
+
+### 2.4 Onboarding Track: Vibe-to-AWS Production Hardening (`vibe_to_aws`) — $10,000 One-Time
+- **Positioning:** 14-Day Fixed-Scope Turnkey migration -> automatic Day-15 handoff into `Icestone PR & QA Guard` (`$2,200/mo` Stripe `SubscriptionSchedule` with `setup_future_usage: "off_session"`, cancelable anytime before Day 15).
+- **Target Audience:** Strictly for funded or revenue-generating founders with live products, active users, revenue, or seed backing outgrowing fragile prototypes (Lovable, Bolt, Replit, Cursor) — not an idea-stage custom dev agency.
+- **Read-Only Preflight Gate:** Requires running `npx https://billing.icestonetech.com/v1/downloads/vibe-preflight.tgz` locally (`0` bytes of source code uploaded) to verify `<= 25,000 LOC` repository cap, whitelisted mainstream stack (Next.js / React / TypeScript / Node / Python / Go / Postgres), and Supabase RLS & exposed-secret pre-audit, issuing a signed Ed25519 Preflight Token before checkout unlocks.
+- **Deliverables:** Full architectural debt and RBAC/security hardening, zero-downtime migration into your own single-tenant AWS VPC (`100%` customer-owned GitHub and AWS assets), baseline zero-flake E2E regression suite, and Day-15 continuous QA handoff.
+
+### 2.5 V1.5 Structured Architecture Inquiry Modules (Non-Card Onboarding)
+- **Icestone Enterprise Knowledge & Ops Pod (+$2,000 / month add-on or Custom BYOC):** Powered by a 4-tier compiled engineering memory architecture (`Hot Pointer`, `Compiled Wiki Specs`, `Immutable Audit Log`, `Deterministic Lint`) with code-level red-line human approval gates for L2 technical support triage and engineering ops SOPs inside your VPC.
+- **Mobile & Canvas QA Add-on (Custom BYOC Add-on):** Extends in-VPC headless verification to native mobile targets (iOS / Android) and interactive WebGL2 / HTML5 Canvas surfaces with deterministic frame capture, viewport regression gates, and zero third-party telemetry.
+- **Intake:** Zero-cookie Architecture & Pilot Brief drawer on `/`, `/pilot/`, and `/support/`, or direct email to `support@icestonetech.com`.
+
+---
+
+## 3. CLI Tarballs, 3-Minute Shadow Pilot & Deterministic Exit Codes
+
+### 3.1 Official CLI Tarballs
+- **Vibe-to-AWS Read-Only Preflight CLI:** `npx https://billing.icestonetech.com/v1/downloads/vibe-preflight.tgz`
+- **Single-Tenant AWS BYOC Deploy CLI:** `npx https://billing.icestonetech.com/v1/downloads/byoc-deploy.tgz`
+- **Quickstart Portal:** https://icestonetech.com/pilot/
+
+### 3.2 3-Minute Zero-Install Shadow Pilot
+- Uses a copyable `24`-line (`<= 40`-line cap) declarative `icestone-guard.yaml` contract defining viewports (`1440x900` desktop, `390x844` mobile), sticky header offset (`84px`), locales, public/authenticated/admin-guarded routes, OAuth probes, and CORS probes.
+- Supports protected staging previews without making staging public via `preview_bypass_header`:
+  - **Vercel Deployment Protection:** `x-vercel-protection-bypass` mapped to `PREVIEW_BYPASS_TOKEN`.
+  - **AWS Amplify Preview Protection:** Custom Amplify/CloudFront viewer header mapped to `PREVIEW_BYPASS_TOKEN`, or read-only storage JSON via `ICESTONE_READONLY_SESSION_JSON`.
+- Executes strictly read-only checks with deterministic **60-second ephemeral memory teardown** immediately after each verification pass.
+
+### 3.3 Deterministic CLI Exit Codes
+- `0` — `PASS`: All configured viewports, locales, OAuth/CORS probes, and browser routes passed with zero regressions.
+- `2` — `BLOCKED_REGRESSION_FOUND`: Reproducible regression detected; PR merge check blocked and root-cause localization / `<= 30`-LOC fix patch generated.
+- `3` — `CONFIG_VALIDATION_ERROR`: `icestone-guard.yaml` failed schema validation or exceeded the 40-line cap.
+- `4` — `TARGET_UNREACHABLE`: Preview URL timed out, returned DNS/TLS failure, or rejected the preview bypass header.
+- `5` — `DEGRADED_SKIPPED_ANTIBOT`: Target triggered an anti-bot/challenge gate; runner halted cleanly without attempting any bypass.
+
+---
+
+## 4. Four Code-Locked Anti-Outsourcing System Gates
+1. **Declarative Configuration Bound:** `<= 40`-line `icestone-guard.yaml` contract.
+2. **Eligibility & Cryptographic Preflight Gate:** `<= 25,000` LOC repository cap + locally generated Ed25519 Preflight Token (`vibe-preflight.tgz`).
+3. **Surgical Regression-Only Patcher:** `<= 30`-LOC `git apply` verified regression-only fix patches with automated new-feature-request refusal.
+4. **Zero-Egress Single-Tenant BYOC & Continuity:** Single-tenant AWS VPC isolation + automatic Day-15 `$2,200/mo` `SubscriptionSchedule`.
+
+---
+
+## 5. Single-Tenant AWS VPC Security & Sovereignty Model
+- **Execution Pipeline:** `GitHub PR Webhook -> In-VPC Adversarial Reviewer & Real-Browser Runner -> Fix Patch, Release Media & Compiled Docs -> Human Approval Gate`.
+- **Customer AWS VPC Data Plane:**
+  - Single-tenant `ECS Fargate` verification and release media containers.
+  - `0` inbound internet ports exposed.
+  - All credentials stored strictly in `AWS Secrets Manager`.
+  - Optional customer-owned `Amazon Bedrock` inference inside your AWS account.
+  - `0` bytes of source code, staging database rows, credentials, or browser screenshots leave your AWS VPC.
+- **Minimal Icestone Control Plane:**
+  - `<= 512`-byte integer license heartbeat only (`https://billing.icestonetech.com/v1/license-heartbeat`; contains no code, URLs, or customer payloads).
+  - Signed **72-hour Ed25519 Fail-Open Grace Token** ensures CI/CD merge gates remain operational through control-plane or network interruptions.
+- **Enterprise Readiness:** Compatible with AWS Activate Credits, SOC2-ready single-tenant VPC isolation, and upcoming AWS Marketplace Private Offer procurement.
+
+---
+
+## 6. First-Party Live Production Proof (Self-Operated AI SaaS Platforms)
+IcestoneTech INC wholly owns, engineers, and operates live commercial AI SaaS platforms 24/7 on its own verification and release pipelines:
+
+1. **LimFx — Interactive Math Lab: Visual Step-by-Step Solver** (`Web / PWA Live globally & in China`)
+   - URLs: https://limfx.ai | https://limfx.cn | https://limfx.ai/ph | https://app.arcade.software/share/3p1uBxUfS7biWFOh1iRB | https://www.producthunt.com/products/limfx-2
+   - Policies: https://limfx.ai/privacy | https://limfx.ai/terms
+   - Capabilities: Pairs step-by-step mathematical reasoning and SymPy symbolic verification with live draggable 2D JSXGraph and 3D Three.js parameter sandboxes, whole-paper PDF/image parsing, and standalone offline MathML HTML/LaTeX/PDF/JSON export (100 free credits).
+2. **Novmuser — AI-Assisted Creative Writing & Screenplay Studio** (`Live production GA`)
+   - URL: https://novmuser.ai
+   - Policies: https://novmuser.ai/privacy | https://novmuser.ai/terms
+   - Capabilities: Multi-format `.txt`/`.fountain`/`.fdx`/`.pdf`/`.docx` import, editable candidate drafts with 3-way conflict rebase, 3 specialized AI partner roles, Inspiration Library, 100% creator IP ownership, and zero AI training on private manuscripts.
+
+---
+
+## 7. Side Venture — Interactive Entertainment
+- **KamiPulse: Action Breaker RPG** (`tech.icestone.kamipulse`, Pre-release: iOS, Android, WebGL2)
+  - Showcase: https://icestonetech.com/kamipulse/
+  - Support Guide: https://icestonetech.com/kamipulse/support/
+  - Privacy Policy: https://icestonetech.com/kamipulse/privacy/
+  - Overview: An independent interactive entertainment project built in-house by IcestoneTech INC — 1:1 direct-feel action brick-breaker RPG rooted in cyber-ukiyo-e Japanese mythology featuring 16 playable deities and subjugated demon allies across 7 chapters (43 stages), 6+ active ball arts, Battle Awakenings, 18-ball Catharsis Fever mode, 5 UI languages (`en`, `ja`, `ko`, `zh-Hans`, `zh-Hant`), 4 voice-over languages (`ja`, `zh`, `en`, `ko`), and 100% offline-first single-player gameplay with zero third-party ad/analytics SDKs.
+
+---
+
+## 8. Frequently Asked Questions (Technical, Procurement & Shadow Pilot)
+
+### Q1: Does any source code, staging data, or screenshot ever leave our AWS VPC?
+No. Icestone AWS BYOC appliances deploy as single-tenant AWS CDK or CloudFormation stacks running on ECS Fargate inside your AWS VPC with zero inbound internet ports and credentials stored strictly in AWS Secrets Manager. Zero bytes of source code, staging database rows, credentials, or browser screenshots leave your AWS account; only a `<= 512`-byte integer license heartbeat is exchanged with the entitlement control plane.
+
+### Q2: How does Icestone PR & QA Guard differ from $80k+/yr outsourced QA or cloud SaaS test runners?
+Compared to `$80k+/yr` outsourced QA retainers that expose staging environments to external contractors and return ticket-only bug reports, Icestone PR & QA Guard runs autonomously inside your AWS VPC at `$2,200/mo` (`$1,100/mo` for the first 5 Founding Design Partner seats) — saving roughly 70%. Unlike multi-tenant cloud test runners that require public staging tunnels and constant flaky-selector maintenance, Icestone runs cross-model adversarial PR diff reviews, zero-flake headless browser checks, and generates `<= 30`-LOC `git apply` regression patches directly on your pull requests.
+
+### Q3: What happens to our CI/CD pipeline if the Icestone license control plane is unreachable?
+Your CI/CD pipeline continues running without interruption. Every active BYOC installation caches a signed 72-hour Ed25519 Fail-Open Grace Token refreshed during normal `<= 512`-byte license heartbeats, ensuring pull request verification and merge checks remain operational through transient network or control-plane maintenance.
+
+### Q4: How does the $10,000 Vibe-to-AWS Production Hardening preflight gate work?
+Before self-serve checkout unlocks for the 14-day fixed-scope `$10,000` turnkey migration, you run `npx https://billing.icestonetech.com/v1/downloads/vibe-preflight.tgz` locally with zero code uploaded. The read-only CLI verifies the `<= 25,000` LOC repository cap, whitelisted mainstream stack (Next.js, React, TypeScript, Node, Python, Go, Postgres), and Supabase RLS/secret hygiene, issuing a signed Ed25519 Preflight Token that authorizes Day-1 hardening and automatic Day-15 handoff into a `$2,200/mo` Stripe `SubscriptionSchedule` (cancelable anytime before Day 15).
+
+### Q5: Do you support month-to-month cancellation, AWS Activate credits, and SOC2-ready enterprise procurement?
+Yes. All self-serve BYOC subscriptions are month-to-month with zero lock-in and zero cookies, and customer AWS compute runs directly inside your own AWS account so it is compatible with AWS Activate credits and SOC2-ready single-tenant VPC isolation. Teams scoping enterprise procurement, AWS Marketplace Private Offers, or V1.5 modules can prepare a structured brief anytime or email `support@icestonetech.com`.
+
+### Q6: How does the 24-line `icestone-guard.yaml` setup stay zero-install and bounded?
+The declarative `icestone-guard.yaml` contract is capped at `<= 40` lines and defines only your viewports, locales, routes, and read-only probe targets. Shadow Pilot runners execute read-only verification against your preview URL and perform deterministic 60-second ephemeral memory teardown immediately after each run — no agents or persistent storage required.
+
+### Q7: How do Vercel and AWS Amplify preview bypass headers work without making staging public?
+Set `preview_bypass_header.name` to `x-vercel-protection-bypass` for Vercel Deployment Protection or your custom AWS Amplify viewer header, and supply the secret via `PREVIEW_BYPASS_TOKEN` (or `ICESTONE_READONLY_SESSION_JSON` for password-gated previews). Protected preview deployments remain locked down to external visitors while returning deterministic exit codes (`0`, `2`, `3`, `4`, `5`).
+
+### Q8: How do we graduate from the Shadow Pilot to single-tenant AWS BYOC?
+Run `npx https://billing.icestonetech.com/v1/downloads/byoc-deploy.tgz` to deploy the single-tenant AWS CDK / CloudFormation ECS Fargate stack directly inside your AWS VPC. It operates with zero inbound internet ports, zero bytes of code or staging data egress, AWS Secrets Manager credential storage, a `<= 512`-byte integer license heartbeat, and a signed 72-hour Ed25519 Fail-Open Grace Token.
+
+---
+
+## 9. Public Endpoints & Compliance Policies
+- **Corporate Home:** https://icestonetech.com/
+- **3-Minute Shadow Pilot & AWS BYOC Quickstart:** https://icestonetech.com/pilot/
+- **Corporate Support & Architecture Brief Hub:** https://icestonetech.com/support/
+- **Corporate Privacy Policy (GDPR / CCPA / CPA):** https://icestonetech.com/privacy/
+- **Terms of Service:** https://icestonetech.com/terms/
+- **Legal Imprint & EU DSA Trader Disclosure:** https://icestonetech.com/legal/
+- **KamiPulse Showcase:** https://icestonetech.com/kamipulse/
+- **KamiPulse Support Guide:** https://icestonetech.com/kamipulse/support/
+- **KamiPulse Privacy Policy:** https://icestonetech.com/kamipulse/privacy/
+- **Legacy App Store Policy Archives:** https://icestonetech.com/HandyTote/privacyPolicy.html and https://icestonetech.com/NovmuserAI/privacypolicy.html

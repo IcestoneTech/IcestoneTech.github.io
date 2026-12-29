@@ -1,0 +1,59 @@
+name: IndexNow URL Ping
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-ping-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  indexnow-ping:
+    name: Submit Canonical URLs to IndexNow
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Ping api.indexnow.org
+        run: |
+          node -e '
+            const payload = {
+              host: "icestonetech.com",
+              key: "icestonetech-indexnow-verify-2027",
+              keyLocation: "https://icestonetech.com/icestonetech-indexnow-verify-2027.txt",
+              urlList: [
+                "https://icestonetech.com/",
+                "https://icestonetech.com/pilot/",
+                "https://icestonetech.com/support/",
+                "https://icestonetech.com/privacy/",
+                "https://icestonetech.com/terms/",
+                "https://icestonetech.com/legal/",
+                "https://icestonetech.com/kamipulse/",
+                "https://icestonetech.com/kamipulse/support/",
+                "https://icestonetech.com/kamipulse/privacy/"
+              ]
+            };
+            fetch("https://api.indexnow.org/indexnow", {
+              method: "POST",
+              headers: { "Content-Type": "application/json; charset=utf-8" },
+              body: JSON.stringify(payload),
+              signal: AbortSignal.timeout(10000)
+            })
+              .then(async (res) => {
+                const body = await res.text().catch(() => "");
+                if (res.status === 200 || res.status === 202) {
+                  console.log("IndexNow submission accepted with HTTP " + res.status + " for " + payload.urlList.length + " URLs.");
+                } else {
+                  console.log("IndexNow returned non-2xx HTTP " + res.status + " (non-blocking): " + body.slice(0, 300));
+                }
+              })
+              .catch((err) => {
+                console.log("IndexNow ping failed politely (non-blocking): " + (err && err.message ? err.message : String(err)));
+              });
+          '
