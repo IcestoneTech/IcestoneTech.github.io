@@ -861,6 +861,10 @@ h3[id] {
   align-items: start;
 }
 
+.vibe-aws-copy {
+  min-width: 0;
+}
+
 .vibe-aws-copy h3 {
   margin: 0 0 12px;
   font-family: var(--font-serif);
@@ -1657,8 +1661,7 @@ h3[id] {
 }
 
 .doc-article a,
-.doc-article code,
-.doc-article .code-pill,
+.doc-article code:not(.cli-command-text),
 .info-table td {
   overflow-wrap: anywhere;
 }
@@ -1740,8 +1743,16 @@ h3[id] {
   border: 1px solid var(--border-hairline);
   border-radius: 6px;
   color: var(--ink-primary);
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  word-break: normal;
+  vertical-align: bottom;
+  scrollbar-width: none;
+}
+
+.code-pill::-webkit-scrollbar {
+  display: none;
 }
 
 /* 404 & Directory Cards */
@@ -2353,7 +2364,7 @@ body.theme-kamipulse .footer-nav a:hover {
   .vibe-aws-band {
     margin-top: 32px;
     padding-top: 32px;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
 
@@ -2408,7 +2419,7 @@ body.theme-kamipulse .footer-nav a:hover {
   .kp-hero-grid,
   .splash-feature,
   .doc-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .doc-sidebar {
@@ -2686,7 +2697,7 @@ body.theme-kamipulse .footer-nav a:hover {
 }
 
 /* ==========================================================================
-   IQG-8 Self-Serve Onboarding, Founding Counter, Preflight & Pilot Styles
+   Self-Serve Onboarding, Founding Counter, Preflight & Pilot Styles
    ========================================================================== */
 body.drawer-open {
   overflow: hidden;
@@ -2951,6 +2962,7 @@ body.drawer-open {
   font-size: 14px;
   line-height: 20px;
   color: var(--ink-body);
+  min-width: 0;
 }
 
 .pilot-teaser-steps strong {
@@ -2967,7 +2979,7 @@ body.drawer-open {
   gap: 12px;
 }
 
-/* Copyable Code & YAML Surfaces (V3-B Editorial Craft) */
+/* Copyable Code & YAML Surfaces */
 .code-block-shell {
   margin: 16px 0;
   background: var(--bg-elevated);
@@ -3045,18 +3057,29 @@ body.drawer-open {
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-btn);
   margin: 12px 0;
+  max-width: 100%;
+  min-width: 0;
 }
 
-.cli-command-text {
+.cli-command-box .copy-btn {
+  flex-shrink: 0;
+}
+
+.cli-command-text,
+.cli-command-box .cli-command-text {
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 20px;
   color: var(--ink-primary);
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  word-break: normal;
   max-width: 100%;
   min-width: 0;
   flex: 1 1 200px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* BYOC VPC Plane Architecture Diagram */
@@ -3739,16 +3762,16 @@ body.drawer-open {
 
 @media (max-width: 1023px) {
   .pilot-teaser-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 24px;
   }
 
   .pilot-teaser-steps {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .byoc-diagram {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .byoc-boundary-bridge {
