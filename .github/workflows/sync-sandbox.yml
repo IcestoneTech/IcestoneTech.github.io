@@ -1,0 +1,91 @@
+name: Sync Sandbox Portal
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: sync-sandbox-portal
+  cancel-in-progress: true
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  sync-sandbox:
+    name: Sync Sandbox S3 & CloudFront
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check sandbox portal configuration
+        id: sandbox_config
+        shell: bash
+        env:
+          SANDBOX_AWS_ROLE_ARN: ${{ vars.SANDBOX_AWS_ROLE_ARN }}
+          SANDBOX_S3_BUCKET: ${{ vars.SANDBOX_S3_BUCKET }}
+          SANDBOX_CF_DISTRIBUTION_ID: ${{ vars.SANDBOX_CF_DISTRIBUTION_ID }}
+        run: |
+          if [ -z "${SANDBOX_AWS_ROLE_ARN}" ] || [ -z "${SANDBOX_S3_BUCKET}" ] || [ -z "${SANDBOX_CF_DISTRIBUTION_ID}" ]; then
+            echo "Sandbox portal variables not configured; skipping sync."
+            echo "configured=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          echo "configured=true" >> "${GITHUB_OUTPUT}"
+
+      - name: Checkout repository
+        if: steps.sandbox_config.outputs.configured == 'true'
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials via OIDC
+        if: steps.sandbox_config.outputs.configured == 'true'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.SANDBOX_AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Sync static site to sandbox S3 bucket
+        if: steps.sandbox_config.outputs.configured == 'true'
+        shell: bash
+        env:
+          SANDBOX_S3_BUCKET: ${{ vars.SANDBOX_S3_BUCKET }}
+        run: |
+          set -euo pipefail
+          aws s3 sync . "s3://${SANDBOX_S3_BUCKET}" --delete \
+            --exclude ".git/*" \
+            --exclude ".github/*" \
+            --exclude ".work/*" \
+            --exclude "node_modules/*" \
+            --exclude ".gitignore" \
+            --exclude "CNAME" \
+            --exclude "icestone-guard.yaml" \
+            --exclude "README.md" \
+            --exclude "package*.json" \
+            --exclude "tests/*" \
+            --exclude "playwright*" \
+            --exclude "*.md"
+
+          aws s3 cp "site.webmanifest" "s3://${SANDBOX_S3_BUCKET}/site.webmanifest" \
+            --content-type "application/manifest+json; charset=utf-8" \
+            --metadata-directive REPLACE \
+            --cache-control "public, max-age=300"
+
+          printf 'User-agent: *\nDisallow: /\n' > /tmp/sandbox-robots.txt
+          aws s3 cp /tmp/sandbox-robots.txt "s3://${SANDBOX_S3_BUCKET}/robots.txt" \
+            --content-type "text/plain; charset=utf-8" \
+            --cache-control "public, max-age=300"
+          rm -f /tmp/sandbox-robots.txt
+
+      - name: Invalidate sandbox CloudFront distribution
+        if: steps.sandbox_config.outputs.configured == 'true'
+        shell: bash
+        env:
+          SANDBOX_CF_DISTRIBUTION_ID: ${{ vars.SANDBOX_CF_DISTRIBUTION_ID }}
+        run: |
+          set -euo pipefail
+          aws cloudfront create-invalidation \
+            --distribution-id "${SANDBOX_CF_DISTRIBUTION_ID}" \
+            --paths "/*"
