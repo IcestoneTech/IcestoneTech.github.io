@@ -99,7 +99,7 @@ jobs:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
         run: |
           set -euo pipefail
-          rm -rf /tmp/icestone-guard.tgz /tmp/icestone-guard-pkg /tmp/guard-dl.headers /tmp/guard-dl.body
+          rm -rf /tmp/icestone-guard.tgz /tmp/icestone-guard-cli /tmp/guard-dl.headers /tmp/guard-dl.body
 
           http_code="$(curl -sS -D /tmp/guard-dl.headers -o /tmp/guard-dl.body -w '%{http_code}' -H "X-License-Id: ${ICESTONE_LICENSE_ID}" "https://billing.icestonetech.com/v1/downloads/icestone-guard.tgz")"
 
@@ -107,7 +107,7 @@ jobs:
             mv /tmp/guard-dl.body /tmp/icestone-guard.tgz
             rm -f /tmp/guard-dl.headers
           elif [[ "${http_code}" =~ ^30[12378]$ ]]; then
-            location="$(awk 'tolower($1)=="location:" {print $2; exit}' /tmp/guard-dl.headers | tr -d '\r')"
+            location="$(awk 'tolower($0) ~ /^location:/ { sub(/^[^:]+:[[:space:]]*/, ""); gsub(/\r/, ""); print; exit }' /tmp/guard-dl.headers)"
             rm -f /tmp/guard-dl.headers /tmp/guard-dl.body
             if [ -z "${location}" ]; then
               echo "ERROR: Guard download redirect (${http_code}) missing Location header." >&2
@@ -120,59 +120,28 @@ jobs:
             exit 1
           fi
 
-          mkdir -p /tmp/icestone-guard-pkg
-          tar -xzf /tmp/icestone-guard.tgz -C /tmp/icestone-guard-pkg
+          mkdir -p /tmp/icestone-guard-cli
+          npm install --no-save --omit=dev --no-audit --no-fund --prefix /tmp/icestone-guard-cli /tmp/icestone-guard.tgz
           rm -f /tmp/icestone-guard.tgz
 
-          pkg_dir="/tmp/icestone-guard-pkg"
-          if [ -f "/tmp/icestone-guard-pkg/package/package.json" ]; then
-            pkg_dir="/tmp/icestone-guard-pkg/package"
-          fi
-
-          if [ -f "${pkg_dir}/package.json" ]; then
-            has_deps="$(node -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));console.log(p.dependencies&&Object.keys(p.dependencies).length>0?"yes":"no");' "${pkg_dir}/package.json")"
-            if [ "${has_deps}" = "yes" ] && [ ! -d "${pkg_dir}/node_modules" ]; then
-              if [ -f "${pkg_dir}/package-lock.json" ]; then
-                npm ci --omit=dev --no-audit --no-fund --prefix "${pkg_dir}"
-              else
-                npm install --omit=dev --no-audit --no-fund --prefix "${pkg_dir}"
-              fi
+          for dep in playwright playwright-core typescript yaml; do
+            if [ ! -e "/tmp/icestone-guard-cli/node_modules/${dep}" ] && [ -e "${GITHUB_WORKSPACE}/.github/guard-runner/node_modules/${dep}" ]; then
+              ln -s "${GITHUB_WORKSPACE}/.github/guard-runner/node_modules/${dep}" "/tmp/icestone-guard-cli/node_modules/${dep}"
             fi
-          fi
-          if [ ! -d "${pkg_dir}/node_modules" ] && [ -d "${GITHUB_WORKSPACE}/.github/guard-runner/node_modules" ]; then
-            ln -s "${GITHUB_WORKSPACE}/.github/guard-runner/node_modules" "${pkg_dir}/node_modules"
-          fi
+          done
 
-          guard_cli="$(node -e '
-            const fs = require("fs");
-            const path = require("path");
-            const dir = process.argv[1];
-            const pkgPath = path.join(dir, "package.json");
-            let rel = "";
-            if (fs.existsSync(pkgPath)) {
-              const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
-              if (typeof pkg.bin === "string") rel = pkg.bin;
-              else if (pkg.bin && typeof pkg.bin === "object") rel = Object.values(pkg.bin)[0] || "";
-              if (!rel && typeof pkg.main === "string") rel = pkg.main;
-            }
-            const candidates = [rel, "icestone-guard.mjs", "cli.mjs", "dist/cli.mjs", "dist/icestone-guard.mjs", "index.mjs"].filter(Boolean);
-            for (const c of candidates) {
-              const full = path.resolve(dir, c);
-              if (fs.existsSync(full) && fs.statSync(full).isFile()) {
-                process.stdout.write(full);
-                process.exit(0);
-              }
-            }
-            process.exit(1);
-          ' "${pkg_dir}")"
+          guard_cli=""
+          if [ -e "/tmp/icestone-guard-cli/node_modules/.bin/icestone-guard" ]; then
+            guard_cli="$(readlink -f /tmp/icestone-guard-cli/node_modules/.bin/icestone-guard)"
+          fi
 
           if [ -z "${guard_cli}" ] || [ ! -f "${guard_cli}" ]; then
-            echo "ERROR: Guard CLI entrypoint not found in extracted package." >&2
+            echo "ERROR: icestone-guard CLI entrypoint not found in /tmp/icestone-guard-cli." >&2
             exit 1
           fi
 
           echo "ICESTONE_GUARD_CLI=${guard_cli}" >> "${GITHUB_ENV}"
-          echo "Downloaded and extracted Icestone Guard CLI outside workspace."
+          echo "Installed license-gated Icestone Guard CLI outside workspace."
 
       - name: Generate PR diff
         if: steps.license_check.outputs.has_license == 'true'
