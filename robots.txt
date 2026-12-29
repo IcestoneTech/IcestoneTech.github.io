@@ -1,6 +1,15 @@
 User-agent: *
 Allow: /
 
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -22,5 +31,12 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
+User-agent: Amazonbot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
 Sitemap: https://icestonetech.com/sitemap.xml
 # llms.txt: https://icestonetech.com/llms.txt
+# llms-full.txt: https://icestonetech.com/llms-full.txt

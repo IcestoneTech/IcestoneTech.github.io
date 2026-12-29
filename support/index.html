@@ -3,12 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://billing.icestonetech.com https://billing-sandbox.icestonetech.com http://127.0.0.1:* http://localhost:*; media-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Support — IcestoneTech INC</title>
     <meta
       name="description"
       content="Official customer support, 14-Day Free BYOC PR Pilot inquiry hub, and EU DSA contact center for IcestoneTech INC AWS BYOC appliances, LimFx, Novmuser, and KamiPulse."
     />
     <link rel="canonical" href="https://icestonetech.com/support/" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="IcestoneTech INC LLM Context" />
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/assets/img/favicon-32x32.png" type="image/png" sizes="32x32" />
@@ -25,6 +28,13 @@
     <meta property="og:image" content="https://icestonetech.com/assets/img/icestone-og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Support — IcestoneTech INC" />
+    <meta
+      name="twitter:description"
+      content="Official customer support, 14-Day Free BYOC PR Pilot inquiry hub, and technical documentation for IcestoneTech INC AWS BYOC appliances, LimFx, Novmuser, and KamiPulse."
+    />
+    <meta name="twitter:image" content="https://icestonetech.com/assets/img/icestone-og.png" />
     <link rel="stylesheet" href="/assets/css/site.css" />
     <script type="application/ld+json">
       {
@@ -114,7 +124,7 @@
           <a href="/#company">Company</a>
           <span class="nav-divider" aria-hidden="true"></span>
           <a class="nav-side-venture" href="/kamipulse/">Side Venture</a>
-          <a class="btn btn-primary btn-nav" href="#byoc-pilot">Request Pilot</a>
+          <a class="btn btn-primary btn-nav" href="#byoc-pilot" data-inquiry-open data-inquiry-topic="shadow_pilot">Request Pilot</a>
         </nav>
 
         <button
@@ -154,7 +164,7 @@
                 <polyline points="12 5 19 12 12 19" />
               </svg>
             </a>
-            <a class="btn btn-primary" href="#byoc-pilot">Request Pilot</a>
+            <a class="btn btn-primary" href="#byoc-pilot" data-inquiry-open data-inquiry-topic="shadow_pilot">Request Pilot</a>
           </div>
         </div>
       </div>
@@ -172,6 +182,11 @@
           <p>
             Public technical support, troubleshooting guidance, and direct contact information for all products
             published by IcestoneTech INC.
+          </p>
+          <p style="margin-top: 20px;">
+            <a class="btn btn-primary" href="#byoc-pilot" data-inquiry-open data-inquiry-topic="shadow_pilot">
+              Prepare Architecture &amp; Pilot Brief
+            </a>
           </p>
         </div>
       </section>
@@ -228,9 +243,11 @@
           <p>
             <a
               class="btn btn-primary"
+              data-inquiry-open
+              data-inquiry-topic="shadow_pilot"
               href="mailto:support@icestonetech.com?subject=14-Day%20Free%20BYOC%20PR%20Pilot%20Request&amp;body=Company%20%2F%20GitHub%20Org%3A%0ATeam%20Size%20(Engineers)%3A%0AAWS%20Region%20%26%20VPC%20Setup%3A%0APrimary%20Stack%20%26%20Staging%20URL%3A%0ATarget%20Timeline%3A"
             >
-              Open Pre-Filled Pilot Email
+              Open Architecture &amp; Pilot Brief
             </a>
           </p>
           <div class="pilot-template-box" aria-label="Plain-text BYOC PR Pilot inquiry template">To: support@icestonetech.com
@@ -257,9 +274,11 @@ Target Timeline:</div>
           <p>
             <a
               class="btn btn-primary"
+              data-inquiry-open
+              data-inquiry-topic="vibe_to_aws"
               href="mailto:support@icestonetech.com?subject=Vibe-to-AWS%20Production%20Hardening%20(%2410k%20Turnkey)&amp;body=Company%20%2F%20Product%20URL%3A%0ACurrent%20Stack%20(Lovable%20%2F%20Bolt%20%2F%20Replit%20%2F%20Cursor)%3A%0AActive%20Users%20%2F%20Revenue%20%2F%20Backing%3A%0AAWS%20Account%20%26%20Region%3A%0ATarget%2014-Day%20Window%3A"
             >
-              Open Pre-Filled Hardening Email
+              Prepare Vibe-to-AWS Hardening Brief
             </a>
           </p>
           <div class="pilot-template-box" aria-label="Plain-text Vibe-to-AWS Production Hardening inquiry template">To: support@icestonetech.com
@@ -382,6 +401,125 @@ Target 14-Day Window:</div>
         </nav>
       </div>
     </footer>
+
+    <div class="checkout-backdrop" id="inquiry-backdrop" hidden></div>
+    <aside
+      class="checkout-drawer"
+      id="inquiry-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="inquiry-drawer-title"
+      aria-describedby="inquiry-drawer-desc"
+      hidden
+    >
+      <div class="checkout-drawer-header">
+        <div>
+          <p class="checkout-drawer-kicker">Zero-Cookie Direct Engineering Intake</p>
+          <h2 class="checkout-drawer-title" id="inquiry-drawer-title">Architecture &amp; Pilot Brief</h2>
+          <p class="checkout-drawer-desc" id="inquiry-drawer-desc">
+            Prepare a structured technical brief for AWS VPC scoping, Shadow Pilot assistance, or V1.5 modules.
+          </p>
+        </div>
+        <button type="button" class="checkout-close-btn" id="inquiry-close-btn" aria-label="Close inquiry drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="inquiry-form" class="checkout-drawer-form" novalidate>
+        <div class="checkout-drawer-body">
+          <div class="checkout-field">
+            <label for="inquiry-email">Work Email</label>
+            <input
+              type="email"
+              id="inquiry-email"
+              name="work_email"
+              placeholder="engineering@company.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="checkout-field">
+            <label for="inquiry-org">Company or GitHub Organization</label>
+            <input
+              type="text"
+              id="inquiry-org"
+              name="organization"
+              placeholder="acme-engineering"
+              autocomplete="organization"
+              required
+            />
+          </div>
+
+          <div class="checkout-field">
+            <label for="inquiry-team-size">Engineering Team Size</label>
+            <select id="inquiry-team-size" name="team_size">
+              <option value="1–10 engineers">1–10 engineers</option>
+              <option value="11–30 engineers">11–30 engineers</option>
+              <option value="31–100 engineers">31–100 engineers</option>
+              <option value="100+ engineers">100+ engineers</option>
+            </select>
+          </div>
+
+          <div class="checkout-field">
+            <label for="inquiry-track">Evaluation Track</label>
+            <select id="inquiry-track" name="evaluation_track">
+              <option value="shadow_pilot">14-Day Free PR Shadow Pilot</option>
+              <option value="founding_guard">Founding Design Partner ($1,100/mo)</option>
+              <option value="guard_monthly">Icestone PR &amp; QA Guard ($2,200/mo)</option>
+              <option value="release_bundle">Release-to-Launch Bundle ($3,800/mo)</option>
+              <option value="vibe_to_aws">Vibe-to-AWS Production Hardening ($10,000)</option>
+              <option value="v15_knowledge_ops">V1.5 Enterprise Knowledge &amp; Ops Pod (+$2,000/mo)</option>
+              <option value="v15_mobile_canvas">V1.5 Mobile &amp; Canvas QA Add-on</option>
+              <option value="aws_activate">AWS Activate / Marketplace Private Offer</option>
+            </select>
+          </div>
+
+          <div class="checkout-field">
+            <label for="inquiry-notes">AWS VPC &amp; Stack Notes (Optional)</label>
+            <textarea
+              id="inquiry-notes"
+              name="vpc_notes"
+              rows="3"
+              placeholder="AWS region, staging preview setup (Vercel / Amplify / private VPC), primary stack, or target timeline"
+            ></textarea>
+          </div>
+
+          <div class="hp-trap" aria-hidden="true">
+            <label for="inquiry-website-hp">Leave this field empty</label>
+            <input type="text" id="inquiry-website-hp" name="website_hp" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="checkout-alert" id="inquiry-alert" role="alert" aria-live="assertive" hidden></div>
+
+          <div class="checkout-receipt" id="inquiry-result" aria-live="polite" hidden>
+            <span class="status-pill badge-state-green">Brief Ready · Zero Cookies</span>
+            <h4 class="receipt-title">Send directly to IcestoneTech Engineering</h4>
+            <div class="inquiry-result-actions">
+              <a class="btn btn-primary" id="inquiry-mailto-link" href="mailto:support@icestonetech.com">
+                Open Pre-Filled Email to support@icestonetech.com
+              </a>
+              <button type="button" class="btn btn-outline" id="inquiry-copy-btn">
+                Copy Brief to Clipboard
+              </button>
+            </div>
+            <pre class="receipt-json" id="inquiry-preview-text"></pre>
+          </div>
+        </div>
+
+        <div class="checkout-drawer-footer">
+          <button type="submit" class="btn btn-primary checkout-submit-btn" id="inquiry-submit-btn">
+            Prepare Architecture Brief
+          </button>
+          <div class="checkout-mode-row">
+            <span>Zero cookies · Direct to support@icestonetech.com</span>
+          </div>
+        </div>
+      </form>
+    </aside>
 
     <script src="/assets/vendor/gsap/gsap.min.js" defer></script>
     <script src="/assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
