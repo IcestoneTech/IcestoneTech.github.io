@@ -3692,7 +3692,7 @@ body.drawer-open {
   border-radius: var(--radius-btn);
   background: var(--state-amber-bg);
   border: 1px solid rgba(180, 83, 9, 0.28);
-  color: var(--state-amber-ink);
+  color: #92400e;
   font-size: 14px;
   line-height: 21px;
   font-weight: 600;

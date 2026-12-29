@@ -9,6 +9,7 @@ on:
       - "assets/**"
       - "kamipulse/**"
       - "pilot/**"
+      - "llms.txt"
       - "icestone-guard.yaml"
       - ".github/workflows/icestone-qa-guard.yml"
       - ".github/guard-runner/**"
@@ -31,7 +32,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: ${{ github.event_name == 'pull_request' && 0 || 1 }}
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -63,12 +64,23 @@ jobs:
 
       - name: Generate PR diff
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin "${{ github.base_ref }}" --depth=1 || true
-            git diff "origin/${{ github.base_ref }}...HEAD" > /tmp/pr.diff || : > /tmp/pr.diff
+          set -euo pipefail
+          if [ "${EVENT_NAME}" = "pull_request" ]; then
+            git fetch --no-tags origin "${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+            git diff "origin/${BASE_REF}...HEAD" > /tmp/pr.diff
+            diff_bytes="$(wc -c < /tmp/pr.diff | tr -d ' ')"
+            echo "Generated PR diff bytes: ${diff_bytes}"
+            if [ "${diff_bytes}" -le 0 ]; then
+              echo "ERROR: Expected non-empty PR diff against origin/${BASE_REF}" >&2
+              exit 1
+            fi
           else
             : > /tmp/pr.diff
+            echo "Generated PR diff bytes: 0 (workflow_dispatch)"
           fi
 
       - name: Run Icestone Standing QA Guard
