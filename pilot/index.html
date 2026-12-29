@@ -90,7 +90,7 @@
       }
     </script>
   </head>
-  <body data-billing-api="https://billing.icestonetech.com" data-billing-mode="sandbox">
+  <body data-billing-api="https://billing.icestonetech.com" data-billing-mode="live">
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="/">
@@ -601,7 +601,7 @@ cors_probe:
           <div class="checkout-alert" id="checkout-alert" role="alert" aria-live="assertive" hidden></div>
           <div class="checkout-receipt" id="checkout-receipt" aria-live="polite" hidden></div>
 
-          <details class="sandbox-qa-details" id="sandbox-qa-details">
+          <details class="sandbox-qa-details" id="sandbox-qa-details" hidden>
             <summary class="sandbox-qa-summary">Sandbox QA Controls</summary>
             <div class="sandbox-qa-bar" id="sandbox-qa-bar">
               <span class="sandbox-qa-label">Sandbox QA Simulator ($0.00 Dry-Run)</span>
@@ -620,7 +620,7 @@ cors_probe:
             Claim Founding Seat — $1,100/mo
           </button>
           <div class="checkout-mode-row">
-            <span id="checkout-mode-indicator">Sandbox $0.00 · Zero Cookies · Zero External Requests</span>
+            <span id="checkout-mode-indicator">Live Billing (https://billing.icestonetech.com) · Zero Cookies</span>
           </div>
         </div>
       </form>
