@@ -55,7 +55,14 @@
     if (!raw || typeof raw !== "string") return "";
     try {
       var parsed = new URL(raw.trim());
-      if (parsed.protocol === "https:" && parsed.hostname === "billing.icestonetech.com") {
+      if (
+        parsed.protocol === "https:" &&
+        (
+          parsed.hostname === "billing.icestonetech.com" ||
+          parsed.hostname === "billing-sandbox.icestonetech.com" ||
+          parsed.hostname === "billing-staging.icestonetech.com"
+        )
+      ) {
         return parsed.origin;
       }
       if (
@@ -189,6 +196,7 @@
   }
 
   var sandboxParam = params.get("sandbox") === "1";
+  var isSandboxEnv = params.get("env") === "sandbox" || params.get("billing_env") === "sandbox";
   var billingModeParam = params.get("billing_mode");
   var billingApiParam = isValidBillingOverride(params.get("billing_api"));
   var seatsParamRaw = params.get("seats");
@@ -200,6 +208,12 @@
   }
   if (sandboxParam || billingModeParam === "sandbox") {
     mode = "sandbox";
+  }
+  if (isSandboxEnv) {
+    mode = "live";
+    if (!billingApiParam) {
+      apiBase = "https://billing-sandbox.icestonetech.com";
+    }
   }
 
   var state = {
@@ -866,10 +880,16 @@
 
     // Configure sandbox simulator bar & mode indicator
     if (modeIndicator) {
-      modeIndicator.textContent =
-        state.mode === "sandbox"
-          ? "Sandbox $0.00 · Zero Cookies · Zero External Requests"
-          : "Live Billing (" + state.apiBase + ") · Zero Cookies";
+      if (state.mode === "sandbox") {
+        modeIndicator.textContent = "Sandbox $0.00 · Zero Cookies · Zero External Requests";
+      } else if (
+        state.apiBase.indexOf("billing-sandbox.") !== -1 ||
+        state.apiBase.indexOf("billing-staging.") !== -1
+      ) {
+        modeIndicator.textContent = "Stripe Sandbox Test API (" + state.apiBase + ") · Zero Cookies";
+      } else {
+        modeIndicator.textContent = "Live Billing (" + state.apiBase + ") · Zero Cookies";
+      }
     }
 
     if (simulatorDetails) {
