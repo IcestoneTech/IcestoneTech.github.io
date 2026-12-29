@@ -13,6 +13,18 @@ on:
       - "icestone-guard.yaml"
       - ".github/workflows/icestone-qa-guard.yml"
       - ".github/guard-runner/**"
+  push:
+    branches:
+      - main
+    paths:
+      - "**.html"
+      - "assets/**"
+      - "kamipulse/**"
+      - "pilot/**"
+      - "llms.txt"
+      - "icestone-guard.yaml"
+      - ".github/workflows/icestone-qa-guard.yml"
+      - ".github/guard-runner/**"
   workflow_dispatch:
 
 permissions:
@@ -29,12 +41,27 @@ jobs:
     timeout-minutes: 10
 
     steps:
+      - name: Check license secret availability
+        id: license_check
+        shell: bash
+        env:
+          ICESTONE_LICENSE_ID: ${{ secrets.ICESTONE_LICENSE_ID }}
+        run: |
+          if [ -z "${ICESTONE_LICENSE_ID}" ]; then
+            echo "ICESTONE_LICENSE_ID unavailable (fork PR); skipping licensed QA Guard download."
+            echo "has_license=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          echo "has_license=true" >> "${GITHUB_OUTPUT}"
+
       - name: Checkout repository
+        if: steps.license_check.outputs.has_license == 'true'
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: Setup Node.js
+        if: steps.license_check.outputs.has_license == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -42,10 +69,12 @@ jobs:
           cache-dependency-path: ".github/guard-runner/package-lock.json"
 
       - name: Install guard-runner dependencies
+        if: steps.license_check.outputs.has_license == 'true'
         working-directory: .github/guard-runner
         run: npm ci
 
       - name: Cache Playwright browsers
+        if: steps.license_check.outputs.has_license == 'true'
         id: playwright-cache
         uses: actions/cache@v4
         with:
@@ -53,20 +82,74 @@ jobs:
           key: ${{ runner.os }}-playwright-${{ hashFiles('.github/guard-runner/package-lock.json') }}
 
       - name: Install Playwright Chromium (cache miss)
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        if: steps.license_check.outputs.has_license == 'true' && steps.playwright-cache.outputs.cache-hit != 'true'
         working-directory: .github/guard-runner
         run: npx playwright install --with-deps chromium
 
       - name: Install Playwright OS dependencies (cache hit)
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        if: steps.license_check.outputs.has_license == 'true' && steps.playwright-cache.outputs.cache-hit == 'true'
         working-directory: .github/guard-runner
         run: npx playwright install-deps chromium
 
+      - name: Download license-gated Icestone Guard engine
+        if: steps.license_check.outputs.has_license == 'true'
+        shell: bash
+        env:
+          ICESTONE_LICENSE_ID: ${{ secrets.ICESTONE_LICENSE_ID }}
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/icestone-guard.tgz /tmp/icestone-guard-cli /tmp/guard-dl.headers /tmp/guard-dl.body
+
+          http_code="$(curl -sS -D /tmp/guard-dl.headers -o /tmp/guard-dl.body -w '%{http_code}' -H "X-License-Id: ${ICESTONE_LICENSE_ID}" "https://billing.icestonetech.com/v1/downloads/icestone-guard.tgz")"
+
+          if [ "${http_code}" = "200" ]; then
+            mv /tmp/guard-dl.body /tmp/icestone-guard.tgz
+            rm -f /tmp/guard-dl.headers
+          elif [[ "${http_code}" =~ ^30[12378]$ ]]; then
+            location="$(awk 'tolower($0) ~ /^location:/ { sub(/^[^:]+:[[:space:]]*/, ""); gsub(/\r/, ""); print; exit }' /tmp/guard-dl.headers)"
+            rm -f /tmp/guard-dl.headers /tmp/guard-dl.body
+            if [ -z "${location}" ]; then
+              echo "ERROR: Guard download redirect (${http_code}) missing Location header." >&2
+              exit 1
+            fi
+            curl -fsSL "${location}" -o /tmp/icestone-guard.tgz
+          else
+            rm -f /tmp/guard-dl.headers /tmp/guard-dl.body
+            echo "ERROR: Guard download failed with HTTP ${http_code}." >&2
+            exit 1
+          fi
+
+          mkdir -p /tmp/icestone-guard-cli
+          npm install --no-save --omit=dev --no-audit --no-fund --prefix /tmp/icestone-guard-cli /tmp/icestone-guard.tgz
+          rm -f /tmp/icestone-guard.tgz
+
+          for dep in playwright playwright-core typescript yaml; do
+            if [ ! -e "/tmp/icestone-guard-cli/node_modules/${dep}" ] && [ -e "${GITHUB_WORKSPACE}/.github/guard-runner/node_modules/${dep}" ]; then
+              ln -s "${GITHUB_WORKSPACE}/.github/guard-runner/node_modules/${dep}" "/tmp/icestone-guard-cli/node_modules/${dep}"
+            fi
+          done
+
+          guard_cli=""
+          if [ -e "/tmp/icestone-guard-cli/node_modules/.bin/icestone-guard" ]; then
+            guard_cli="$(readlink -f /tmp/icestone-guard-cli/node_modules/.bin/icestone-guard)"
+          fi
+
+          if [ -z "${guard_cli}" ] || [ ! -f "${guard_cli}" ]; then
+            echo "ERROR: icestone-guard CLI entrypoint not found in /tmp/icestone-guard-cli." >&2
+            exit 1
+          fi
+
+          echo "ICESTONE_GUARD_CLI=${guard_cli}" >> "${GITHUB_ENV}"
+          echo "Installed license-gated Icestone Guard CLI outside workspace."
+
       - name: Generate PR diff
+        if: steps.license_check.outputs.has_license == 'true'
         shell: bash
         env:
           EVENT_NAME: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
           set -euo pipefail
           if [ "${EVENT_NAME}" = "pull_request" ]; then
@@ -78,15 +161,21 @@ jobs:
               echo "ERROR: Expected non-empty PR diff against origin/${BASE_REF}" >&2
               exit 1
             fi
+          elif [ "${EVENT_NAME}" = "push" ] && [ -n "${BEFORE_SHA}" ] && [ "${BEFORE_SHA}" != "0000000000000000000000000000000000000000" ]; then
+            git diff "${BEFORE_SHA}...HEAD" > /tmp/pr.diff || : > /tmp/pr.diff
+            diff_bytes="$(wc -c < /tmp/pr.diff | tr -d ' ')"
+            echo "Generated push diff bytes: ${diff_bytes}"
           else
             : > /tmp/pr.diff
-            echo "Generated PR diff bytes: 0 (workflow_dispatch)"
+            echo "Generated diff bytes: 0 (${EVENT_NAME})"
           fi
 
       - name: Run Icestone Standing QA Guard
-        run: node .github/guard-runner/run-site-guard.mjs --diff-file /tmp/pr.diff --out-dir /tmp/guard-out
+        if: steps.license_check.outputs.has_license == 'true'
+        run: node .github/guard-runner/run-site-guard.mjs --guard-cli "${ICESTONE_GUARD_CLI}" --diff-file /tmp/pr.diff --out-dir /tmp/guard-out
 
       - name: Report <= 512B License Heartbeat
+        if: steps.license_check.outputs.has_license == 'true'
         env:
           ICESTONE_LICENSE_ID: ${{ secrets.ICESTONE_LICENSE_ID }}
         run: |

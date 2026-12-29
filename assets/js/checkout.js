@@ -1,8 +1,11 @@
 (function () {
   "use strict";
 
-  var DEFAULT_API_BASE = "https://billing.icestonetech.com";
+  var PROD_API_BASE = "https://billing.icestonetech.com";
+  var SANDBOX_API_BASE = "https://billing-sandbox.icestonetech.com";
   var PREFLIGHT_TOKEN_RE = /^(?:icp_v1\.[A-Za-z0-9_-]{12,}\.[A-Za-z0-9_-]{32,}|[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{32,})$/;
+  var LIVE_SESSION_ID_RE = /^cs_live_[A-Za-z0-9_]+$/;
+  var TEST_SESSION_ID_RE = /^cs_test_[A-Za-z0-9_]+$/;
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var GITHUB_ORG_RE = /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/;
   var DEMO_ED25519_TOKEN = "icp_v1.sandboxDemoOrg01.Ed25519DemoSignatureToken0123456789abcdef";
@@ -42,41 +45,14 @@
     }
   };
 
-  function isLoopbackHost(hostname) {
+  function isLoopbackHostname(hostname) {
+    var normalized = (hostname || "").toLowerCase();
     return (
-      hostname === "127.0.0.1" ||
-      hostname === "localhost" ||
-      hostname === "[::1]" ||
-      hostname === "::1"
+      normalized === "127.0.0.1" ||
+      normalized === "localhost" ||
+      normalized === "[::1]" ||
+      normalized === "::1"
     );
-  }
-
-  function isValidBillingOverride(raw) {
-    if (!raw || typeof raw !== "string") return "";
-    try {
-      var parsed = new URL(raw.trim());
-      if (
-        parsed.protocol === "https:" &&
-        parsed.port === "" &&
-        (
-          parsed.hostname === "billing.icestonetech.com" ||
-          parsed.hostname === "billing-sandbox.icestonetech.com" ||
-          parsed.hostname === "billing-staging.icestonetech.com"
-        )
-      ) {
-        return parsed.origin;
-      }
-      if (
-        parsed.protocol === "http:" &&
-        isLoopbackHost(parsed.hostname) &&
-        isLoopbackHost(window.location.hostname)
-      ) {
-        return parsed.origin;
-      }
-    } catch (_) {
-      return "";
-    }
-    return "";
   }
 
   function isValidRedirectUrl(raw) {
@@ -88,8 +64,8 @@
       }
       if (
         parsed.protocol === "http:" &&
-        isLoopbackHost(parsed.hostname) &&
-        isLoopbackHost(window.location.hostname)
+        isLoopbackHostname(parsed.hostname) &&
+        isLoopbackHostname(window.location.hostname)
       ) {
         return true;
       }
@@ -185,10 +161,12 @@
     }
   });
 
-  // Resolve portal config
-  var rootEl = document.querySelector("[data-billing-api]") || document.body;
-  var attrApi = rootEl ? rootEl.getAttribute("data-billing-api") : "";
-  var attrMode = rootEl ? rootEl.getAttribute("data-billing-mode") : "sandbox";
+  // Derive portal environment strictly from window.location.hostname (fail-closed)
+  var host = (window.location.hostname || "").toLowerCase();
+  var isProdHost = host === "icestonetech.com" || host === "www.icestonetech.com";
+  var isSandboxHost = host === "sandbox.icestonetech.com";
+  var isLoopbackHost = host === "localhost" || host === "127.0.0.1" || host === "[::1]" || host === "::1";
+
   var params;
   try {
     params = new URLSearchParams(window.location.search);
@@ -196,26 +174,14 @@
     params = new URLSearchParams("");
   }
 
-  var sandboxParam = params.get("sandbox") === "1";
-  var isSandboxEnv = params.get("env") === "sandbox" || params.get("billing_env") === "sandbox";
-  var billingModeParam = params.get("billing_mode");
-  var billingApiParam = isValidBillingOverride(params.get("billing_api"));
-  var seatsParamRaw = params.get("seats");
+  var rawSandboxParam = (params.get("sandbox") || "").trim().toLowerCase();
+  var sandboxParam =
+    !isProdHost &&
+    (isSandboxHost || isLoopbackHost) &&
+    (rawSandboxParam === "1" || rawSandboxParam === "true");
 
-  var apiBase = billingApiParam || isValidBillingOverride(attrApi) || DEFAULT_API_BASE;
-  var mode = attrMode === "live" ? "live" : "sandbox";
-  if (billingApiParam || billingModeParam === "live") {
-    mode = "live";
-  }
-  if (sandboxParam || billingModeParam === "sandbox") {
-    mode = "sandbox";
-  }
-  if (isSandboxEnv) {
-    mode = "live";
-    if (!billingApiParam) {
-      apiBase = "https://billing-sandbox.icestonetech.com";
-    }
-  }
+  var apiBase = isSandboxHost ? SANDBOX_API_BASE : PROD_API_BASE;
+  var mode = sandboxParam ? "sandbox" : "live";
 
   var state = {
     mode: mode,
@@ -228,13 +194,6 @@
     idempotencyKey: generateUuidV4(),
     lastFocusedEl: null
   };
-
-  if (state.mode === "sandbox" && seatsParamRaw !== null && /^\d+$/.test(seatsParamRaw)) {
-    var parsedSeats = parseInt(seatsParamRaw, 10);
-    if (parsedSeats >= 0 && parsedSeats <= state.totalSeats) {
-      state.remainingSeats = parsedSeats;
-    }
-  }
 
   var drawer = document.getElementById("checkout-drawer");
   var backdrop = document.getElementById("checkout-backdrop");
@@ -609,11 +568,11 @@
     var isLocalRedirect = false;
     try {
       var redirectParsed = new URL(data.checkout_url);
-      isLocalRedirect = redirectParsed.protocol === "http:" && isLoopbackHost(redirectParsed.hostname);
+      isLocalRedirect = redirectParsed.protocol === "http:" && isLoopbackHostname(redirectParsed.hostname);
     } catch (_) {
       isLocalRedirect = false;
     }
-    if (!data.dry_run && !isLocalRedirect && !isLoopbackHost(window.location.hostname) && isValidRedirectUrl(data.checkout_url)) {
+    if (!data.dry_run && !isLocalRedirect && !isLoopbackHostname(window.location.hostname) && isValidRedirectUrl(data.checkout_url)) {
       window.location.assign(data.checkout_url);
     }
   }
@@ -671,7 +630,9 @@
         showAlert(
           "red",
           "422 PREFLIGHT_TOKEN_REQUIRED",
-          "Run npx https://billing.icestonetech.com/v1/downloads/vibe-preflight.tgz in your repository and paste the signed Ed25519 Preflight Token above before proceeding to Vibe-to-AWS checkout."
+          "Run npx " +
+            state.apiBase +
+            "/v1/downloads/vibe-preflight.tgz in your repository and paste the signed Ed25519 Preflight Token above before proceeding to Vibe-to-AWS checkout."
         );
         if (preflightInput) preflightInput.focus();
         return;
@@ -751,7 +712,9 @@
             "red",
             "422 " + code,
             (result.body.message || "Preflight verification failed.") +
-              " Run npx https://billing.icestonetech.com/v1/downloads/vibe-preflight.tgz to generate a valid Ed25519 token."
+              " Run npx " +
+              state.apiBase +
+              "/v1/downloads/vibe-preflight.tgz to generate a valid Ed25519 token."
           );
           if (preflightInput && !preflightPanel.hidden) preflightInput.focus();
           return;
@@ -883,10 +846,7 @@
     // Configure sandbox simulator bar & mode indicator
     if (modeIndicator) {
       var modeRow = modeIndicator.parentElement;
-      var isSandboxApi =
-        state.mode !== "sandbox" &&
-        (state.apiBase.indexOf("billing-sandbox.") !== -1 ||
-          state.apiBase.indexOf("billing-staging.") !== -1);
+      var isSandboxApi = isSandboxHost && state.mode !== "sandbox";
 
       if (state.mode === "sandbox") {
         modeIndicator.textContent = "Sandbox $0.00 · Zero Cookies · Zero External Requests";
@@ -909,7 +869,13 @@
     }
 
     if (simulatorDetails) {
-      simulatorDetails.hidden = state.mode !== "sandbox";
+      var showSimulator = (isSandboxHost || isLoopbackHost) && state.mode === "sandbox";
+      simulatorDetails.hidden = !showSimulator;
+      if (showSimulator) {
+        simulatorDetails.removeAttribute("hidden");
+      } else {
+        simulatorDetails.setAttribute("hidden", "");
+      }
       simulatorDetails.open = false;
     }
 
@@ -942,10 +908,53 @@
     }
   }
 
-  var PRODUCTION_HEARTBEAT_URL = "https://billing.icestonetech.com/v1/license-heartbeat";
-  var BYOC_DEPLOY_COMMAND = "npx https://billing.icestonetech.com/v1/downloads/byoc-deploy.tgz";
+  var ACTIVE_HEARTBEAT_URL = state.apiBase + "/v1/license-heartbeat";
+  var BYOC_DEPLOY_COMMAND = "npx " + state.apiBase + "/v1/downloads/byoc-deploy.tgz";
   var MAX_CLAIM_POLLS = 6;
   var CLAIM_POLL_INTERVAL_MS = 2500;
+
+  function initSandboxEnvironmentChrome() {
+    if (!isSandboxHost) return;
+
+    if (document.head) {
+      var robotsMeta = document.head.querySelector('meta[name="robots"]');
+      if (!robotsMeta) {
+        robotsMeta = document.createElement("meta");
+        robotsMeta.setAttribute("name", "robots");
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.setAttribute("content", "noindex, nofollow");
+    }
+
+    if (document.body) {
+      var banner = document.getElementById("sandbox-env-banner");
+      if (!banner) {
+        banner = document.createElement("div");
+        banner.id = "sandbox-env-banner";
+        banner.setAttribute("role", "region");
+        banner.setAttribute("aria-label", "Sandbox test environment notice");
+        document.body.insertBefore(banner, document.body.firstChild);
+      } else if (document.body.firstElementChild !== banner) {
+        document.body.insertBefore(banner, document.body.firstChild);
+      }
+      banner.textContent =
+        "SANDBOX TEST ENVIRONMENT · sandbox.icestonetech.com (Stripe Test Mode — $0 Real Charges)";
+      banner.style.boxSizing = "border-box";
+      banner.style.width = "100%";
+      banner.style.maxWidth = "100%";
+      banner.style.padding = "8px 16px";
+      banner.style.textAlign = "center";
+      banner.style.fontSize = "12px";
+      banner.style.lineHeight = "1.45";
+      banner.style.fontWeight = "600";
+      banner.style.overflowWrap = "anywhere";
+      banner.style.backgroundColor = "#6E2C0A";
+      banner.style.color = "#FFFFFF";
+      banner.style.borderBottom = "1px solid #4A1D06";
+      banner.style.position = "relative";
+      banner.style.zIndex = "51";
+    }
+  }
 
   function clearElement(el) {
     while (el.firstChild) {
@@ -1000,21 +1009,10 @@
 
     if (!claimSection || !claimBody || checkoutParam !== "success" || sessionIdParam.length === 0) {
       if (claimSection) claimSection.hidden = true;
-      return "";
+      return { skipSeatsFetch: false };
     }
 
-    var hasExplicitEnvParam =
-      Boolean((params.get("env") || "").trim()) ||
-      Boolean((params.get("billing_env") || "").trim());
     var claimApiBase = state.apiBase;
-    if (
-      sessionIdParam.indexOf("cs_test_") === 0 &&
-      !hasExplicitEnvParam &&
-      !billingApiParam
-    ) {
-      claimApiBase = "https://billing-sandbox.icestonetech.com";
-    }
-
     claimSection.hidden = false;
 
     if (state.mode === "sandbox") {
@@ -1064,7 +1062,74 @@
         })
       );
       claimBody.appendChild(dryGrid);
-      return "";
+      return { skipSeatsFetch: true };
+    }
+
+    var sessionAllowed = isSandboxHost
+      ? TEST_SESSION_ID_RE.test(sessionIdParam)
+      : LIVE_SESSION_ID_RE.test(sessionIdParam);
+
+    if (!sessionAllowed) {
+      clearElement(claimBody);
+
+      var invalidHeader = document.createElement("div");
+      invalidHeader.className = "pilot-claim-header";
+      var invalidLeft = document.createElement("div");
+
+      var invalidBadge = document.createElement("span");
+      invalidBadge.className = "status-pill badge-state-red";
+      invalidBadge.textContent = isSandboxHost
+        ? "Blocked · Sandbox Test Session Required"
+        : "Blocked · Test Session Disabled on Production";
+      invalidLeft.appendChild(invalidBadge);
+
+      var invalidTitle = document.createElement("h2");
+      invalidTitle.className = "pilot-claim-title";
+      invalidTitle.textContent = isSandboxHost
+        ? "Live Checkout Session Rejected in Sandbox"
+        : "Test Checkout Session Rejected";
+      invalidLeft.appendChild(invalidTitle);
+
+      invalidHeader.appendChild(invalidLeft);
+      claimBody.appendChild(invalidHeader);
+
+      var invalidBox = document.createElement("div");
+      invalidBox.className = "pilot-claim-error";
+      var invalidPara = document.createElement("p");
+
+      if (isSandboxHost) {
+        invalidPara.appendChild(
+          document.createTextNode(
+            "Live session IDs (cs_live_...) and non-test session IDs are disabled on sandbox.icestonetech.com. Claim live licenses on "
+          )
+        );
+        var prodLink = document.createElement("a");
+        prodLink.href = "https://icestonetech.com/pilot/";
+        prodLink.textContent = "https://icestonetech.com/pilot/";
+        invalidPara.appendChild(prodLink);
+        invalidPara.appendChild(document.createTextNode(" or contact "));
+      } else {
+        invalidPara.appendChild(
+          document.createTextNode(
+            "Test session IDs (cs_test_...) and non-live session IDs are disabled on icestonetech.com. Run sandbox testing on "
+          )
+        );
+        var sandboxLink = document.createElement("a");
+        sandboxLink.href = "https://sandbox.icestonetech.com";
+        sandboxLink.textContent = "https://sandbox.icestonetech.com";
+        invalidPara.appendChild(sandboxLink);
+        invalidPara.appendChild(document.createTextNode(" or contact "));
+      }
+
+      var supportLink = document.createElement("a");
+      supportLink.href = "mailto:support@icestonetech.com";
+      supportLink.textContent = "support@icestonetech.com";
+      invalidPara.appendChild(supportLink);
+      invalidPara.appendChild(document.createTextNode("."));
+
+      invalidBox.appendChild(invalidPara);
+      claimBody.appendChild(invalidBox);
+      return { skipSeatsFetch: true };
     }
 
     var pollTimer = null;
@@ -1191,7 +1256,7 @@
         createClaimField({
           label: "License Heartbeat Endpoint (<= 512B)",
           codeId: "claim-heartbeat-url",
-          value: PRODUCTION_HEARTBEAT_URL,
+          value: ACTIVE_HEARTBEAT_URL,
           copyable: true,
           copyLabel: "Copy endpoint",
           fullWidth: true
@@ -1199,7 +1264,7 @@
       );
 
       var apiHeartbeat = typeof data.heartbeat_url === "string" ? data.heartbeat_url.trim() : "";
-      if (apiHeartbeat && apiHeartbeat !== PRODUCTION_HEARTBEAT_URL) {
+      if (apiHeartbeat && apiHeartbeat !== ACTIVE_HEARTBEAT_URL) {
         grid.appendChild(
           createClaimField({
             label: "Active Environment Heartbeat Endpoint",
@@ -1349,10 +1414,13 @@
     }
 
     pollOnboardingStatus(1);
-    return claimApiBase;
+    return { skipSeatsFetch: false };
   }
 
-  var activeClaimApiBase = initPostCheckoutClaimCard();
+  initSandboxEnvironmentChrome();
+  var claimInitResult = initPostCheckoutClaimCard();
   renderSeatState();
-  fetchLiveFoundingSeats(activeClaimApiBase || state.apiBase);
+  if (!claimInitResult.skipSeatsFetch) {
+    fetchLiveFoundingSeats(state.apiBase);
+  }
 })();

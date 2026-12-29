@@ -9,14 +9,14 @@ import { startPreviewServer } from "./preview-server.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "../..");
-const GUARD_CLI = path.join(__dirname, "icestone-guard.mjs");
 const ROOT_CONFIG = path.join(REPO_ROOT, "icestone-guard.yaml");
 
 function parseCliArgs(argv) {
   const opts = {
     outDir: path.join(os.tmpdir(), "icestone-guard-out"),
     diffFile: undefined,
-    targetUrl: process.env.ICESTONE_TARGET_URL || undefined
+    targetUrl: process.env.ICESTONE_TARGET_URL || undefined,
+    guardCli: process.env.ICESTONE_GUARD_CLI || undefined
   };
   for (let i = 2; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -26,14 +26,16 @@ function parseCliArgs(argv) {
       opts.diffFile = path.resolve(argv[++i]);
     } else if (arg === "--target-url" && argv[i + 1]) {
       opts.targetUrl = argv[++i];
+    } else if (arg === "--guard-cli" && argv[i + 1]) {
+      opts.guardCli = path.resolve(argv[++i]);
     }
   }
   return opts;
 }
 
-function runNodeCli(args) {
+function runNodeCli(guardCli, args) {
   return new Promise((resolve) => {
-    const child = spawn(process.execPath, [GUARD_CLI, ...args], {
+    const child = spawn(process.execPath, [guardCli, ...args], {
       cwd: REPO_ROOT,
       stdio: ["ignore", "pipe", "pipe"]
     });
@@ -74,9 +76,16 @@ function formatPassSummary(name, targetUrl, exitCode, report) {
 
 async function main() {
   const opts = parseCliArgs(process.argv);
+  const guardCli = opts.guardCli ? path.resolve(opts.guardCli) : "";
+  if (!guardCli || !fs.existsSync(guardCli)) {
+    console.error(
+      "ERROR: Icestone Guard CLI entrypoint not found. Pass --guard-cli <path> or set ICESTONE_GUARD_CLI."
+    );
+    process.exit(3);
+  }
 
   console.log("==> Step 1: Validating root icestone-guard.yaml...");
-  const validateStatus = await runNodeCli(["validate-config", "--config", ROOT_CONFIG]);
+  const validateStatus = await runNodeCli(guardCli, ["validate-config", "--config", ROOT_CONFIG]);
   if (validateStatus !== 0) {
     console.error(`Config validation failed with exit code ${validateStatus}.`);
     process.exit(validateStatus);
@@ -138,7 +147,7 @@ async function main() {
     }
 
     console.log("==> Pass 1: Apex English B2B Funnel (/, /pilot/)...");
-    const apexExit = await runNodeCli([
+    const apexExit = await runNodeCli(guardCli, [
       "run",
       "--config",
       apexConfigPath,
@@ -154,7 +163,7 @@ async function main() {
     ]);
 
     console.log("==> Pass 2: 5-Locale KamiPulse Sub-Portal (/kamipulse/*)...");
-    const kamipulseExit = await runNodeCli([
+    const kamipulseExit = await runNodeCli(guardCli, [
       "run",
       "--config",
       kamipulseConfigPath,
